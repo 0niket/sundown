@@ -21,6 +21,20 @@ python3 -m http.server 8000   # then open http://localhost:8000/
 
 It needs a server because a page opened from disk can't fetch itself, and a browser with `Response.bytes()`.
 
+## Run it without a browser
+
+`sundown` is the same animation again, hand-written as **8,002 bytes of x86-64 machine code** for Linux. It is a static
+executable: no libraries, no interpreter, and nothing between it and the processor but the kernel. It writes pictures to
+its standard output, so any video player that reads a stream can show them.
+
+```sh
+./sundown | ffplay -framerate 31.25 -f image2pipe -c:v pam -i -
+```
+
+It needs a processor with SSE4.1. Its source is [`src/x86_64/sundown.hex`](src/x86_64/sundown.hex).
+`npm run compare` checks all 1,024 of its pictures against the web version. The last result is in
+[`evidence/native-run.txt`](evidence/native-run.txt).
+
 ## What is in it
 
 A 512x512 picture in linear HDR light, with real techniques scaled down to fit a few bytes each.
@@ -43,9 +57,9 @@ A 512x512 picture in linear HDR light, with real techniques scaled down to fit a
 
 It follows [zerolang](https://github.com/vercel-labs/zerolang): there is no source language, compiler or assembler. The
 program is [`src/wasm32/beach.hex`](src/wasm32/beach.hex), written as bytes by an AI agent, with comments beside them.
-`zero` checks the bytes and copies them, but never writes an instruction. Tools did three things: `zero fmt --fix-sizes`
-counts section sizes, and scripts turned the page's text, the palette and the drawings of the boat and lettering
-into hex. The lettering is drawn from Carlito Bold.
+`zero` checks the bytes and copies them, but never writes an instruction. Tools did four things: `zero fmt --fix-sizes`
+counts section sizes, scripts turned the page's text, the palette and the drawings of the boat and lettering
+into hex, a script turned the native version's constants into hex, and another reported branch distances to type in. The lettering is drawn from Carlito Bold.
 
 [`tests/model.mjs`](tests/model.mjs) is the same program written for reading. The tests compare the machine code with it,
 stage by stage. [`intent.md`](intent.md) says what the program should do. [`CONTRIBUTING.md`](CONTRIBUTING.md) explains the red, green,
@@ -59,6 +73,7 @@ refactor steps behind each commit.
 
 ## Known limits
 
+- `zero` proves that the WebAssembly version stays inside its memory. The native version has no such proof, only tests
 - Tested in Chrome 159 only, and not yet on a phone
 - On a device that can't keep up, it skips frames to stay on time
 - The loop restarts with a cut from night to afternoon

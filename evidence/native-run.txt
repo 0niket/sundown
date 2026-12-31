@@ -1,0 +1,6 @@
+Ubuntu 24.04.5 LTS, x64, Intel(R) Xeon(R) Processor @ 2.10GHz, Node v22.24.0
+sundown: 8002 bytes; index.html: 5936 bytes
+1024 pictures compared: 4 identical, and the least alike has a PSNR of 56.0 dB (tick 2046)
+colour values: 99.58% identical, 0.000% more than 8 of 255 apart
+native, run by Linux : 25.3 ms a picture, median of 3 runs of 1,024 pictures (25.2 to 25.6)
+WebAssembly, in Node: 34.4 ms a picture, median of 3 runs of 1,024 pictures (33.6 to 34.5)

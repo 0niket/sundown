@@ -10,6 +10,8 @@
   "scripts": {
     "build": "sh tools/build.sh",
     "test": "node --test --test-reporter=spec tests/*.test.mjs",
+    "build:native": "sh tools/build-native.sh",
+    "compare": "node tools/compare.mjs",
     "bench": "node tools/bench.mjs",
     "evidence": "node tools/evidence.mjs"
   },
