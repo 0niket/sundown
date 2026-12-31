@@ -62,3 +62,4 @@ Written by `tools/tdd.sh`. Each red row ran before the bytes that make it pass.
 | green | HAPPY NEW YEAR, a proper boat, and its lamp | 11 | 0 | 3767 |  |
 | green | a sea of real waves with planar reflection | 12 | 0 | 4316 |  |
 | green | wet sand, dune shadows and lacy foam | 13 | 0 | 4874 |  |
+| green | bloom and film curve: the realistic picture is complete | 15 | 0 | 5320 |  |
