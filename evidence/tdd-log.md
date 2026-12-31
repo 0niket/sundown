@@ -55,3 +55,4 @@ Written by `tools/tdd.sh`. Each red row ran before the bytes that make it pass.
 | green | Happy New Year with the first firecracker | 33 | 0 | 2208 |  |
 | red | spray particles off the foam | 33 | 1 | 2208 | AssertionError [ERR_ASSERTION]: 4 droplets |
 | green | spray particles off the foam | 34 | 0 | 2329 |  |
+| red | spray without a repeating pattern | 34 | 1 | 2329 | AssertionError [ERR_ASSERTION]: one offset repeats 13 times among 87 droplets |

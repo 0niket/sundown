@@ -342,3 +342,11 @@ test("spray: droplets leap off the foam line, rise, and fall back", async () => 
   assert.ok(a.length > 30 && a.length < 200, `${a.length} droplets`);
   assert.ok(Math.max(...a) >= 13, `highest ${Math.max(...a)} rows`); assert.notDeepEqual(a, b);
 });
+
+test("spray looks random: no little shape repeats along the shore", async () => {
+  await frame(1240); const pts = [];
+  for (let y = 176; y < 212; y++) for (let px = 1; px < 255; px++) { const v = hdr(px, y, 0); if (v > 60 && v > hdr(px - 1, y, 0) + 40 && v > hdr(px + 1, y, 0) + 40) pts.push([px, y]); }
+  // The same offset between many pairs of near neighbours means a repeated motif.
+  const same = {}; for (const [a, b] of pts) for (const [c, d] of pts) if (d > b && d - b < 12 && Math.abs(c - a) < 12) { const k = `${c - a},${d - b}`; same[k] = (same[k] ?? 0) + 1; }
+  const top = Math.max(...Object.values(same)); assert.ok(top < 0.12 * pts.length, `one offset repeats ${top} times among ${pts.length} droplets`);
+});
