@@ -2,8 +2,8 @@
 
 *Sunya* is Sanskrit for zero. It has the sun in it.
 
-The sun goes down on a beach where people surf and dance. Night falls, and firecrackers go off over the water.
-All of it is **one hand-written file of 1,161 bytes**.
+The sun goes down on an empty beach while a fishing boat crosses the sea. Night falls, and firecrackers go off over
+the water. All of it is **one hand-written file of 1,147 bytes**, and one loop takes 32.8 seconds.
 
 ![The whole loop](evidence/sunya.gif)
 
@@ -26,7 +26,7 @@ counts section sizes, and the page's HTML and JavaScript text was converted to h
 
 - **Sky**: a gradient, plus a sun that is just `K / distance²`. Blue light runs out first and red last, which makes the dusk
 - **Sea**: the finished sky, mirrored and pushed sideways by waves, so it reflects firecrackers with no extra code
-- **People**: two 8-pixel-wide drawings, 30 bytes. Each person's number sets their place, pose and tempo
+- **Boat**: a 16x14 drawing in 28 bytes, at twice its size. It is drawn before the sea, so the water mirrors it too
 - **Firecrackers**: 128 sparks each, with trails, gravity and two colours. Each burst lights the sand
 
 ## Evidence
@@ -35,12 +35,12 @@ counts section sizes, and the page's HTML and JavaScript text was converted to h
 
 | Claim | Evidence |
 | --- | --- |
-| 1,161 bytes, accepted as WebAssembly | [verify.txt](evidence/verify.txt) |
+| 1,147 bytes, accepted as WebAssembly | [verify.txt](evidence/verify.txt) |
 | `zero` proves all 3 loops bounded and all 6 memory accesses in bounds | [verify.txt](evidence/verify.txt) |
 | Chrome shows exactly the pixels the module computes | `tests/page.test.mjs` |
-| No page errors over a real-time run | [chrome-run.txt](evidence/chrome-run.txt) and the screenshots |
+| One loop takes 32.77 s in Chrome, with no page errors | [chrome-run.txt](evidence/chrome-run.txt) and the screenshots |
 | Tests came first, in small steps | [tdd-log.md](evidence/tdd-log.md) and the red and green commits |
-| Every trim kept every test passing | [size-log.md](evidence/size-log.md), from 1,297 bytes |
+| Every trim kept every test passing | [size-log.md](evidence/size-log.md), which now includes refactors that keep all 2,048 frames identical |
 
 Run it all with `zero` on the path, Node 22 or later, Playwright and Chrome:
 
@@ -56,12 +56,12 @@ Chris Tate's zerolang examples do far more: 3D ocean waves, smoke, a city, sound
 | --- | --- | --- | --- |
 | zerolang `ocean-wasm` | 7,197 | 40,354 | 47,551 |
 | zerolang `fireworks` | 18,137 | 30,805 | 48,942 |
-| **sunya** | in one file | in one file | **1,161** |
+| **sunya** | in one file | in one file | **1,147** |
 
 Their optional multi-threaded modules are not counted. Sizes are from zerolang at `549e2715`.
 
 ## Known limits
 
 - Tested in Chrome 159 only
-- It plays one step every 16 ms, so a device that can't keep up plays slower
+- On a device that can't keep up, it skips frames to stay on time
 - The loop restarts with a cut from night to afternoon
