@@ -16,3 +16,4 @@ Written by `tools/tdd.sh`. Each red row ran before the bytes that make it pass.
 | red | firecrackers and their reflection | 12 | 2 | 694 | AssertionError [ERR_ASSERTION]: sparks 63,63,63,63,63,63,63,63,63,63,63,63,63,63,63 |
 | green | firecrackers and their reflection | 14 | 0 | 922 |  |
 | red | bursts light the sand and scatter | 15 | 1 | 922 | AssertionError [ERR_ASSERTION]: sand 25.539794921875 at the burst, 25.46044921875 later |
+| red | bursts light the sand; a scatter test that can fail | 14 | 2 | 922 | AssertionError [ERR_ASSERTION]: sand 25.539794921875 at the burst, 25.46044921875 later |

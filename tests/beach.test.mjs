@@ -163,11 +163,14 @@ test("each burst lights up the sand", async () => {
   }
 });
 
-test("sparks scatter instead of swirling: every direction has near and far ones", async () => {
-  // One burst alone, 60 ticks old. Compare each octant's nearest and farthest bright pixel from the centroid.
+test("sparks scatter instead of swirling", async () => {
+  // t = 1340: one bright burst, 60 ticks old. Pinwheel arms leave wide empty wedges in a ring; a real burst fills it.
   const p = await frame(1340), q = [];
-  for (let i = 0; i < 131072; i += 4) if (p[i] + p[i + 1] + p[i + 2] > 300) q.push([(i >> 2) & 255, i >> 10]);
-  const cx = avgX(q), cy = q.reduce((a, [, y]) => a + y, 0) / q.length, near = Array(8).fill(1e9), far = Array(8).fill(0);
-  for (const [x, y] of q) { const o = Math.floor((Math.atan2(y - cy, x - cx) / Math.PI + 1) * 4) % 8, r = Math.hypot(x - cx, y - cy); near[o] = Math.min(near[o], r); far[o] = Math.max(far[o], r); }
-  assert.ok(far.every((r, i) => r > 1.6 * near[i] && r > 25), `near ${near.map(Math.round)} far ${far.map(Math.round)}`);
+  for (let i = 0; i < 131072; i += 4) if (p[i] + p[i + 1] + p[i + 2] > 190 && !(p[i] === p[i + 1] && p[i] > 100)) q.push([(i >> 2) & 255, i >> 10]);
+  const cx = avgX(q), cy = q.reduce((a, [, y]) => a + y, 0) / q.length, r = q.map(([x, y]) => Math.hypot(x - cx, y - cy)).sort((a, b) => a - b);
+  const lo = r[Math.floor(r.length * 0.55)], hi = r[Math.floor(r.length * 0.75)], turn = [];
+  for (const [x, y] of q) { const d = Math.hypot(x - cx, y - cy); if (d > lo && d < hi) turn.push(Math.atan2(y - cy, x - cx) * 57.3); }
+  turn.sort((a, b) => a - b);
+  const gap = Math.max(...turn.map((v, i) => (i ? v - turn[i - 1] : v + 360 - turn[turn.length - 1])));
+  assert.ok(gap < 30, `widest empty wedge ${gap.toFixed(0)} degrees at radius ${lo.toFixed(0)}..${hi.toFixed(0)}`);
 });
