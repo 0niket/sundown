@@ -177,3 +177,19 @@ test("sparks only ever add light: a dying burst leaves no dark specks", async ()
 test("the beach is empty: no silhouettes on the sand or in the near water", async () => {
   for (let t = 0; t < 2048; t += 37) { const b = black(await frame(t), 160, 256); assert.equal(b.length, 0, `${b.length} black pixels at t = ${t}`); }
 });
+
+/** The boat: pure black pixels just above the horizon. */
+const boat = async (t) => black(await frame(t), 98, 129);
+
+test("a fishing boat crosses from left to right, in from one edge and out at the other", async () => {
+  assert.ok((await boat(0)).length < 5, "starts off screen");
+  assert.ok((await boat(2047)).length < 12, "ends off screen");
+  let last = -1;
+  for (let t = 260; t <= 1780; t += 80) {
+    const b = await boat(t), x = avgX(b);
+    assert.ok(b.length > 250 && b.length < 600, `${b.length} px at t = ${t}`);
+    assert.ok(x > last + 5, `boat at ${x} after ${last}`); last = x;
+  }
+  const part = await boat(130); // coming in: only its bow, and nothing wrapped round to the right edge
+  assert.ok(part.length > 20 && part.every(([x]) => x < 32), "wraps round the edge");
+});
