@@ -82,10 +82,11 @@ test("firecrackers, smoke and flashes in machine code match the model", async ()
 });
 
 test("HAPPY NEW YEAR comes with the first burst; the boat sails left to right all the while", async () => {
-  // The lettering is lit by its own colour, (206 / 128)^2 in red, wherever a dot of the drawing is solid.
-  const letters = (H) => model.HAPPY.rows.map((r, j) => [...r].map((_, i) => (H[((172 + j * 5) * N + 64 + i * 5) * 4] > 2.4 && Math.abs(H[((172 + j * 5) * N + 64 + i * 5) * 4 + 2] - (91 / 128) ** 2) < 0.03 ? "#" : ".")).join(""));
-  assert.ok(!letters((await frame(1279)).H).join("").includes("#"), "too early");
-  for (const t of [1280, 1600, 2047]) assert.deepEqual(letters((await frame(t)).H), model.HAPPY.rows);
+  // Read it back: every dot that is solid all round must glow in the lettering's colour, (206 / 128)^2 in red, and every gap must not.
+  const { rows } = model.HAPPY, solid = [], gap = [], glow = (H, i, j) => Math.abs(H[((171 + Math.round(j / 0.48)) * N + 60 + Math.round(i / 0.48)) * 4] - (206 / 128) ** 2) < 0.02;
+  for (let j = 1; j < rows.length - 1; j++) for (let i = 1; i < 189; i++) { let n = 0; for (let k = 0; k < 9; k++) n += rows[j + (k / 3 | 0) - 1][i + k % 3 - 1] === "#"; if (n === 9) solid.push([i, j]); if (n === 0) gap.push([i, j]); }
+  const early = (await frame(1279)).H; assert.ok(solid.every(([i, j]) => !glow(early, i, j)), "too early");
+  for (const t of [1280, 1600, 2047]) { const { H } = await frame(t); assert.ok(solid.length > 100 && solid.every(([i, j]) => glow(H, i, j)) && !gap.some(([i, j]) => glow(H, i, j)), `lettering at ${t}`); }
   // Darkest column near the horizon, in daylight: the hull
   let last = -1; for (let t = 300; t < 900; t += 60) { const { H } = await frame(t); let best = 1e9, at = 0; for (let px = 20; px < 492; px++) { let v = 0; for (let y = 246; y < 254; y++) for (let d = -16; d < 17; d++) v += H[(y * N + px + d) * 4]; if (v < best) { best = v; at = px; } } assert.ok(at > last + 8, `hull at ${at} after ${last}`); last = at; }
 });
