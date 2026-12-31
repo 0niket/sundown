@@ -111,26 +111,6 @@ const black = (p, y0, y1) => {
 };
 const avgX = (s) => s.reduce((a, [x]) => a + x, 0) / s.length;
 
-test("surfers ride across the waves", async () => {
-  for (const t of [100, 700]) { const n = black(await frame(t), 134, 192).length; assert.ok(n > 400 && n < 900, `${n} px at ${t}`); }
-  const at = []; // rows 136..149 hold only the farthest surfer; averaging all three cancels out
-  for (const t of [100, 160, 220]) { const s = black(await frame(t), 136, 149); assert.ok(s.length > 30); at.push(avgX(s)); }
-  assert.ok(Math.max(...at) - Math.min(...at) > 8, `surfers near x = ${at}`);
-});
-
-test("people dance on the sand, day and night", async () => {
-  for (const t of [100, 700, 1500]) {
-    const a = black(await frame(t), 198, 256), b = black(await frame(t + 16), 198, 256);
-    assert.ok(a.length > 200 && a.length < 1500, `${a.length} px at ${t}`);
-    const seen = new Set(a.map(String)), kept = b.filter((q) => seen.has(String(q))).length;
-    assert.ok(kept < 0.8 * a.length, "nobody moved");
-  }
-});
-
-test("nobody is cut off at the edge of the frame", async () => {
-  for (let t = 0; t < 2048; t += 37) for (const [x, y] of black(await frame(t), 134, 256)) if (x < 2 || x > 253) assert.fail(`silhouette at ${x},${y} when t = ${t}`);
-});
-
 /** Sky pixels far brighter than the night sky: sparks. Stars are at most 1 in 400. */
 const sparks = (p, y0 = 0, y1 = 128) => { let n = 0; for (let i = y0 * 1024; i < y1 * 1024; i += 4) if (p[i] + p[i + 1] + p[i + 2] > 260) n++; return n; };
 
@@ -192,4 +172,8 @@ test("size budget: tests/budget.txt, which only goes down", () => {
 test("sparks only ever add light: a dying burst leaves no dark specks", async () => {
   const bg = await frame(1240); // same night sky, no sparks
   for (let t = 1280; t < 2048; t += 5) { const p = await frame(t); for (let i = 0; i < 131072; i++) if (p[i] < bg[i]) assert.fail(`t ${t}: ${p[i]} < ${bg[i]} at ${(i >> 2) & 255},${i >> 10}`); }
+});
+
+test("the beach is empty: no silhouettes on the sand or in the near water", async () => {
+  for (let t = 0; t < 2048; t += 37) { const b = black(await frame(t), 160, 256); assert.equal(b.length, 0, `${b.length} black pixels at t = ${t}`); }
 });
