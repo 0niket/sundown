@@ -48,3 +48,4 @@ Written by `tools/tdd.sh`. Each red row ran before the bytes that make it pass.
 | red | subsurface scattering in the wave crests | 28 | 1 | 1706 | AssertionError [ERR_ASSERTION]: extra green towards the sun 34, away from it 13 |
 | green | subsurface scattering in the wave crests | 29 | 0 | 1741 |  |
 | red | ambient occlusion in the sand | 29 | 1 | 1741 | AssertionError [ERR_ASSERTION]: hollow 61, open sand 64 |
+| green | ambient occlusion in the sand | 30 | 0 | 1800 |  |
