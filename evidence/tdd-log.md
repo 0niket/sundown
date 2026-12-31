@@ -58,3 +58,4 @@ Written by `tools/tdd.sh`. Each red row ran before the bytes that make it pass.
 | red | spray without a repeating pattern | 34 | 1 | 2329 | AssertionError [ERR_ASSERTION]: one offset repeats 13 times among 87 droplets |
 | green | spray without a repeating pattern | 35 | 0 | 2340 |  |
 | green | sky, clouds, sun, light shafts and stars | 6 | 0 | 2498 |  |
+| green | 64 shells of 512 stars in 3D, with smoke, flashes and crackle | 9 | 0 | 3434 |  |
