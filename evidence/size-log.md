@@ -19,3 +19,4 @@ Written by `tools/golf.sh`. Every row passed the whole test suite.
 | 2329 | 11 | refactor, all frames identical: share t / 8 |
 | 2323 | 6 | refactor, all frames identical: share the distance from the horizon |
 | 2319 | 4 | refactor, all frames identical: share x, and describe the locals |
+| 5512 | -192 | perf: sample textures without function calls (first frame 226 ms, day 52.7 ms, sunset 51.5 ms, show 62.4 ms in Chrome 159.0.8154.112) |

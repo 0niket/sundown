@@ -166,7 +166,7 @@ export const frame = (t) => {
   for (let p = 0; p < 8; p++) { const d = p & 1 ? 256 : 4, Q = B.slice(); for (let i = 0; i < 64 * 64 * 4; i++) B[i] = ((Q[i - d] ?? 0) + 2 * Q[i] + (Q[i + d] ?? 0)) / 4; }
   // 6. Film curve
   const out = new Uint8ClampedArray(N * N * 4);
-  for (let i = 0; i < N * N; i++) { const b = sample(B, 6, ((i & 511) - 3.5) / 8, ((i >> 9) - 3.5) / 8), dither = hash(i + 991) - 0.5;
+  for (let i = 0; i < N * N; i++) { const at = (x) => min(63, max(0, (x - 3.5) / 8)), b = sample(B, 6, at(i & 511), at(i >> 9)), dither = hash(i + 991) - 0.5;
     for (let c = 0; c < 3; c++) { const v = H[i * 4 + c] * 0.92 + b[c] * 0.17; out[i * 4 + c] = max(0, sqrt(v * (2.51 * v + 0.03) / (v * (2.43 * v + 0.59) + 0.14)) * 255 + dither); } out[i * 4 + 3] = 255; }
   return { H, C, B, out };
 };
