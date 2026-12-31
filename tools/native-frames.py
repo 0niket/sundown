@@ -13,7 +13,7 @@ for i in range(phnum):
     if libc.mmap(va, size, mmap.PROT_READ | mmap.PROT_WRITE, 0x100022, -1, 0) != va: sys.exit(f"cannot map {va:#x}")
     ctypes.memmove(va, elf[off:off + filesz], filesz)
     libc.mprotect(ctypes.c_void_p(va), size, (4 if flags & 1 else 0) | (2 if flags & 2 else 0) | 1)
-frame = ctypes.CFUNCTYPE(None, ctypes.c_int)(0x8000E00)
+frame = ctypes.CFUNCTYPE(None, ctypes.c_int)(struct.unpack_from("<I", elf, struct.unpack_from("<Q", elf, 24)[0] - 0x8000000 + 5)[0])  # the address start calls
 M = 0x20000000
 for t in map(int, sys.argv[3:]):
     s = time.perf_counter(); frame(t); ms = (time.perf_counter() - s) * 1000

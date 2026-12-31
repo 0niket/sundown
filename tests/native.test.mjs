@@ -1,7 +1,7 @@
 // The native x86-64 program against the same reference model as the web version.
 import { test, before } from "node:test";
 import assert from "node:assert/strict";
-import { execFileSync, spawn } from "node:child_process";
+import { execFileSync, spawn, spawnSync } from "node:child_process";
 import { mkdtempSync, readFileSync, statSync } from "node:fs";
 import { tmpdir } from "node:os";
 import * as model from "./model.mjs";
@@ -46,4 +46,13 @@ test("native: run by the operating system, it streams 1,024 pictures and stops",
   const picture = Buffer.alloc(SIZE); let have = 0, n = 0;
   for await (let chunk of child.stdout) while (chunk.length) { const c = chunk.copy(picture, have); have += c; chunk = chunk.subarray(c); if (have === SIZE) { assert.ok(picture.subarray(0, HEAD.length).equals(HEAD), `header ${n}`); if (TICKS.includes(2 * n)) { const p = psnr(picture.subarray(HEAD.length), wanted(2 * n).out); assert.ok(p > 38, `picture ${n}: PSNR ${p.toFixed(1)} dB`); } n++; have = 0; } }
   assert.equal(n, 1024); assert.equal(have, 0); assert.equal(child.exitCode ?? await new Promise((r) => child.on("exit", r)), 0);
+});
+
+const noObjdump = skip || (spawnSync("objdump", ["--version"]).status !== 0 && "needs objdump");
+test("native: every line of the source is whole instructions, by an independent decoder", { skip: noObjdump }, () => {
+  const lines = readFileSync(hex, "utf8").split("\n"), first = lines.findIndex((l) => l.startsWith("; === start")), at = (l) => parseInt(l, 16);
+  const starts = lines.slice(first).filter((l) => /^[0-9a-f]+: /.test(l)).map(at);
+  const text = execFileSync("objdump", ["-D", "-b", "binary", "-m", "i386:x86-64", "--insn-width=16", `--start-address=${starts[0]}`, exe], { encoding: "utf8" });
+  assert.doesNotMatch(text, /\(bad\)/); const code = new Set([...text.matchAll(/^\s*([0-9a-f]+):\t/gm)].map((m) => at(m[1])));
+  assert.deepEqual(starts.filter((s) => !code.has(s)), []); console.log(`${code.size} instructions`);
 });
