@@ -1,0 +1,32 @@
+# Intent: zero-beach
+
+## Purpose
+
+Play a short looping animation in a web page: the sun goes down over a calm beach where people
+are surfing and having fun, night falls, and firecrackers go off.
+
+The whole thing is one file, as small as we can make it. That file is a valid WebAssembly module
+and a web page at the same time. Every byte is written by hand in `src/wasm32/beach.hex`, with no
+compiler, assembler or code generator.
+
+## Story (one loop is 2,048 ticks of 16 ms, about 33 seconds)
+
+| Ticks | What happens |
+| --- | --- |
+| 0 to 800 | The sun sinks to the horizon. Surfers ride, people play on the sand |
+| 800 to 1,150 | Dusk. The sky reddens, blue goes first and red last. Stars come out |
+| 1,150 to 2,047 | Night. Firecrackers burst over the sea and reflect in the water. People dance |
+
+## Behavior and priorities
+
+1. `f(t)` draws one 256x256 RGBA frame at address 0 of the exported memory `m`
+2. A frame depends only on `t`. The same `t` always gives the same bytes
+3. No imports, no traps for any `t`, and `zero verify-wasm-leaf` proves every memory access in bounds
+4. Every pixel is opaque
+5. The sea shows what is above it: sun, sunset and firecrackers, broken up by moving waves
+6. Size comes before detail. The size test only ever goes down once the scene is complete
+
+## Out of scope
+
+- Sound, interaction, WebGPU
+- Photo-realism. It is pixel art
