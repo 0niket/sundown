@@ -310,8 +310,8 @@ test("soft shadows on the sand grow longer as the sun sinks, with blurred edges"
 });
 
 test("the boat drops a soft shadow on the water, wider and fainter with distance", async () => {
-  await frame(640); // boat centre x = 74, sun x = 96, so the shadow leans left on its way to us
-  const lit = (x0, x1, y0, y1) => quant(area(x0, y0, x1, y1, ratio), 0.5);
-  const near = lit(62, 72, 156, 164) / lit(20, 30, 156, 164), far = lit(54, 64, 176, 186) / lit(10, 20, 176, 186);
-  assert.ok(near < 0.8, `near the boat ${near.toFixed(2)}`); assert.ok(far > near + 0.05, `further away ${far.toFixed(2)}`);
+  // Follow the shadow's axis, which leans away from the sun at x = 96, and compare with the same distance on the sun's other side. Waves average out.
+  const at = async (y0, y1) => { let q = 0; for (let t = 480; t < 640; t += 10) { await frame(t); const b = 9 * t / 64 - 16, mid = Math.round(b + (b - 96) * ((y0 + y1) / 2 - 128) / 64); const lit = (cx) => stats(area(cx - 4, y0, cx + 5, y1, (px, y) => hdr(px, y, 1)))[0]; q += lit(mid) / lit(192 - mid) / 16; } return q; };
+  const near = await at(154, 164), far = await at(180, 190);
+  assert.ok(near < 0.75, `near the boat ${near.toFixed(2)}`); assert.ok(far > near + 0.08, `further away ${far.toFixed(2)}, near ${near.toFixed(2)}`);
 });

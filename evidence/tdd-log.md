@@ -50,3 +50,4 @@ Written by `tools/tdd.sh`. Each red row ran before the bytes that make it pass.
 | red | ambient occlusion in the sand | 29 | 1 | 1741 | AssertionError [ERR_ASSERTION]: hollow 61, open sand 64 |
 | green | ambient occlusion in the sand | 30 | 0 | 1800 |  |
 | red | soft shadows | 30 | 2 | 1800 | AssertionError [ERR_ASSERTION]: in shadow: 21% early, 20% at sunset |
+| green | soft shadows | 32 | 0 | 2007 |  |
