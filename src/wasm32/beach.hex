@@ -1,4 +1,4 @@
-; kilosun: sunset, surfers, night and firecrackers in one hand-written file.
+; sunya: sunset, surfers, night and firecrackers in one hand-written file.
 ; Memory: bytes 0..0x3ffff are a 256x256 RGBA frame, a = (y<<10) | (x<<2) | channel.
 
 0000: 00 61 73 6d 01 00 00 00                                                                               ; \0asm, version 1

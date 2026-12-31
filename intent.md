@@ -1,4 +1,6 @@
-# Intent: kilosun
+# Intent: sunya
+
+*Sunya* is Sanskrit for zero. It has the sun in it.
 
 ## Purpose
 
