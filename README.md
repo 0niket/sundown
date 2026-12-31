@@ -51,17 +51,11 @@ into hex. The lettering is drawn from Carlito Bold.
 stage by stage. [`intent.md`](intent.md) says what the program should do. [`CONTRIBUTING.md`](CONTRIBUTING.md) explains the red, green,
 refactor steps behind each commit.
 
-## Next to the work that inspired it
+## Inspired by
 
-Chris Tate's zerolang examples do things this doesn't: a 3D ocean on the GPU, and a city fireworks show with sound.
-
-| Page | Module | HTML and shader | Total bytes |
-| --- | --- | --- | --- |
-| zerolang `ocean-wasm` | 7,197 | 40,354 | 47,551 |
-| zerolang `fireworks` | 18,137 | 30,805 | 48,942 |
-| **sundown** | in one file | in one file | **5,936** |
-
-Their optional multi-threaded modules are not counted. Sizes are from zerolang at `549e2715`.
+- [zerolang](https://github.com/vercel-labs/zerolang) by Vercel Labs, for the idea of writing machine code directly and the tools that check it
+- Chris Tate's [ocean](https://github.com/vercel-labs/zerolang/tree/main/examples/ocean-wasm) and
+  [fireworks](https://github.com/vercel-labs/zerolang/tree/main/examples/fireworks) examples in that repository
 
 ## Known limits
 
