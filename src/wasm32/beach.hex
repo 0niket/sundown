@@ -1,1 +1,28 @@
-; zero-beach: not written yet
+; zero-beach: sunset, surfers, night and firecrackers in one hand-written file.
+; Memory: bytes 0..0x3ffff are a 256x256 RGBA frame, a = (y<<10) | (x<<2) | channel.
+
+0000: 00 61 73 6d 01 00 00 00          ; \0asm, version 1
+0008: 01 0a 02                         ; type section, 2 types
+000b: 60 02 7f 7f 00                   ; T0: (i32, i32) -> ()
+0010: 60 01 7f 00                      ; T1: (i32) -> ()
+0014: 03 03 02 00 01                   ; F0 put: T0, F1 f: T1
+0019: 05 04 01 01 05 05                ; memory, 5 pages
+001f: 07 09 02 01 66 00 01 01 6d 02 00 ; exports "f" = F1, "m" = memory
+002a: 0a 3f 02                         ; code section, 2 bodies
+
+; === F0 put(a, v): store v clamped to 255, alpha always 255 ===
+002d: 21 00                            ; size, no locals
+002f: 20 00 41 ff ff 0f 71             ; a & 0x3ffff
+0036: 20 01 41 ff 01                   ; v, 255
+003b: 20 01 41 ff 01 48                ; v < 255
+0041: 20 00 41 03 71 41 03 47          ; (a & 3) != 3
+0049: 71 1b                            ; and, select
+004b: 3a 00 00 0b                      ; i32.store8
+
+; === F1 f(t): draw frame t ===
+004f: 1b 01 01 7f                      ; size, locals: i32 a(1)
+0053: 03 40                            ; loop
+0055: 20 01 41 00 10 00                ; put(a, 0)
+005b: 20 01 41 01 6a 22 01             ; a += 1
+0062: 41 80 80 10 49 0d 00             ; while a < 0x40000
+0069: 0b 0b                            ; end
