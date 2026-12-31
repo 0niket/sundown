@@ -163,14 +163,23 @@ test("each burst lights up the sand", async () => {
   }
 });
 
-test("sparks scatter instead of swirling", async () => {
-  // t = 1340: one bright burst, 60 ticks old. Pinwheel arms leave wide empty wedges in a ring; a real burst fills it.
-  const p = await frame(1340), q = [];
-  for (let i = 0; i < 131072; i += 4) if (p[i] + p[i + 1] + p[i + 2] > 190 && !(p[i] === p[i + 1] && p[i] > 100)) q.push([(i >> 2) & 255, i >> 10]);
-  const cx = avgX(q), cy = q.reduce((a, [, y]) => a + y, 0) / q.length, r = q.map(([x, y]) => Math.hypot(x - cx, y - cy)).sort((a, b) => a - b);
-  const lo = r[Math.floor(r.length * 0.55)], hi = r[Math.floor(r.length * 0.75)], turn = [];
-  for (const [x, y] of q) { const d = Math.hypot(x - cx, y - cy); if (d > lo && d < hi) turn.push(Math.atan2(y - cy, x - cx) * 57.3); }
-  turn.sort((a, b) => a - b);
-  const gap = Math.max(...turn.map((v, i) => (i ? v - turn[i - 1] : v + 360 - turn[turn.length - 1])));
-  assert.ok(gap < 30, `widest empty wedge ${gap.toFixed(0)} degrees at radius ${lo.toFixed(0)}..${hi.toFixed(0)}`);
+test("sparks scatter instead of swirling like a pinwheel", async () => {
+  // In a pinwheel, the sparks in one ring repeat in the next ring at a fixed twist, so the two rings correlate at some rotation.
+  // Measured mean over six bursts: 0.43 for the first, swirling version and 0.25 for j^2 speeds.
+  const bg = await frame(1240); let sum = 0;
+  for (let b = 10; b < 16; b++) {
+    const p = await frame(b * 128 + 44), cx = 64 + ((b * 13524 >> 2) & 127), cy = 39 + ((b * 13524 >> 10) & 31);
+    const ring = (r0, r1) => {
+      const h = Array(64).fill(0);
+      for (let y = 0; y < 128; y++) for (let x = 0; x < 256; x++) {
+        const i = (y * 256 + x) * 4, d = Math.hypot(x - cx, y - cy);
+        if (d >= r0 && d < r1 && p[i] + p[i + 1] + p[i + 2] > bg[i] + bg[i + 1] + bg[i + 2] + 60) h[Math.floor((Math.atan2(y - cy, x - cx) / Math.PI + 1) * 32) % 64]++;
+      }
+      const mu = h.reduce((a, v) => a + v) / 64; return h.map((v) => v - mu);
+    };
+    const A = ring(14, 18), B = ring(19, 23), dot = (l) => A.reduce((a, v, i) => a + v * B[(i + l + 64) % 64], 0);
+    const norm = Math.sqrt(A.reduce((a, v) => a + v * v, 0) * B.reduce((a, v) => a + v * v, 0));
+    sum += Math.max(...Array.from({ length: 25 }, (_, l) => dot(l - 12))) / norm;
+  }
+  assert.ok(sum / 6 < 0.35, `ring-to-ring correlation ${(sum / 6).toFixed(2)}`);
 });
