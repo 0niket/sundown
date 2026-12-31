@@ -130,3 +130,28 @@ test("people dance on the sand, day and night", async () => {
 test("nobody is cut off at the edge of the frame", async () => {
   for (let t = 0; t < 2048; t += 37) for (const [x, y] of black(await frame(t), 134, 256)) if (x < 2 || x > 253) assert.fail(`silhouette at ${x},${y} when t = ${t}`);
 });
+
+/** Sky pixels far brighter than the night sky: sparks. Stars are at most 1 in 400. */
+const sparks = (p, y0 = 0, y1 = 128) => { let n = 0; for (let i = y0 * 1024; i < y1 * 1024; i += 4) if (p[i] + p[i + 1] + p[i + 2] > 260) n++; return n; };
+
+test("firecrackers only after dark, bursting all through the night", async () => {
+  const quiet = sparks(await frame(1240));
+  const seen = []; for (let t = 1290; t < 2040; t += 50) seen.push(sparks(await frame(t)));
+  assert.ok(quiet < 100, `${quiet} sparks before the show`);
+  assert.ok(seen.every((n) => n > quiet + 40), `sparks ${seen}`);
+});
+
+test("a burst spreads out, comes in several colours, and shows in the water", async () => {
+  const spread = (p) => { let a = 256, b = 0; for (let y = 0; y < 128; y++) for (let x = 0; x < 256; x++) { const i = (y * 256 + x) * 4; if (p[i] + p[i + 1] + p[i + 2] > 420) { a = Math.min(a, x); b = Math.max(b, x); } } return b - a; };
+  assert.ok(spread(await frame(1360)) > 40);
+  const hues = new Set();
+  for (let t = 1300; t < 2040; t += 20) { const p = await frame(t); for (let i = 0; i < 131072; i += 4) { const s = [p[i], p[i + 1], p[i + 2]]; if (Math.max(...s) > 200) hues.add(s.map((v) => +(v > 128)).join("")); } }
+  assert.ok(hues.size >= 4, `hues ${[...hues]}`);
+  let glints = 0; for (let t = 1300; t < 2040; t += 40) glints += sparks(await frame(t), 130, 190);
+  assert.ok(glints > 200, `${glints} glints`);
+});
+
+test("no t traps, even outside the loop", async () => {
+  for (const t of [-1, -2147483648, 2147483647, 2047, 2048, 65535, 1e9]) await frame(t);
+  for (let t = 1280; t < 2048; t += 7) await frame(t);
+});
