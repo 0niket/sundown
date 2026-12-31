@@ -19,6 +19,8 @@ Set `ZERO` or `CHROME` if either lives somewhere unusual.
 
 ## One change, three small commits
 
+To change the picture, change `tests/model.mjs` first. The tests then fail until the machine code matches it.
+
 1. **Red.** Write a test that fails for the right reason: `sh tools/tdd.sh red "what should be true"`
 2. **Green.** Write the bytes that make it pass: `sh tools/tdd.sh green "what should be true"`
 3. **Refactor.** Make it smaller with every frame identical: `sh tools/refactor.sh "what changed"`

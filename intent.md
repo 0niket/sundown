@@ -16,11 +16,11 @@ compiler, assembler or code generator.
 | --- | --- |
 | 0 to 800 | The sun sinks to the horizon. The boat comes in from the left and passes in front of it as it sets |
 | 800 to 1,220 | Dusk. The sky reddens, blue goes first and red last. Stars come out |
-| 1,220 to 2,047 | Night. From tick 1,280, firecrackers burst over the sea around the words HAPPY NEW YEAR, and all of it reflects in the water. The boat leaves on the right |
+| 1,220 to 2,047 | Night. From tick 1,280, shells climb from the sea and burst around the words HAPPY NEW YEAR, and all of it reflects in the water and the wet sand. The boat leaves on the right |
 
 ## Behavior and priorities
 
-1. `f(t)` draws one 256x256 RGBA frame at address 0 of the exported memory `m`
+1. `f(t)` draws one 512x512 RGBA frame at address 0 of the exported memory `m`
 2. A frame depends only on `t`. The same `t` always gives the same bytes
 3. No imports, no traps for any `t`, and `zero verify-wasm-leaf` proves every memory access in bounds
 4. Every pixel is opaque
@@ -30,10 +30,13 @@ compiler, assembler or code generator.
 8. There are no people
 9. Light is computed in HDR and tone-mapped once, at the end
 10. The scene has procedural noise, an HDR sky, volumetric light, a planar reflection, a roughness map, subsurface
-    scattering, ambient occlusion, soft shadows and particles. Each has a test that fails without it
-11. A frame takes less than 16 ms on a 2.1 GHz CPU core
+    scattering, ambient occlusion, soft shadows, smoke and bloom. The machine code must match `tests/model.mjs`, which has
+    them all, stage by stage
+11. The firecrackers are 3D particles with drag, gravity and wind: 64 shells of 512 stars, thousands at once
+12. It looks real, not pixelated: smooth shapes, soft edges, film-like light
+13. At least 25 frames a second in Chrome on a 2.1 GHz server core
 
 ## Out of scope
 
 - Sound, interaction, WebGPU
-- Photo-realism. It is pixel art
+- A city
