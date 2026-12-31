@@ -31,3 +31,7 @@ test("native: clouds and sky", { skip }, () => {
 test("native: the 3D show, lettering, boat and lamp", { skip }, () => {
   for (const t of [200, 800, 1240, 1290, 1500, 1777, 2047]) same(`rows 0 to 256 at ${t}`, match(got("H", t), wanted(t).H, 0, N * 257 * 4), 0.985);
 });
+
+test("native: sea and beach", { skip }, () => {
+  for (const t of TICKS) same(`rows 257 to 511 at ${t}`, match(got("H", t), wanted(t).H, N * 257 * 4, N * N * 4), 0.97);
+});
