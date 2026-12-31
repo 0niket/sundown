@@ -28,11 +28,11 @@
 0181: 03 06 05 00 00 00 01 00                                                                               ; F0 f, F1 sin, F2 cloud, F4 noise: T0. F3 smooth: T1
 0189: 05 04 01 01 16 16                                                                                     ; memory, 22 pages
 018f: 07 09 02 01 66 00 00 01 6d 02 00                                                                      ; exports "f" = F0, "m" = memory
-019a: 0a 94 0d 05                                                                                           ; code section, 5 bodies
+019a: 0a 8d 0e 05                                                                                           ; code section, 5 bodies
 
 ; === F0 f(t): draw frame t ===
 ; locals: a(1) byte address, c(2) channel, y(3), d(4) daylight, p(5) pixel, e(6) scratch, q(7) ripple, x(8) and i(9) boat, n(13) night, r(14) noise
-019e: bd 0c 03 0f 7f 01 7d 0f 7f                                                                            ; size, 15 x i32, 1 x f32, 15 x i32
+019e: b6 0d 03 0f 7f 01 7d 10 7f                                                                            ; size, 15 x i32, 1 x f32, 16 x i32
 ; First call only: bake the noise. Four octaves, cell size S = 64, 32, 16, 8. Each pixel sums its 4 cell corners.
 ; i(17) = pixel p(5, 16 bits) octave(2) corner k(2). S(18), P(19) corner
 01a7: 41 00 28 02 80 80 50 45 04 40                                                                         ; if the texture is empty
@@ -230,44 +230,55 @@
 0790: 41 80 80 10 49 0d 00                                                                                  ; while a < 0x40000
 0797: 0b                                                                                                    ; end loop
 
-0798: 03 40                                                                                                 ; tone mapping: loop over every byte, i
-079a: 20 0f                                                                                                 ; i
-079c: 20 0f 41 02 74 28 02 80 80 10 b2                                                                      ; V, as a float
-07a7: 22 10 20 10 94 22 10                                                                                  ; w = V^2
-07ae: 20 10 41 a0 3f b2 92 95 41 ff 01 b2 94 a8                                                             ; 255 w / (w + 90^2): an S-curve like film. Highlights roll off and never clip
-07bc: 41 ff 01 20 0f 41 03 71 41 03 47 1b                                                                   ; but alpha is always 255
-07c8: 3a 00 00                                                                                              ; store
-07cb: 20 0f 41 01 6a 22 0f                                                                                  ; i += 1
-07d2: 41 80 80 10 49 0d 00                                                                                  ; while i < 0x40000
-07d9: 0b                                                                                                    ; end loop
+; Spray: 128 droplets. j(31), v(5) = age, x(6)
+0798: 03 40                                                                                                 ; loop
+079a: 20 00 20 1f 41 25 6c 6a 22 05 41 06 76 41 c7 00 6c 20 1f 41 1d 6c 6a 41 ff 01 71 22 06                ; x = (29j + 71 * its launch number) mod 256
+07b7: 41 d0 01 20 06 10 01 20 00 10 01 6a 41 09 75 6b                                                       ; the foam line there: 208 - (sin(x) + sin(t)) / 512
+07c7: 20 05 41 3f 71 22 05 41 c0 00 20 05 6b 6c 41 06 76 6b                                                 ; up and down again: - v * (64 - v) / 64
+07d9: 41 08 74 6a 41 04 74 41 f0 ff 3f 71 22 06                                                             ; address
+07e7: 20 06 fd 00 04 80 80 10                                                                               ; the light there
+07ef: 41 c0 00 20 05 6b 41 02 74 fd 11 fd ae 01                                                             ; + 4 * (64 - v): it dries as it flies
+07fd: fd 0b 04 80 80 10                                                                                     ; store
+0803: 20 1f 41 01 6a 22 1f 41 80 01 49 0d 00 0b                                                             ; while j < 128
 
-07da: 41 00 0b                                                                                              ; return 0
+0811: 03 40                                                                                                 ; tone mapping: loop over every byte, i
+0813: 20 0f                                                                                                 ; i
+0815: 20 0f 41 02 74 28 02 80 80 10 b2                                                                      ; V, as a float
+0820: 22 10 20 10 94 22 10                                                                                  ; w = V^2
+0827: 20 10 41 a0 3f b2 92 95 41 ff 01 b2 94 a8                                                             ; 255 w / (w + 90^2): an S-curve like film. Highlights roll off and never clip
+0835: 41 ff 01 20 0f 41 03 71 41 03 47 1b                                                                   ; but alpha is always 255
+0841: 3a 00 00                                                                                              ; store
+0844: 20 0f 41 01 6a 22 0f                                                                                  ; i += 1
+084b: 41 80 80 10 49 0d 00                                                                                  ; while i < 0x40000
+0852: 0b                                                                                                    ; end loop
+
+0853: 41 00 0b                                                                                              ; return 0
 
 ; === F1 sin(x) -> about 4096 * sin(2 pi x / 256), as a parabola ===
-07dd: 14 01 01 7d                                                                                           ; size, local: f32 r(1)
-07e1: 20 00 c0 b2 22 01                                                                                     ; r = (signed byte) x
-07e7: 41 80 01 b2                                                                                           ; 128.0, a byte shorter as a converted integer
-07eb: 20 01 8b 93 94 a8 0b                                                                                  ; r * (128 - |r|)
+0856: 14 01 01 7d                                                                                           ; size, local: f32 r(1)
+085a: 20 00 c0 b2 22 01                                                                                     ; r = (signed byte) x
+0860: 41 80 01 b2                                                                                           ; 128.0, a byte shorter as a converted integer
+0864: 20 01 8b 93 94 a8 0b                                                                                  ; r * (128 - |r|)
 
 ; === F2 cloud(p): how much noise at texture pixel p stands above a threshold ===
-07f2: 0d 00                                                                                                 ; size, no locals
-07f4: 20 00 10 04                                                                                           ; noise
-07f8: 41 f0 00 6b b2 fc 01 0b                                                                               ; - 112, at least 0
+086b: 0d 00                                                                                                 ; size, no locals
+086d: 20 00 10 04                                                                                           ; noise
+0871: 41 f0 00 6b b2 fc 01 0b                                                                               ; - 112, at least 0
 
 ; === F3 smooth(x, S): smoothstep of x mod S, from 0 to S. S is a power of 2 ===
-0800: 21 00                                                                                                 ; size, no locals
-0802: 20 00 20 01 41 01 6b 71 22 00 20 00 6c                                                                ; u = x mod S; u^2
-080f: 20 01 41 03 6c 20 00 41 01 74 6b 6c                                                                   ; * (3S - 2u)
-081b: 20 01 20 01 6c 6e 0b                                                                                  ; / S^2
+0879: 21 00                                                                                                 ; size, no locals
+087b: 20 00 20 01 41 01 6b 71 22 00 20 00 6c                                                                ; u = x mod S; u^2
+0888: 20 01 41 03 6c 20 00 41 01 74 6b 6c                                                                   ; * (3S - 2u)
+0894: 20 01 20 01 6c 6e 0b                                                                                  ; / S^2
 
 ; === F4 noise(p): the texture at pixel p, which wraps ===
-0822: 0e 00                                                                                                 ; size, no locals
-0824: 20 00 41 ff ff 03 71 2d 00 80 80 50 0b
+089b: 0e 00                                                                                                 ; size, no locals
+089d: 20 00 41 ff ff 03 71 2d 00 80 80 50 0b
 
-0831: 0b 6d 01 00 41 82 80 d4 00 0b 64                                                                      ; data section: 100 bytes at 0x150002
+08aa: 0b 6d 01 00 41 82 80 d4 00 0b 64                                                                      ; data section: 100 bytes at 0x150002
 ; fishing boat heading right: left half from row 2, 2 spare bytes, right half
-083c: 01 02 04 08 10 20 40 80 ff 7f 7f 3f 00 00
-084a: 40 c0 40 40 40 78 48 49 7b 7f ff ff fe fc
+08b5: 01 02 04 08 10 20 40 80 ff 7f 7f 3f 00 00
+08c3: 40 c0 40 40 40 78 48 49 7b 7f ff ff fe fc
 ; .........#......  mast
 ; ........##......
 ; .......#.#......  net boom
@@ -283,11 +294,11 @@
 ; .##############.
 ; ..############..
 
-0858: 00 00                                                                                                 ; padding, so that this starts at 0x150020: HAPPY NEW YEAR
-085a: 89 cf 3c 88 45 f4 42 2f 9c f0                                                                         ; #...#..###..####..####..#...#....#...#.#####.#...#....#...#.#####..###..####.
-0864: 8a 28 a2 88 65 04 42 28 22 88                                                                         ; #...#.#...#.#...#.#...#.#...#....##..#.#.....#...#....#...#.#.....#...#.#...#
-086e: 8a 28 a2 50 55 04 41 48 22 88                                                                         ; #...#.#...#.#...#.#...#..#.#.....#.#.#.#.....#...#.....#.#..#.....#...#.#...#
-0878: fb ef 3c 20 4d e5 40 8f 3e f0                                                                         ; #####.#####.####..####....#......#..##.####..#.#.#......#...####..#####.####.
-0882: 8a 28 20 20 45 05 40 88 22 a0                                                                         ; #...#.#...#.#.....#.......#......#...#.#.....#.#.#......#...#.....#...#.#.#..
-088c: 8a 28 20 20 45 06 c0 88 22 90                                                                         ; #...#.#...#.#.....#.......#......#...#.#.....##.##......#...#.....#...#.#..#.
-0896: 8a 28 20 20 45 f4 40 8f a2 88                                                                         ; #...#.#...#.#.....#.......#......#...#.#####.#...#......#...#####.#...#.#...#
+08d1: 00 00                                                                                                 ; padding, so that this starts at 0x150020: HAPPY NEW YEAR
+08d3: 89 cf 3c 88 45 f4 42 2f 9c f0                                                                         ; #...#..###..####..####..#...#....#...#.#####.#...#....#...#.#####..###..####.
+08dd: 8a 28 a2 88 65 04 42 28 22 88                                                                         ; #...#.#...#.#...#.#...#.#...#....##..#.#.....#...#....#...#.#.....#...#.#...#
+08e7: 8a 28 a2 50 55 04 41 48 22 88                                                                         ; #...#.#...#.#...#.#...#..#.#.....#.#.#.#.....#...#.....#.#..#.....#...#.#...#
+08f1: fb ef 3c 20 4d e5 40 8f 3e f0                                                                         ; #####.#####.####..####....#......#..##.####..#.#.#......#...####..#####.####.
+08fb: 8a 28 20 20 45 05 40 88 22 a0                                                                         ; #...#.#...#.#.....#.......#......#...#.#.....#.#.#......#...#.....#...#.#.#..
+0905: 8a 28 20 20 45 06 c0 88 22 90                                                                         ; #...#.#...#.#.....#.......#......#...#.#.....##.##......#...#.....#...#.#..#.
+090f: 8a 28 20 20 45 f4 40 8f a2 88                                                                         ; #...#.#...#.#.....#.......#......#...#.#####.#...#......#...#####.#...#.#...#
