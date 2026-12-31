@@ -97,3 +97,7 @@ test("lettering, boat and lamp match the model", async () => {
 test("the sea: waves, planar reflection, Fresnel, glowing crests and the boat's soft shadow match the model", async () => {
   for (const t of [200, 620, 800, 1350]) same(`rows 257 to 330 at ${t}`, match((await frame(t)).H, wanted(t).H, N * 257 * 4, N * 330 * 4), 0.98); // beyond the foam
 });
+
+test("the beach: wet sand, dune shadows, occlusion and foam match the model", async () => {
+  for (const t of [200, 700, 960, 1500]) same(`rows 330 to 511 at ${t}`, match((await frame(t)).H, wanted(t).H, N * 330 * 4), 0.98);
+});
