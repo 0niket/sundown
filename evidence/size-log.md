@@ -10,3 +10,4 @@ Written by `tools/golf.sh`. Every row passed the whole test suite.
 | 1206 | 24 | burst and clamp inlined, one function type |
 | 1193 | 13 | burst: one-byte angle step, signed-byte speed, saturating clamp |
 | 1165 | 28 | sky, sea and sand arithmetic; select instead of if |
+| 1162 | 3 | float constants as converted integers; renamed to kilosun |
