@@ -139,10 +139,10 @@
 043c: 41 80 01 b2                                                                                           ; 128.0, a byte shorter as a converted integer
 0440: 20 01 8b 93 94 a8 0b                                                                                  ; r * (128 - |r|)
 
-0447: 0b 26 01 00 41 80 80 10 0b 1e                                                                         ; data section: 30 bytes at 0x40000
-; fishing boat heading right: left half, 2 spare bytes, right half
-0451: 00 00 01 02 04 08 10 20 40 80 ff 7f 7f 3f 00 00
-0461: 40 c0 40 40 40 78 48 49 7b 7f ff ff fe fc
+0447: 0b 24 01 00 41 82 80 10 0b 1c                                                                         ; data section: 28 bytes at 0x40002, because memory already starts as zeros
+; fishing boat heading right: left half from row 2, 2 spare bytes, right half
+0451: 01 02 04 08 10 20 40 80 ff 7f 7f 3f 00 00
+045f: 40 c0 40 40 40 78 48 49 7b 7f ff ff fe fc
 ; .........#......  mast
 ; ........##......
 ; .......#.#......  net boom
