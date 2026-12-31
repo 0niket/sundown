@@ -23,11 +23,11 @@
 016e: 03 03 02 00 00                                                                                        ; two functions of that type
 0173: 05 04 01 01 05 05                                                                                     ; memory, 5 pages
 0179: 07 09 02 01 66 00 00 01 6d 02 00                                                                      ; exports "f" = F0, "m" = memory
-0184: 0a 87 06 02                                                                                           ; code section, 2 bodies
+0184: 0a fa 05 02                                                                                           ; code section, 2 bodies
 
 ; === F0 f(t): draw frame t ===
 ; locals: a(1) byte address, c(2) channel, y(3), d(4) daylight, p(5) pixel, e(6) scratch, q(7) ripple, k(8) person, i(9)
-0188: ee 05 01 0c 7f                                                                                        ; size, 12 x i32
+0188: e1 05 01 0c 7f                                                                                        ; size, 12 x i32
 018d: 03 40                                                                                                 ; loop
 018f: 20 01 41 80 88 08 46                                                                                  ; once the sky is done (a = row 129)
 0196: 20 00 41 ff 09 4a 71 04 40                                                                            ; and t > 1279
@@ -38,117 +38,117 @@
 01af: 41 07 76 22 0b 41 d4 e9 00 6c                                                                         ; (b = T / 128) * (13 rows + 53 px)
 01b9: 41 fc fb 01 71 41 80 a2 02 6a                                                                         ; mod (32 rows, 128 px) + row 36, x 64: the center
 01c3: 20 0c 41 03 71 22 02 6a                                                                               ; + (c = i & 3)
-01cb: 20 0c 41 06 76 41 ff 00 71 22 06                                                                      ; j = i / 64 mod 128
-01d6: 41 9f 01 6c 41 c0 00 6a 10 01                                                                         ; cos(159j)
-01e0: 20 0a 41 ff 00 71                                                                                     ; age = T mod 128
-01e6: 20 0c 41 02 76 41 0f 71 22 07 6a                                                                      ; + (w = i / 4 mod 16)
-01f1: 41 0f 6b 22 03                                                                                        ; v = age + w - 15
-01f6: 41 80 02 20 03 6b 6c 41 06 75                                                                         ; v * (256 - v) / 64: fast, then slow
-0200: 20 06 20 06 6c 41 03 76 41 ff 00 71 6c 22 04                                                          ; D = that * speed (j^2 / 8) mod 128
-020f: 6c 41 13 75 41 7c 71 6a                                                                               ; across, in whole pixels
-0217: 20 06 41 9f 01 6c 10 01                                                                               ; sin(159j)
-021f: 20 04 6c 41 0b 75                                                                                     ; * D, in rows
-0225: 20 03 20 03 6c 41 01 74 6a                                                                            ; + gravity: v^2 / 512 rows
-022e: 41 80 78 71 6a                                                                                        ; whole rows
-0233: 41 ff ff 0f 71 22 08                                                                                  ; A = that, inside the frame
-023a: 20 08 2d 00 00                                                                                        ; what is there now
-023f: 41 ff 00 20 03 6b                                                                                     ; 127 - v
-0245: 20 07 6c 41 02 75                                                                                     ; * w / 4: old sparks and old trails are dim
-024b: 20 0b 20 06 41 01 71 6a                                                                               ; b + (j & 1): two-tone
-0253: 20 02 76 41 01 71 41 01 74 75                                                                         ; bit c of it cuts this channel to a quarter
-025d: 6a b2 43 00 00 7f 43 96 a8                                                                            ; sum, at most 255
-0266: 3a 00 00                                                                                              ; store
-0269: 20 0c 41 01 6a 22 0c                                                                                  ; i += 1
-0270: 41 80 80 01 49 0d 00                                                                                  ; while i < 16384
-0277: 0b                                                                                                    ; end
-0278: 0b                                                                                                    ; end
-0279: 20 01                                                                                                 ; a, for put
-027b: 41 b0 02 20 00 41 02 76 6b                                                                            ; 304 - t/4
-0284: 20 01 41 03 71 22 02 41 28 6c 6b                                                                      ; - 40*(c = a & 3)
-028f: b2 fc 01 21 04                                                                                        ; d = max(0, that): blue goes first, red last
-0294: 20 01 41 02 76 22 05                                                                                  ; p = a >> 2
-029b: 41 08 76 22 03                                                                                        ; y = p >> 8
-02a0: 41 81 01 48 04 7f                                                                                     ; if y < 129: sky
+01cb: 20 0c 41 06 76 22 06                                                                                  ; j = i / 64
+01d2: 41 2d 6c 22 05 41 3f 6a 10 01                                                                         ; cos(angle = 45j)
+01dc: 20 0a 41 ff 00 71                                                                                     ; age = T mod 128
+01e2: 20 0c 41 02 76 41 0f 71 22 07 6a                                                                      ; + (w = i / 4 mod 16)
+01ed: 22 03                                                                                                 ; v = age + w
+01ef: 41 80 02 20 03 6b 6c 41 06 75                                                                         ; v * (256 - v) / 64: fast, then slow
+01f9: 20 06 20 06 6c 41 03 76 c0 6c 22 04                                                                   ; D = that * speed, the signed low byte of j^2 / 8
+0205: 6c 41 13 75 41 7c 71 6a                                                                               ; across, in whole pixels
+020d: 20 05 10 01                                                                                           ; sin(angle)
+0211: 20 04 6c 41 0b 75                                                                                     ; * D, in rows
+0217: 20 03 20 03 6c 41 01 74 6a                                                                            ; + gravity: v^2 / 512 rows
+0220: 41 80 78 71 6a                                                                                        ; whole rows
+0225: 41 ff ff 0f 71 22 08                                                                                  ; A = that, inside the frame
+022c: 20 08 2d 00 00                                                                                        ; what is there now
+0231: 41 ff 00 20 03 6b                                                                                     ; 127 - v
+0237: 20 07 6c 41 02 75                                                                                     ; * w / 4: old sparks and old trails are dim
+023d: 20 0b 20 06 41 01 71 6a                                                                               ; b + (j & 1): two-tone
+0245: 20 02 76 41 01 71 41 01 74 75                                                                         ; bit c of it cuts this channel to a quarter
+024f: 6a b2 43 00 00 7f 43 96 fc 01                                                                         ; sum, clamped to 0..255
+0259: 3a 00 00                                                                                              ; store
+025c: 20 0c 41 01 6a 22 0c                                                                                  ; i += 1
+0263: 41 80 80 01 49 0d 00                                                                                  ; while i < 16384
+026a: 0b                                                                                                    ; end
+026b: 0b                                                                                                    ; end
+026c: 20 01                                                                                                 ; a, for put
+026e: 41 b0 02 20 00 41 02 76 6b                                                                            ; 304 - t/4
+0277: 20 01 41 03 71 22 02 41 28 6c 6b                                                                      ; - 40*(c = a & 3)
+0282: b2 fc 01 21 04                                                                                        ; d = max(0, that): blue goes first, red last
+0287: 20 01 41 02 76 22 05                                                                                  ; p = a >> 2
+028e: 41 08 76 22 03                                                                                        ; y = p >> 8
+0293: 41 81 01 48 04 7f                                                                                     ; if y < 129: sky
 
-02a6: 20 03                                                                                                 ; y
-02a8: 41 df 00 20 02 41 c1 00 6c 6b 6c                                                                      ; * (95 - 65c)
-02b3: 41 06 75 41 3c 6a                                                                                     ; / 64 + 60
-02b9: 20 02 41 32 6c 6a                                                                                     ; + 50c: sky gradient
-02bf: 41 03 20 02 6b 41 10 74                                                                               ; (3 - c) << 16
-02c7: 20 05                                                                                                 ; p
-02c9: 41 ff 01 71 41 e0 00 6b 22 06 20 06 6c                                                                ; ((p & 255) - 96)^2
-02d6: 20 03 20 00 41 03 76 6b 41 1e 6b                                                                      ; y - t/8 - 30
-02e1: 22 06 20 06 6c 6a 41 01 72                                                                            ; squared, summed, never 0
-02ea: 6d 6a                                                                                                 ; + sun and glow = K / r^2
-02ec: 20 04 6c 41 08 75                                                                                     ; lit by d / 256
-02f2: 20 02 41 08 20 03 41 03 76 6a 6c 6a                                                                   ; + night: c * (8 + y/8)
-02fe: 20 05 20 05 6c 41 c3 84 3d 6c                                                                         ; p * p * 1000003
-0308: 41 17 76 20 04 72 45 41 07 74 6a                                                                      ; + star if top 9 bits and d are 0
+0299: 20 03                                                                                                 ; y
+029b: 41 df 00 20 02 41 c1 00 6c 6b 6c                                                                      ; * (95 - 65c)
+02a6: 41 06 75 41 3c 6a                                                                                     ; / 64 + 60
+02ac: 20 02 41 32 6c 6a                                                                                     ; + 50c: sky gradient
+02b2: 41 03 20 02 6b 41 10 74                                                                               ; (3 - c) << 16
+02ba: 20 05                                                                                                 ; p
+02bc: 41 ff 01 71 41 e0 00 6b 22 06 20 06 6c                                                                ; ((p & 255) - 96)^2
+02c9: 20 03 20 00 41 03 76 6b 41 1e 6b                                                                      ; y - t/8 - 30
+02d4: 22 06 20 06 6c 6a 41 01 72                                                                            ; squared, summed, never 0
+02dd: 6d 6a                                                                                                 ; + sun and glow = K / r^2
+02df: 20 04 6c 41 08 75                                                                                     ; lit by d / 256
+02e5: 20 02 41 08 20 03 41 03 76 6a 6c 6a                                                                   ; + night: c * (8 + y/8)
+02f1: 20 05 20 05 6c 41 c3 84 3d 6c                                                                         ; p * p * 1000003
+02fb: 41 17 76 20 04 72 45 41 07 74 6a                                                                      ; + star if top 9 bits and d are 0
 
-0313: 05                                                                                                    ; else sea or sand
-0314: 20 03 41 d0 01 6b                                                                                     ; y - 208
-031a: 20 05 10 01 41 09 75 6a                                                                               ; + sin(x) / 512: curved shore
-0322: 20 00 10 01 41 0a 75 6a                                                                               ; + sin(t) / 1024: it laps
-032a: 22 06 41 00 4a 04 7f                                                                                  ; e = distance past the shoreline; if e > 0: sand
-0331: 41 c8 01 20 02 41 32 6c 6b                                                                            ; 200 - 50c
-033a: 20 00 41 7f 73 41 3f 71                                                                               ; 63 - t mod 64: flash of the newest burst
-0342: 20 00 41 ff 09 4a 6c 20 04 6a                                                                         ; if t > 1279, + d
-034c: 6c 41 08 75                                                                                           ; lit by that / 256
-0350: 20 02 41 0a 6c 6a                                                                                     ; + 10c: moonlight
-0356: 20 05 20 05 6c 41 c3 84 3d 6c                                                                         ; p * p * 1000003
-0360: 41 1b 76 6a                                                                                           ; + grain 0..31
-0364: 05                                                                                                    ; else sea
-0365: 41 80 80 04 20 03 41 f8 00 6b 6d                                                                      ; 65536 / (y - 120): perspective
-0370: 20 00 6a                                                                                              ; + t: waves roll in
-0373: 20 05 20 05 41 06 76 6a                                                                               ; p + p/64
-037b: 10 01 41 06 75 6a                                                                                     ; + sin(that) / 64: wobbly crests
-0381: 10 01 41 06 75 21 07                                                                                  ; q = sin(all that) / 64, -64..64
-0388: 20 01 41 80 f8 0f 73                                                                                  ; a with y flipped
-038f: 20 07 41 7c 71 6a                                                                                     ; + q bytes, whole pixels
-0395: 41 ff ff 07 71 2d 00 00                                                                               ; load the sky byte there
-039d: 20 07 41 b4 01 6a 6c 41 08 75                                                                         ; * (q + 180) / 256
-03a7: 0b                                                                                                    ; end sand or sea
-03a8: 41 a0 01 20 06 20 06 6c 41 01 72 6d 6a                                                                ; + foam = 160 / (e^2 | 1)
-03b5: 0b                                                                                                    ; end sky or not
+0306: 05                                                                                                    ; else sea or sand
+0307: 20 03 41 d0 01 6b                                                                                     ; y - 208
+030d: 20 05 10 01 41 09 75 6a                                                                               ; + sin(x) / 512: curved shore
+0315: 20 00 10 01 41 0a 75 6a                                                                               ; + sin(t) / 1024: it laps
+031d: 22 06 41 00 4a 04 7f                                                                                  ; e = distance past the shoreline; if e > 0: sand
+0324: 41 c8 01 20 02 41 32 6c 6b                                                                            ; 200 - 50c
+032d: 20 00 41 7f 73 41 3f 71                                                                               ; 63 - t mod 64: flash of the newest burst
+0335: 20 00 41 ff 09 4a 6c 20 04 6a                                                                         ; if t > 1279, + d
+033f: 6c 41 08 75                                                                                           ; lit by that / 256
+0343: 20 02 41 0a 6c 6a                                                                                     ; + 10c: moonlight
+0349: 20 05 20 05 6c 41 c3 84 3d 6c                                                                         ; p * p * 1000003
+0353: 41 1b 76 6a                                                                                           ; + grain 0..31
+0357: 05                                                                                                    ; else sea
+0358: 41 80 80 04 20 03 41 f8 00 6b 6d                                                                      ; 65536 / (y - 120): perspective
+0363: 20 00 6a                                                                                              ; + t: waves roll in
+0366: 20 05 20 05 41 06 76 6a                                                                               ; p + p/64
+036e: 10 01 41 06 75 6a                                                                                     ; + sin(that) / 64: wobbly crests
+0374: 10 01 41 06 75 21 07                                                                                  ; q = sin(all that) / 64, -64..64
+037b: 20 01 41 80 f8 0f 73                                                                                  ; a with y flipped
+0382: 20 07 41 7c 71 6a                                                                                     ; + q bytes, whole pixels
+0388: 41 ff ff 07 71 2d 00 00                                                                               ; load the sky byte there
+0390: 20 07 41 b4 01 6a 6c 41 08 75                                                                         ; * (q + 180) / 256
+039a: 0b                                                                                                    ; end sand or sea
+039b: 41 a0 01 20 06 20 06 6c 41 01 72 6d 6a                                                                ; + foam = 160 / (e^2 | 1)
+03a8: 0b                                                                                                    ; end sky or not
 
-03b6: 20 02 41 03 46 41 08 74 6a                                                                            ; + 256 if c = 3: always opaque
-03bf: b2 43 00 00 7f 43 96 a8                                                                               ; at most 255
-03c7: 3a 00 00                                                                                              ; store
-03ca: 20 01 41 01 6a 22 01                                                                                  ; a += 1
-03d1: 41 80 80 10 49 0d 00                                                                                  ; while a < 0x40000
-03d8: 0b                                                                                                    ; end loop
+03a9: 20 02 41 03 46 41 08 74 6a                                                                            ; + 256 if c = 3: always opaque
+03b2: b2 43 00 00 7f 43 96 a8                                                                               ; at most 255
+03ba: 3a 00 00                                                                                              ; store
+03bd: 20 01 41 01 6a 22 01                                                                                  ; a += 1
+03c4: 41 80 80 10 49 0d 00                                                                                  ; while a < 0x40000
+03cb: 0b                                                                                                    ; end loop
 
-03d9: 03 40                                                                                                 ; loop over 8 people of 512 pixels, i
-03db: 20 09 41 09 76 41 01 6a 22 08                                                                         ; k = i / 512 + 1: 1..3 surf, 4..8 dance
-03e5: 20 00 6c 10 01 21 03                                                                                  ; h = sin(k * t): everyone has their own tempo
-03ec: 20 09 41 05 76 41 0f 71                                                                               ; row / 2
-03f4: 20 08 41 03 4a 22 02 41 04 74 72                                                                      ; + 16 if g = (k > 3): the dancer sprite
-03ff: 41 1f 71 2d 00 80 80 10                                                                               ; sprite row byte, provably inside the 32
-0407: 20 09 41 01 76 20 03 41 1f 75 73                                                                      ; column / 2, mirrored while h < 0
-0412: 41 07 71 74 41 80 01 71 04 40                                                                         ; if that bit of the row, from the left, is set
-041c: 20 08 41 d4 a9 01 6c 41 fc ff 01 71                                                                   ; k * (21 rows + 53 px), mod 32 rows
-0428: 20 03 41 80 78 71 41 c0 f0 0b 6a                                                                      ; dancers: jump by whole rows, from row 190, x 16
-0433: 20 03 41 06 75 41 7c 71 41 f8 90 08 6a                                                                ; surfers: glide by whole pixels, from row 130, x 30
-0440: 20 02 1b 6a                                                                                           ; pick by g
-0444: 20 09 41 0f 71 41 02 74 6a                                                                            ; + 4 * column
-044d: 20 09 41 04 76 41 1f 71 41 0a 74 6a                                                                   ; + 1024 * row
-0459: 41 fc ff 0f 71                                                                                        ; inside the frame
-045e: 41 80 80 80 78 36 02 00                                                                               ; = opaque black
-0466: 0b                                                                                                    ; end
-0467: 20 09 41 01 6a 22 09                                                                                  ; i += 1
-046e: 41 80 20 49 0d 00                                                                                     ; while i < 4096
-0474: 0b 41 00 0b                                                                                           ; end, return 0
+03cc: 03 40                                                                                                 ; loop over 8 people of 512 pixels, i
+03ce: 20 09 41 09 76 41 01 6a 22 08                                                                         ; k = i / 512 + 1: 1..3 surf, 4..8 dance
+03d8: 20 00 6c 10 01 21 03                                                                                  ; h = sin(k * t): everyone has their own tempo
+03df: 20 09 41 05 76 41 0f 71                                                                               ; row / 2
+03e7: 20 08 41 03 4a 22 02 41 04 74 72                                                                      ; + 16 if g = (k > 3): the dancer sprite
+03f2: 41 1f 71 2d 00 80 80 10                                                                               ; sprite row byte, provably inside the 32
+03fa: 20 09 41 01 76 20 03 41 1f 75 73                                                                      ; column / 2, mirrored while h < 0
+0405: 41 07 71 74 41 80 01 71 04 40                                                                         ; if that bit of the row, from the left, is set
+040f: 20 08 41 d4 a9 01 6c 41 fc ff 01 71                                                                   ; k * (21 rows + 53 px), mod 32 rows
+041b: 20 03 41 80 78 71 41 c0 f0 0b 6a                                                                      ; dancers: jump by whole rows, from row 190, x 16
+0426: 20 03 41 06 75 41 7c 71 41 f8 90 08 6a                                                                ; surfers: glide by whole pixels, from row 130, x 30
+0433: 20 02 1b 6a                                                                                           ; pick by g
+0437: 20 09 41 0f 71 41 02 74 6a                                                                            ; + 4 * column
+0440: 20 09 41 04 76 41 1f 71 41 0a 74 6a                                                                   ; + 1024 * row
+044c: 41 fc ff 0f 71                                                                                        ; inside the frame
+0451: 41 80 80 80 78 36 02 00                                                                               ; = opaque black
+0459: 0b                                                                                                    ; end
+045a: 20 09 41 01 6a 22 09                                                                                  ; i += 1
+0461: 41 80 20 49 0d 00                                                                                     ; while i < 4096
+0467: 0b 41 00 0b                                                                                           ; end, return 0
 
 ; === F1 sin(x) -> about 4096 * sin(2 pi x / 256), as a parabola ===
-0478: 15 01 01 7d                                                                                           ; size, local: f32 r(1)
-047c: 20 00 c0 b2 22 01                                                                                     ; r = (signed byte) x
-0482: 43 00 00 00 43                                                                                        ; 128.0
-0487: 20 01 8b 93 94 a8 0b                                                                                  ; r * (128 - |r|)
+046b: 15 01 01 7d                                                                                           ; size, local: f32 r(1)
+046f: 20 00 c0 b2 22 01                                                                                     ; r = (signed byte) x
+0475: 43 00 00 00 43                                                                                        ; 128.0
+047a: 20 01 8b 93 94 a8 0b                                                                                  ; r * (128 - |r|)
 
-048e: 0b 26 01 00 41 80 80 10 0b 1e                                                                         ; data section: 30 bytes at 0x40000
+0481: 0b 26 01 00 41 80 80 10 0b 1e                                                                         ; data section: 30 bytes at 0x40000
 ; surfer: leaning forward, arms out, on a board
-0498: 0c 0c 98 7e 19 18 1c 36                                                                               ; ....##..  ....##..  #..##...  .######.  ...##..#  ...##...  ...###..  ..##.##.
-04a0: 62 41 fe 3f 00 00 00 00                                                                               ; .##...#.  .#.....#  #######.  ..######
+048b: 0c 0c 98 7e 19 18 1c 36                                                                               ; ....##..  ....##..  #..##...  .######.  ...##..#  ...##...  ...###..  ..##.##.
+0493: 62 41 fe 3f 00 00 00 00                                                                               ; .##...#.  .#.....#  #######.  ..######
 ; dancer: arm up, leg out
-04a8: 19 19 1a 3c 78 b8 b8 30                                                                               ; ...##..#  ...##..#  ...##.#.  ..####..  .####...  #.###...  #.###...  ..##....
-04b0: 38 3c 6c 46 c2 83                                                                                     ; ..###...  ..####..  .##.##..  .#...##.  ##....#.  #.....##
+049b: 19 19 1a 3c 78 b8 b8 30                                                                               ; ...##..#  ...##..#  ...##.#.  ..####..  .####...  #.###...  #.###...  ..##....
+04a3: 38 3c 6c 46 c2 83                                                                                     ; ..###...  ..####..  .##.##..  .#...##.  ##....#.  #.....##
