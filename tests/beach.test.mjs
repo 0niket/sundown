@@ -155,3 +155,19 @@ test("no t traps, even outside the loop", async () => {
   for (const t of [-1, -2147483648, 2147483647, 2047, 2048, 65535, 1e9]) await frame(t);
   for (let t = 1280; t < 2048; t += 7) await frame(t);
 });
+
+test("each burst lights up the sand", async () => {
+  for (const t0 of [1280, 1344, 1408, 1920]) {
+    const flash = lum(mean(await frame(t0 + 2), 0, 240, 256, 256)), later = lum(mean(await frame(t0 + 60), 0, 240, 256, 256));
+    assert.ok(flash > later + 20, `sand ${flash} at the burst, ${later} later`);
+  }
+});
+
+test("sparks scatter instead of swirling: every direction has near and far ones", async () => {
+  // One burst alone, 60 ticks old. Compare each octant's nearest and farthest bright pixel from the centroid.
+  const p = await frame(1340), q = [];
+  for (let i = 0; i < 131072; i += 4) if (p[i] + p[i + 1] + p[i + 2] > 300) q.push([(i >> 2) & 255, i >> 10]);
+  const cx = avgX(q), cy = q.reduce((a, [, y]) => a + y, 0) / q.length, near = Array(8).fill(1e9), far = Array(8).fill(0);
+  for (const [x, y] of q) { const o = Math.floor((Math.atan2(y - cy, x - cx) / Math.PI + 1) * 4) % 8, r = Math.hypot(x - cx, y - cy); near[o] = Math.min(near[o], r); far[o] = Math.max(far[o], r); }
+  assert.ok(far.every((r, i) => r > 1.6 * near[i] && r > 25), `near ${near.map(Math.round)} far ${far.map(Math.round)}`);
+});
