@@ -1,0 +1,52 @@
+$ sha256sum index.html
+6db461c92e7fa71465edb1f3918b4bcfc41ade7f9a85cf89edda07bc0ce468fa  index.html
+
+$ wc -c index.html
+1161 index.html
+
+$ file index.html
+index.html: WebAssembly (wasm) binary module version 0x1 (MVP)
+
+$ zero --version
+zero 0.21.0 (linux-x86_64)
+
+$ zero verify-wasm-leaf --wasm index.html --target wasm32-browser
+{
+  "ok": true,
+  "code": "verified",
+  "message": "verified 2 wasm32 function(s) under profile zerolang-wasm32-browser-v1",
+  "profile": "zerolang-wasm32-browser-v1",
+  "target": "wasm32-browser",
+  "leaf": {
+    "bytes": 1161,
+    "sha256": "sha256:6db461c92e7fa71465edb1f3918b4bcfc41ade7f9a85cf89edda07bc0ce468fa",
+    "funcIndex": null
+  },
+  "facts": {
+    "bytes": 726,
+    "instructions": 423,
+    "locals": 15,
+    "loops": 3,
+    "boundedLoops": 3,
+    "calls": 7,
+    "indirectCalls": 0,
+    "memoryOps": 6,
+    "maxStackDepth": 8,
+    "usesSimd": false,
+    "writesMemory": true,
+    "memoryBytes": 327680,
+    "maxGrowPages": 0
+  },
+  "oracle": {
+    "used": true,
+    "name": "builtin-wasm32",
+    "checked": 423
+  },
+  "offset": null,
+  "bytesHex": null,
+  "violatedInvariant": null,
+  "disagreements": []
+}
+
+$ node tools/bench.mjs   # Intel Xeon 2.10 GHz cloud VM, Node v22.24.0
+2048 frames: median 3.65 ms, p99 3.93 ms, worst 4.99 ms (budget 16 ms)
