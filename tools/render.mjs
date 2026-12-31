@@ -3,14 +3,14 @@
 import { readFileSync, writeFileSync } from "node:fs";
 import { deflateSync, crc32 } from "node:zlib";
 const [out, scale, cols, ...ts] = process.argv.slice(2);
-const S = +scale, C = +cols, R = Math.ceil(ts.length / C), W = 256 * S * C, H = 256 * S * R;
+const S = +scale, C = +cols, R = Math.ceil(ts.length / C), W = 512 * S * C, H = 512 * S * R;
 const { instance } = await WebAssembly.instantiate(readFileSync(new URL("../index.html", import.meta.url)));
 const { f, m } = instance.exports, raw = Buffer.alloc((W * 3 + 1) * H);
 ts.forEach((t, k) => {
   f(+t);
-  const p = new Uint8Array(m.buffer), ox = (k % C) * 256 * S, oy = Math.floor(k / C) * 256 * S;
-  for (let y = 0; y < 256 * S; y++) for (let x = 0; x < 256 * S; x++) {
-    const a = (Math.floor(y / S) * 256 + Math.floor(x / S)) * 4, o = (oy + y) * (W * 3 + 1) + 1 + (ox + x) * 3;
+  const p = new Uint8Array(m.buffer), ox = (k % C) * 512 * S, oy = Math.floor(k / C) * 512 * S;
+  for (let y = 0; y < 512 * S; y++) for (let x = 0; x < 512 * S; x++) {
+    const a = (Math.floor(y / S) * 512 + Math.floor(x / S)) * 4, o = (oy + y) * (W * 3 + 1) + 1 + (ox + x) * 3;
     raw[o] = p[a]; raw[o + 1] = p[a + 1]; raw[o + 2] = p[a + 2];
   }
 });
