@@ -1,7 +1,7 @@
 // The native x86-64 program against the same reference model as the web version.
 import { test, before } from "node:test";
 import assert from "node:assert/strict";
-import { execFileSync } from "node:child_process";
+import { execFileSync, spawn } from "node:child_process";
 import { mkdtempSync, readFileSync, statSync } from "node:fs";
 import { tmpdir } from "node:os";
 import * as model from "./model.mjs";
@@ -34,4 +34,16 @@ test("native: the 3D show, lettering, boat and lamp", { skip }, () => {
 
 test("native: sea and beach", { skip }, () => {
   for (const t of TICKS) same(`rows 257 to 511 at ${t}`, match(got("H", t), wanted(t).H, N * 257 * 4, N * N * 4), 0.97);
+});
+
+const psnr = (a, b) => { let e = 0; for (let i = 0; i < a.length; i++) e += (a[i] - b[i]) ** 2; return 10 * Math.log10(255 ** 2 / (e / a.length)); };
+test("native: bloom, film curve and the finished pictures", { skip }, () => {
+  for (const t of TICKS) { same(`bloom at ${t}`, match(got("B", t), wanted(t).B, 0, 64 * 64 * 4), 0.99); const p = psnr(got("out", t, Uint8Array), wanted(t).out); assert.ok(p > 38, `picture at ${t}: PSNR ${p.toFixed(1)} dB`); }
+});
+
+test("native: run by the operating system, it streams 1,024 pictures and stops", { skip, timeout: 240000 }, async () => {
+  const child = spawn(exe, { stdio: ["ignore", "pipe", "inherit"] }), HEAD = Buffer.from("P7 WIDTH 512\nHEIGHT 512 DEPTH 4\nMAXVAL 255\nTUPLTYPE RGB_ALPHA\nENDHDR\n"), SIZE = HEAD.length + N * N * 4;
+  const picture = Buffer.alloc(SIZE); let have = 0, n = 0;
+  for await (let chunk of child.stdout) while (chunk.length) { const c = chunk.copy(picture, have); have += c; chunk = chunk.subarray(c); if (have === SIZE) { assert.ok(picture.subarray(0, HEAD.length).equals(HEAD), `header ${n}`); if (TICKS.includes(2 * n)) { const p = psnr(picture.subarray(HEAD.length), wanted(2 * n).out); assert.ok(p > 38, `picture ${n}: PSNR ${p.toFixed(1)} dB`); } n++; have = 0; } }
+  assert.equal(n, 1024); assert.equal(have, 0); assert.equal(child.exitCode ?? await new Promise((r) => child.on("exit", r)), 0);
 });
