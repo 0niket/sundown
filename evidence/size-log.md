@@ -20,3 +20,4 @@ Written by `tools/golf.sh`. Every row passed the whole test suite.
 | 2323 | 6 | refactor, all frames identical: share the distance from the horizon |
 | 2319 | 4 | refactor, all frames identical: share x, and describe the locals |
 | 5512 | -192 | perf: sample textures without function calls (first frame 226 ms, day 52.7 ms, sunset 51.5 ms, show 62.4 ms in Chrome 159.0.8154.112) |
+| 5576 | -64 | perf: shoreline table, no sea under dry sand, no sun march at night (first frame 205 ms, day 45.4 ms, sunset 45.6 ms, show 47.7 ms in Chrome 159.0.8154.112) |

@@ -151,8 +151,8 @@ export const frame = (t) => {
     let out = mul(add(mul(mirror(x + nx * (8 + 0.3 * q), 256 - abs(0.8 * q - ny * (30 + 0.9 * q))), fresnel), mul(mul(colour(8), D), glow), mul(colour(4), 0.2)), shade);
     if (shore > -60) {
       const n = sample(T, 9, x * 1.1, y * 2.9), f = sample(T, 9, x * 1.4 + t / 11, y * 3.1 - t / 9)[0], grain = hash(i * 3 + 5); let over = 0;
-      for (let j = 1; j < 6; j++) over += max(0, sample(T, 9, (x + (192 - x) * j / 64) * 1.1, (y - 1.6 * j) * 2.9)[0] - n[0] - j * (260 - sunY) / 5200);
-      const wet = smooth(shore, 52, -1 / 48), sunlit = 0.32 + 0.75 / (1 + 5 * over) * clamp(0.75 - 9 * n[2]);
+      for (let j = 1; j < 4; j++) over += max(0, sample(T, 9, (x + (192 - x) * j / 64) * 1.1, (y - 1.6 * j) * 2.9)[0] - n[0] - j * (260 - sunY) / 5200);
+      const wet = smooth(shore, 52, -1 / 48), sunlit = 0.32 + 0.75 / (1 + 8 * over) * clamp(0.75 - 9 * n[2]);
       const light = add(mul(D, sunlit), colour(10), mul(colour(11), flash)), albedo = mul(colour(9), (0.8 + 0.16 * grain + 0.3 * n[0]) / (1 + 2.2 * max(0, n[3])));
       let sand = mul(albedo, light); sand = mix(sand, add(mul(sand, 0.35), mul(mirror(x + 160 * n[1], 256 - 0.75 * q + 160 * n[2]), 0.4)), wet);
       const lace = smooth(abs(f - 0.47), 0.05, -33) * smooth(shore, -58, 0.02) * 0.75, edge = smooth(shore + 26 * (f - 0.5), -16, 0.08);

@@ -8,439 +8,446 @@
 ; 0x9A000  bloom, 64x64, and 0x9C000 a copy to blur from
 ; 0x9E000  data: palette, lettering, boat
 
-0000: 00 61 73 6d 01 00 00 00                                                                                           ; \0asm, version 1
+0000: 00 61 73 6d 01 00 00 00                                                                                        ; \0asm, version 1
 
 ; === The web page. Custom section with an empty name, ignored by WebAssembly ===
 ; The browser reads "\0asm" as a few black characters on black, runs the script, and takes the rest as a comment.
-0008: 00 d6 02 00                                                                                                       ; custom section, 342 bytes, name length 0
-000c: 3c 62 6f 64 79 20 62 67 63 6f 6c 6f 72 3d 30 3e                                                                   ; <body bgcolor=0>
-001c: 3c 63 65 6e 74 65 72 3e                                                                                           ; <center>
-0024: 3c 63 61 6e 76 61 73 20 69 64 3d 63 20 77 69 64 74 68 3d 35 31 32 20 68 65 69 67 68 74 3d 35 31 32 20             ; <canvas id=c width=512 height=512
-0046: 73 74 79 6c 65 3d 77 69 64 74 68 3a 39 30 76 6d 69 6e 3e                                                          ; style=width:90vmin>
-0059: 3c 73 63 72 69 70 74 20 74 79 70 65 3d 6d 6f 64 75 6c 65 3e                                                       ; <script type=module>
+0008: 00 d6 02 00                                                                                                    ; custom section, 342 bytes, name length 0
+000c: 3c 62 6f 64 79 20 62 67 63 6f 6c 6f 72 3d 30 3e                                                                ; <body bgcolor=0>
+001c: 3c 63 65 6e 74 65 72 3e                                                                                        ; <center>
+0024: 3c 63 61 6e 76 61 73 20 69 64 3d 63 20 77 69 64 74 68 3d 35 31 32 20 68 65 69 67 68 74 3d 35 31 32 20          ; <canvas id=c width=512 height=512
+0046: 73 74 79 6c 65 3d 77 69 64 74 68 3a 39 30 76 6d 69 6e 3e                                                       ; style=width:90vmin>
+0059: 3c 73 63 72 69 70 74 20 74 79 70 65 3d 6d 6f 64 75 6c 65 3e                                                    ; <script type=module>
 006d: 6c 65 74 7b 66 2c 6d 7d 3d 28 61 77 61 69 74 20 57 65 62 41 73 73 65 6d 62 6c 79 2e 69 6e 73 74 61 6e 74 69 61 74 65 28 ; let{f,m}=(await WebAssembly.instantiate(
-0095: 61 77 61 69 74 28 61 77 61 69 74 20 66 65 74 63 68 28 22 22 29 29 2e 62 79 74 65 73 28 29 29 29                   ; await(await fetch("")).bytes()))
-00b5: 2e 69 6e 73 74 61 6e 63 65 2e 65 78 70 6f 72 74 73 3b                                                             ; .instance.exports;
-00c7: 73 65 74 49 6e 74 65 72 76 61 6c 28 65 3d 3e                                                                      ; setInterval(e=>
-00d6: 63 2e 67 65 74 43 6f 6e 74 65 78 74 28 22 32 64 22 29 2e 70 75 74 49 6d 61 67 65 44 61 74 61 28                   ; c.getContext("2d").putImageData(
+0095: 61 77 61 69 74 28 61 77 61 69 74 20 66 65 74 63 68 28 22 22 29 29 2e 62 79 74 65 73 28 29 29 29                ; await(await fetch("")).bytes()))
+00b5: 2e 69 6e 73 74 61 6e 63 65 2e 65 78 70 6f 72 74 73 3b                                                          ; .instance.exports;
+00c7: 73 65 74 49 6e 74 65 72 76 61 6c 28 65 3d 3e                                                                   ; setInterval(e=>
+00d6: 63 2e 67 65 74 43 6f 6e 74 65 78 74 28 22 32 64 22 29 2e 70 75 74 49 6d 61 67 65 44 61 74 61 28                ; c.getContext("2d").putImageData(
 00f6: 6e 65 77 20 49 6d 61 67 65 44 61 74 61 28 6e 65 77 20 55 69 6e 74 38 43 6c 61 6d 70 65 64 41 72 72 61 79 28 6d 2e 62 75 66 66 65 72 2c 30 2c 31 3c 3c 32 30 29 2c 35 31 32 29 2c 66 28 70 65 72 66 6f 72 6d 61 6e 63 65 2e 6e 6f 77 28 29 2f 31 36 25 32 30 34 38 29 2c 30 29 2c 31 36 29 ; new ImageData(new Uint8ClampedArray(m.buffer,0,1<<20),512),f(performance.now()/16%2048),0),16)
-0154: 3c 2f 73 63 72 69 70 74 3e 3c 21 2d 2d                                                                            ; </script><!--
+0154: 3c 2f 73 63 72 69 70 74 3e 3c 21 2d 2d                                                                         ; </script><!--
 
-0161: 01 42 0b                                                                                                          ; type section, 11 types
-0164: 60 01 7f 01 7f                                                                                                    ; T0 (i32) -> i32
-0169: 60 01 7f 01 7d                                                                                                    ; T1 (i32) -> f32
-016e: 60 01 7f 01 7b                                                                                                    ; T2 (i32) -> v128
-0173: 60 02 7f 7b 00                                                                                                    ; T3 (i32, v128) -> ()
-0178: 60 01 7d 01 7d                                                                                                    ; T4 (f32) -> f32
-017d: 60 03 7d 7d 7d 01 7d                                                                                              ; T5 (f32, f32, f32) -> f32
-0184: 60 02 7d 7d 01 7b                                                                                                 ; T6 (f32, f32) -> v128
-018a: 60 03 7b 7b 7d 01 7b                                                                                              ; T7 (v128, v128, f32) -> v128
-0191: 60 03 7d 7d 7b 00                                                                                                 ; T8 (f32, f32, v128) -> ()
-0197: 60 04 7f 7f 7d 7d 01 7d                                                                                           ; T9 (i32, i32, f32, f32) -> f32
-019f: 60 02 7d 7d 01 7d                                                                                                 ; T10 (f32, f32) -> f32
-01a5: 03 11 10 00 01 01 02 02 03 04 04 05 06 06 07 08 09 0a 06                                                          ; F0 f, F1 hash, F2 height, F3 colour, F4 load, F5 store, F6 sin, F7 exp, F8 smooth, F9 bloom, F10 noise, F11 mix, F12 splat, F13 dots, F14 cloud, F15 mirror
-01b8: 05 06 01 01 80 02 80 02                                                                                           ; memory, 256 pages
-01c0: 07 09 02 01 66 00 00 01 6d 02 00                                                                                  ; exports "f" = F0, "m" = memory
-01cb: 0a ec 24 10                                                                                                       ; code section, 16 bodies
+0161: 01 42 0b                                                                                                       ; type section, 11 types
+0164: 60 01 7f 01 7f                                                                                                 ; T0 (i32) -> i32
+0169: 60 01 7f 01 7d                                                                                                 ; T1 (i32) -> f32
+016e: 60 01 7f 01 7b                                                                                                 ; T2 (i32) -> v128
+0173: 60 02 7f 7b 00                                                                                                 ; T3 (i32, v128) -> ()
+0178: 60 01 7d 01 7d                                                                                                 ; T4 (f32) -> f32
+017d: 60 03 7d 7d 7d 01 7d                                                                                           ; T5 (f32, f32, f32) -> f32
+0184: 60 02 7d 7d 01 7b                                                                                              ; T6 (f32, f32) -> v128
+018a: 60 03 7b 7b 7d 01 7b                                                                                           ; T7 (v128, v128, f32) -> v128
+0191: 60 03 7d 7d 7b 00                                                                                              ; T8 (f32, f32, v128) -> ()
+0197: 60 04 7f 7f 7d 7d 01 7d                                                                                        ; T9 (i32, i32, f32, f32) -> f32
+019f: 60 02 7d 7d 01 7d                                                                                              ; T10 (f32, f32) -> f32
+01a5: 03 11 10 00 01 01 02 02 03 04 04 05 06 06 07 08 09 0a 06                                                       ; F0 f, F1 hash, F2 height, F3 colour, F4 load, F5 store, F6 sin, F7 exp, F8 smooth, F9 bloom, F10 noise, F11 mix, F12 splat, F13 dots, F14 cloud, F15 mirror
+01b8: 05 06 01 01 80 02 80 02                                                                                        ; memory, 256 pages
+01c0: 07 09 02 01 66 00 00 01 6d 02 00                                                                               ; exports "f" = F0, "m" = memory
+01cb: 0a ac 25 10                                                                                                    ; code section, 16 bodies
 
 ; === F0 f(t): draw frame t ===
 ; i32: i(1) x(2) y(3) k(4) n(5) w(6) id(7) j(8) p(9). f32: t(10) sun row(11) daylight(12), the rest per section. v128: daylight D(40), flash(41), scratch(42..44)
-01cf: c9 1d 03 09 7f 1e 7d 05 7b                                                                                        ; size, 9 x i32, 30 x f32, 5 x v128
+01cf: 89 1e 03 09 7f 1e 7d 05 7b                                                                                     ; size, 9 x i32, 30 x f32, 5 x v128
 
 ; --- 0. First call only: bake the noise. Eight octaves; each pixel blends the 4 corners of its cell ---
-01d8: 41 00 28 02 80 80 c0 02 45 04 40                                                                                  ; if the texture is empty
-01e3: 03 40                                                                                                             ; loop, i(1) = pixel p(18 bits) octave(3) corner(2)
-01e5: 20 01 41 05 76 22 05 41 04 74 41 f0 ff ff 01 71                                                                   ; p(5), its address for the store
-01f5: 20 05 10 02                                                                                                       ; height so far
-01f9: 41 80 01 20 01 41 02 76 41 07 71 76 22 04 b2 43 00 00 80 3b 94                                                    ; cell size S(4) = 128 >> octave; weight S / 256
-020e: 20 05 20 04 41 01 6b 71 b2 20 04 b2 95 41 00 b2 41 01 b2 10 08                                                    ; smooth(x within the cell)
-0223: 41 01 b2 93 20 01 41 01 71 b2 92 94                                                                               ; - 1 + corner x
-022f: 20 05 41 09 76 20 04 41 01 6b 71 b2 20 04 b2 95 41 00 b2 41 01 b2 10 08                                           ; smooth(y within the cell)
-0247: 41 01 b2 93 20 01 41 01 76 41 01 71 b2 92 94 8b                                                                   ; - 1 + corner y; without the sign, the four weights sum to 1
-0257: 20 05 20 04 41 01 6b 41 81 04 6c 41 7f 73 22 06 71                                                                ; the cell: p with the low bits of x and y cleared, mask(6)
-0268: 20 01 41 01 71 20 04 6c 6a 20 01 41 01 76 41 01 71 20 04 6c 41 09 74 6a                                           ; + S, + 512 S
-0280: 41 ff ff 0f 71 20 06 71 10 01 94 92                                                                               ; wrapped; * hash; + height so far
-028c: 38 02 80 80 c0 02                                                                                                 ; store
-0292: 20 01 41 01 6a 22 01 41 80 80 80 04 49 0d 00 0b                                                                   ; while i < 2^23
-02a2: 03 40                                                                                                             ; loop, j(8) = pixel: slopes and hollowness from the neighbours
-02a4: 20 08 41 04 74 22 09 20 08 41 01 6a 10 02 20 08 41 7f 6a 10 02 93 38 02 84 80 c0 02                               ; h(right) - h(left)
-02c0: 20 09 20 08 41 80 04 6a 10 02 20 08 41 80 7c 6a 10 02 93 38 02 88 80 c0 02                                        ; h(below) - h(above)
-02d9: 20 09 20 08 41 08 6a 10 02 20 08 41 78 6a 10 02 92 20 08 41 80 20 6a 10 02 92 20 08 41 80 60 6a 10 02 92          ; the four neighbours 8 away
-02fc: 20 08 10 02 41 04 b2 94 93 38 02 8c 80 c0 02                                                                      ; - 4h
-030b: 20 08 41 01 6a 22 08 41 80 80 10 49 0d 00 0b                                                                      ; while j < 512 * 512
-031a: 0b                                                                                                                ; end
+01d8: 41 00 28 02 80 80 c0 02 45 04 40                                                                               ; if the texture is empty
+01e3: 03 40                                                                                                          ; loop, i(1) = pixel p(18 bits) octave(3) corner(2)
+01e5: 20 01 41 05 76 22 05 41 04 74 41 f0 ff ff 01 71                                                                ; p(5), its address for the store
+01f5: 20 05 10 02                                                                                                    ; height so far
+01f9: 41 80 01 20 01 41 02 76 41 07 71 76 22 04 b2 43 00 00 80 3b 94                                                 ; cell size S(4) = 128 >> octave; weight S / 256
+020e: 20 05 20 04 41 01 6b 71 b2 20 04 b2 95 41 00 b2 41 01 b2 10 08                                                 ; smooth(x within the cell)
+0223: 41 01 b2 93 20 01 41 01 71 b2 92 94                                                                            ; - 1 + corner x
+022f: 20 05 41 09 76 20 04 41 01 6b 71 b2 20 04 b2 95 41 00 b2 41 01 b2 10 08                                        ; smooth(y within the cell)
+0247: 41 01 b2 93 20 01 41 01 76 41 01 71 b2 92 94 8b                                                                ; - 1 + corner y; without the sign, the four weights sum to 1
+0257: 20 05 20 04 41 01 6b 41 81 04 6c 41 7f 73 22 06 71                                                             ; the cell: p with the low bits of x and y cleared, mask(6)
+0268: 20 01 41 01 71 20 04 6c 6a 20 01 41 01 76 41 01 71 20 04 6c 41 09 74 6a                                        ; + S, + 512 S
+0280: 41 ff ff 0f 71 20 06 71 10 01 94 92                                                                            ; wrapped; * hash; + height so far
+028c: 38 02 80 80 c0 02                                                                                              ; store
+0292: 20 01 41 01 6a 22 01 41 80 80 80 04 49 0d 00 0b                                                                ; while i < 2^23
+02a2: 03 40                                                                                                          ; loop, j(8) = pixel: slopes and hollowness from the neighbours
+02a4: 20 08 41 04 74 22 09 20 08 41 01 6a 10 02 20 08 41 7f 6a 10 02 93 38 02 84 80 c0 02                            ; h(right) - h(left)
+02c0: 20 09 20 08 41 80 04 6a 10 02 20 08 41 80 7c 6a 10 02 93 38 02 88 80 c0 02                                     ; h(below) - h(above)
+02d9: 20 09 20 08 41 08 6a 10 02 20 08 41 78 6a 10 02 92 20 08 41 80 20 6a 10 02 92 20 08 41 80 60 6a 10 02 92       ; the four neighbours 8 away
+02fc: 20 08 10 02 41 04 b2 94 93 38 02 8c 80 c0 02                                                                   ; - 4h
+030b: 20 08 41 01 6a 22 08 41 80 80 10 49 0d 00 0b                                                                   ; while j < 512 * 512
+031a: 0b                                                                                                             ; end
 
 ; --- 1. This moment: light, sun and flashes ---
-031b: 20 00 b2 21 0a                                                                                                    ; t(10)
-0320: 41 3c b2 20 0a 43 00 00 80 3e 94 92 21 0b                                                                         ; sun row(11) = 60 + t / 4
-032e: 43 00 00 98 44 20 0a 93 43 00 00 80 3a 94 fd 13 41 11 10 03 fd e5 01                                              ; (1216 - t) / 1024 - colour 17: blue goes first, red last
-0345: 41 00 fd 11 fd e9 01 22 28 fd 1f 00 21 0c                                                                         ; D(40) = max(0, that): daylight, and its red(12)
-0353: 41 00 21 04 03 40                                                                                                 ; loop over 64 shells, k(4): the light of new bursts, flash(41)
-0359: 20 00 41 80 0a 6b 20 04 41 0b 6c 6b 22 05 41 00 4e 04 40                                                          ; n(5) = t - 1280 - 11k ticks since it burst; if it has
-036c: 20 29 20 04 41 05 70 41 0c 6a 10 03                                                                               ; + colour 12 + k mod 5
-0378: 41 01 b2 20 05 b2 43 00 00 40 3d 94 93 41 00 b2 97 22 0f 20 0f 94                                                 ; * max(0, 1 - 3n / 64)^2
-038e: 20 04 41 05 6c 41 03 6a 10 01 41 01 b2 92 95 fd 13 fd e6 01 fd e4 01 21 29 0b                                     ; / its distance
+031b: 20 00 b2 21 0a                                                                                                 ; t(10)
+0320: 41 3c b2 20 0a 43 00 00 80 3e 94 92 21 0b                                                                      ; sun row(11) = 60 + t / 4
+032e: 43 00 00 98 44 20 0a 93 43 00 00 80 3a 94 fd 13 41 11 10 03 fd e5 01                                           ; (1216 - t) / 1024 - colour 17: blue goes first, red last
+0345: 41 00 fd 11 fd e9 01 22 28 fd 1f 00 21 0c                                                                      ; D(40) = max(0, that): daylight, and its red(12)
+0353: 41 00 21 04 03 40                                                                                              ; loop over 64 shells, k(4): the light of new bursts, flash(41)
+0359: 20 00 41 80 0a 6b 20 04 41 0b 6c 6b 22 05 41 00 4e 04 40                                                       ; n(5) = t - 1280 - 11k ticks since it burst; if it has
+036c: 20 29 20 04 41 05 70 41 0c 6a 10 03                                                                            ; + colour 12 + k mod 5
+0378: 41 01 b2 20 05 b2 43 00 00 40 3d 94 93 41 00 b2 97 22 0f 20 0f 94                                              ; * max(0, 1 - 3n / 64)^2
+038e: 20 04 41 05 6c 41 03 6a 10 01 41 01 b2 92 95 fd 13 fd e6 01 fd e4 01 21 29 0b                                  ; / its distance
 03a8: 20 04 41 01 6a 22 04 41 c0 00 49 0d 00 0b
 
 ; --- 2. Clouds: noise on a flat layer overhead, seen in perspective ---
-03b6: 41 00 21 01 03 40                                                                                                 ; loop over 258 rows, i(1)
-03bc: 20 01 41 02 74                                                                                                    ; its address, for the store
-03c1: 20 01 41 ff 03 71 41 80 02 6b b2                                                                                  ; x - 256
-03cc: 43 00 a0 0c 46 43 00 00 91 43 20 01 41 09 76 b2 93 95 22 0f 94 43 00 00 80 3c 94                                  ; * z / 64, z(15) = 9000 / (290 - y)
-03e7: 43 00 00 94 43 92 20 0a 43 ab aa aa 3d 94 92                                                                      ; + 296 + t / 12: they drift
-03f6: 20 0f 41 04 b2 94 41 3c b2 92 20 0a 43 cd cc cc 3c 94 92                                                          ; 4z + 60 + t / 40
-0409: 10 0a fd 1f 00 43 66 66 66 40 94 43 00 00 e0 3f 93 41 00 b2 97                                                    ; max(0, 3.6 * noise - 1.75)
-041e: 38 02 80 80 c0 04                                                                                                 ; store
-0424: 20 01 41 01 6a 22 01 41 80 88 08 49 0d 00 0b                                                                      ; while i < 258 * 512
+03b6: 41 00 21 01 03 40                                                                                              ; loop over 258 rows, i(1)
+03bc: 20 01 41 02 74                                                                                                 ; its address, for the store
+03c1: 20 01 41 ff 03 71 41 80 02 6b b2                                                                               ; x - 256
+03cc: 43 00 a0 0c 46 43 00 00 91 43 20 01 41 09 76 b2 93 95 22 0f 94 43 00 00 80 3c 94                               ; * z / 64, z(15) = 9000 / (290 - y)
+03e7: 43 00 00 94 43 92 20 0a 43 ab aa aa 3d 94 92                                                                   ; + 296 + t / 12: they drift
+03f6: 20 0f 41 04 b2 94 41 3c b2 92 20 0a 43 cd cc cc 3c 94 92                                                       ; 4z + 60 + t / 40
+0409: 10 0a fd 1f 00 43 66 66 66 40 94 43 00 00 e0 3f 93 41 00 b2 97                                                 ; max(0, 3.6 * noise - 1.75)
+041e: 38 02 80 80 c0 04                                                                                              ; store
+0424: 20 01 41 01 6a 22 01 41 80 88 08 49 0d 00 0b                                                                   ; while i < 258 * 512
 
 ; --- 3. Sky: HDR air, sun, clouds and stars ---
-0433: 41 00 21 01 03 40                                                                                                 ; loop over 257 rows, i(1)
-0439: 43 00 00 40 43 20 01 41 ff 03 71 b2 22 0d 93 22 0f 20 0f 94                                                       ; x(13); dx(15) = 192 - x, squared
-044d: 20 0b 20 01 41 09 76 b2 22 0e 93 22 10 20 10 94 92 43 00 00 80 37 94 21 11                                        ; y(14); dy(16) = sun row - y; r2(17) = both squared / 65536
-0466: 20 0d 20 0e 10 0e 21 12                                                                                           ; cloud here(18)
+0433: 41 00 21 01 03 40                                                                                              ; loop over 257 rows, i(1)
+0439: 43 00 00 40 43 20 01 41 ff 03 71 b2 22 0d 93 22 0f 20 0f 94                                                    ; x(13); dx(15) = 192 - x, squared
+044d: 20 0b 20 01 41 09 76 b2 22 0e 93 22 10 20 10 94 92 43 00 00 80 37 94 21 11                                     ; y(14); dy(16) = sun row - y; r2(17) = both squared / 65536
+0466: 20 0d 20 0e 10 0e 21 12                                                                                        ; cloud here(18)
 ; Volumetric light: march 8 steps to the sun through the cloud, way(19)
-046e: 41 00 21 08 41 00 b2 21 13 03 40                                                                                  ; loop, j(8)
-0479: 20 13 20 0d 20 0f 20 08 41 01 6a 22 08 b2 41 09 b2 95 22 17 94 92                                                 ; x + dx * j / 9
-048f: 20 0e 20 10 20 17 94 92 10 0e 92 21 13                                                                            ; y + dy * j / 9; way += cloud there
-049c: 20 08 41 08 49 0d 00 0b
-04a4: 41 01 b2 41 01 b2 20 13 43 00 00 00 3f 94 92 95 21 16                                                             ; L(22) = 1 / (1 + way / 2)
-04b6: 20 12 41 00 b2 43 66 66 e6 3f 10 08 21 14                                                                         ; cover(20)
-04c4: 43 8f c2 f5 3c 20 11 43 0a d7 23 3c 92 95 21 15                                                                   ; halo(21) = 0.03 / (r2 + 0.01)
-04d4: 20 01 41 04 74                                                                                                    ; its address, for the store
-04d9: 41 00 10 03 41 01 10 03 20 0e 43 00 00 80 3b 94 22 17 20 17 94 10 0b                                              ; air: top to horizon by v^2, v(23) = y / 256
-04f0: 41 02 10 03                                                                                                       ; + sun colour *
-04f4: 20 16 20 15 41 01 b2 41 06 b2 20 11 94 43 cd cc 8c 3f 92 95 92 94                                                 ; (L * (halo + 1 / (6 r2 + 1.1))
-050a: 43 00 00 b4 42 20 11 91 43 68 91 6d 3d 43 00 00 a0 c2 10 08 94 41 01 b2 20 14 93 94 92                            ; + 90 inside the disc, where no cloud covers it)
-0527: fd 13 fd e6 01 fd e4 01
-052f: 41 03 10 03 41 02 10 03 43 cd cc cc 3f 20 15 20 15 92 92 fd 13 fd e6 01                                           ; cloud: from shade to sun colour * (1.6 + 2 halo)
-0547: 41 01 b2 41 01 b2 20 0d 20 0f 43 00 00 80 3d 94 92 20 0e 20 10 43 00 00 80 3d 94 92 10 0e 43 00 00 20 40 94 92 95 10 0b ; by 1 / (1 + 2.5 * the cloud a little nearer the sun)
-056f: 20 14 43 1f 85 6b 3f 94 10 0b                                                                                     ; air and cloud mixed by 0.92 * cover
-0579: 20 28 fd e6 01                                                                                                    ; * daylight
-057e: 41 04 10 03 43 cd cc cc 3e 20 17 92 fd 13 fd e6 01 fd e4 01                                                       ; + night * (0.4 + v)
-0592: 41 05 10 03 20 29 fd e6 01 20 14 fd 13 fd e6 01 fd e4 01                                                          ; + bursts lighting the clouds
-05a5: 20 01 41 07 6a 10 01 43 ee 7c 7f 3f 93 43 00 00 fa 43 94 41 00 b2 97 22 17 20 17 94 20 17 94                      ; + stars: (500 * (hash - 0.998))^3
-05c4: 41 01 b2 20 14 93 94 41 01 b2 41 04 b2 20 0c 94 93 41 00 b2 97 94 fd 13 fd e4 01                                  ; * clear sky * dark enough
-05df: fd 0b 04 80 80 40                                                                                                 ; store
-05e5: 20 01 41 01 6a 22 01 41 80 84 08 49 0d 00 0b                                                                      ; while i < 257 * 512
+046e: 41 00 21 08 41 00 b2 21 13
+0477: 20 0c 41 00 b2 5e 04 40                                                                                        ; by day
+047f: 03 40                                                                                                          ; loop, j(8)
+0481: 20 13 20 0d 20 0f 20 08 41 01 6a 22 08 b2 41 09 b2 95 22 17 94 92                                              ; x + dx * j / 9
+0497: 20 0e 20 10 20 17 94 92 10 0e 92 21 13                                                                         ; y + dy * j / 9; way += cloud there
+04a4: 20 08 41 08 49 0d 00 0b 0b
+04ad: 41 01 b2 41 01 b2 20 13 43 00 00 00 3f 94 92 95 21 16                                                          ; L(22) = 1 / (1 + way / 2)
+04bf: 20 12 41 00 b2 43 66 66 e6 3f 10 08 21 14                                                                      ; cover(20)
+04cd: 43 8f c2 f5 3c 20 11 43 0a d7 23 3c 92 95 21 15                                                                ; halo(21) = 0.03 / (r2 + 0.01)
+04dd: 20 01 41 04 74                                                                                                 ; its address, for the store
+04e2: 41 00 10 03 41 01 10 03 20 0e 43 00 00 80 3b 94 22 17 20 17 94 10 0b                                           ; air: top to horizon by v^2, v(23) = y / 256
+04f9: 41 02 10 03                                                                                                    ; + sun colour *
+04fd: 20 16 20 15 41 01 b2 41 06 b2 20 11 94 43 cd cc 8c 3f 92 95 92 94                                              ; (L * (halo + 1 / (6 r2 + 1.1))
+0513: 43 00 00 b4 42 20 11 91 43 68 91 6d 3d 43 00 00 a0 c2 10 08 94 41 01 b2 20 14 93 94 92                         ; + 90 inside the disc, where no cloud covers it)
+0530: fd 13 fd e6 01 fd e4 01
+0538: 41 03 10 03 41 02 10 03 43 cd cc cc 3f 20 15 20 15 92 92 fd 13 fd e6 01                                        ; cloud: from shade to sun colour * (1.6 + 2 halo)
+0550: 41 01 b2 41 01 b2 20 0d 20 0f 43 00 00 80 3d 94 92 20 0e 20 10 43 00 00 80 3d 94 92 10 0e 43 00 00 20 40 94 92 95 10 0b ; by 1 / (1 + 2.5 * the cloud a little nearer the sun)
+0578: 20 14 43 1f 85 6b 3f 94 10 0b                                                                                  ; air and cloud mixed by 0.92 * cover
+0582: 20 28 fd e6 01                                                                                                 ; * daylight
+0587: 41 04 10 03 43 cd cc cc 3e 20 17 92 fd 13 fd e6 01 fd e4 01                                                    ; + night * (0.4 + v)
+059b: 41 05 10 03 20 29 fd e6 01 20 14 fd 13 fd e6 01 fd e4 01                                                       ; + bursts lighting the clouds
+05ae: 20 01 41 07 6a 10 01 43 ee 7c 7f 3f 93 43 00 00 fa 43 94 41 00 b2 97 22 17 20 17 94 20 17 94                   ; + stars: (500 * (hash - 0.998))^3
+05cd: 41 01 b2 20 14 93 94 41 01 b2 41 04 b2 20 0c 94 93 41 00 b2 97 94 fd 13 fd e4 01                               ; * clear sky * dark enough
+05e8: fd 0b 04 80 80 40                                                                                              ; store
+05ee: 20 01 41 01 6a 22 01 41 80 84 08 49 0d 00 0b                                                                   ; while i < 257 * 512
 
 ; --- 4. The show: 64 shells of 512 stars, in 3D ---
 ; A star has drag K = 1.6 and gravity G = 0.25, v' = -K v - G. Solved exactly: moved v0 q - G (a - q) / K after a, with q = (1 - e^-Ka) / K
-05f4: 41 00 21 04 03 40                                                                                                 ; loop, shell k(4)
-05fa: 20 00 41 80 0a 6b 20 04 41 0b 6c 6b 22 05 41 30 6a 41 d0 01 49 04 40                                              ; n(5) = ticks since it burst; if from -48 to 159
-0611: 20 05 b2 43 00 00 80 3c 94 21 0f                                                                                  ; age(15) = n / 64
-061c: 20 04 41 05 6c 41 03 6a 10 01 41 01 b2 92 21 10                                                                   ; distance Z(16), 1..2
-062c: 20 04 41 07 6c 41 01 6a 10 01 43 00 00 00 3f 93 43 00 00 c0 3f 94 20 10 94 21 11                                  ; X(17)
-0647: 43 66 66 e6 3e 43 33 33 b3 3e 20 04 41 0b 6c 41 02 6a 10 01 94 92 20 10 94 21 12                                  ; height Y(18)
+05fd: 41 00 21 04 03 40                                                                                              ; loop, shell k(4)
+0603: 20 00 41 80 0a 6b 20 04 41 0b 6c 6b 22 05 41 30 6a 41 d0 01 49 04 40                                           ; n(5) = ticks since it burst; if from -48 to 159
+061a: 20 05 b2 43 00 00 80 3c 94 21 0f                                                                               ; age(15) = n / 64
+0625: 20 04 41 05 6c 41 03 6a 10 01 41 01 b2 92 21 10                                                                ; distance Z(16), 1..2
+0635: 20 04 41 07 6c 41 01 6a 10 01 43 00 00 00 3f 93 43 00 00 c0 3f 94 20 10 94 21 11                               ; X(17)
+0650: 43 66 66 e6 3e 43 33 33 b3 3e 20 04 41 0b 6c 41 02 6a 10 01 94 92 20 10 94 21 12                               ; height Y(18)
 ; Smoke: a puff of noise 128 pixels wide, drifting, lit by every burst in the sky
-0662: 20 05 41 00 4a 04 40                                                                                              ; if it has burst
-0669: 41 28 b2 41 18 b2 20 0f 94 92 21 13                                                                               ; radius(19) = 40 + 24 age
-0675: 43 00 00 80 43 22 17 20 17 20 11 94 20 10 95 92 41 0a b2 20 0f 94 92 fc 00 41 40 6a 21 02                         ; left x(2) = 256 + 256 X / Z + 10 age - 64
-0693: 20 17 20 17 20 12 94 20 10 95 93 fc 00 41 40 6a 21 03                                                             ; top y(3) = 256 - 256 Y / Z - 64
-06a5: 41 00 21 08 03 40                                                                                                 ; loop over its pixels, j(8)
-06ab: 20 02 20 08 41 ff 00 71 6a 22 06 41 80 04 49                                                                      ; column(6) on screen?
-06ba: 20 03 20 08 41 07 76 6a 22 09 41 81 02 49 71 04 40                                                                ; and row(9) in the sky?
-06cb: 20 09 41 09 74 20 06 6a 41 80 80 04 6a 22 07 20 07 10 04                                                          ; the light there
-06de: 20 29 41 04 10 03 fd e4 01                                                                                        ; + (flashes + night) *
-06e7: 20 08 41 ff 00 71 41 40 6a b2 22 17 20 17 94 20 08 41 07 76 41 40 6a b2 22 17 20 17 94 92 91                      ; distance from the middle
-0706: 20 13 41 7f b2 20 13 95 10 08                                                                                     ; soft edge
-0710: 20 06 b2 20 0a 43 00 00 80 3e 94 93 20 04 41 e3 00 6c b2 92 20 09 b2 43 00 00 c0 3f 94 10 0a fd 1f 00             ; noise at (x - t / 4 + 99k, 1.5 y)
-0732: 43 9a 99 99 3e 93 41 00 b2 97 94                                                                                  ; * max(0, that - 0.3)
-073d: 41 01 b2 20 0f 43 cd cc cc 3e 94 93 94 43 00 00 00 3f 94                                                          ; * (1 - age / 2.5) / 2
-0750: fd 13 fd e6 01 fd e4 01 10 05 0b                                                                                  ; store
-075b: 20 08 41 01 6a 22 08 41 80 80 01 49 0d 00 0b
-076a: 0b
+066b: 20 05 41 00 4a 04 40                                                                                           ; if it has burst
+0672: 41 28 b2 41 18 b2 20 0f 94 92 21 13                                                                            ; radius(19) = 40 + 24 age
+067e: 43 00 00 80 43 22 17 20 17 20 11 94 20 10 95 92 41 0a b2 20 0f 94 92 fc 00 41 40 6a 21 02                      ; left x(2) = 256 + 256 X / Z + 10 age - 64
+069c: 20 17 20 17 20 12 94 20 10 95 93 fc 00 41 40 6a 21 03                                                          ; top y(3) = 256 - 256 Y / Z - 64
+06ae: 41 00 21 08 03 40                                                                                              ; loop over its pixels, j(8)
+06b4: 20 02 20 08 41 ff 00 71 6a 22 06 41 80 04 49                                                                   ; column(6) on screen?
+06c3: 20 03 20 08 41 07 76 6a 22 09 41 81 02 49 71 04 40                                                             ; and row(9) in the sky?
+06d4: 20 09 41 09 74 20 06 6a 41 80 80 04 6a 22 07 20 07 10 04                                                       ; the light there
+06e7: 20 29 41 04 10 03 fd e4 01                                                                                     ; + (flashes + night) *
+06f0: 20 08 41 ff 00 71 41 40 6a b2 22 17 20 17 94 20 08 41 07 76 41 40 6a b2 22 17 20 17 94 92 91                   ; distance from the middle
+070f: 20 13 41 7f b2 20 13 95 10 08                                                                                  ; soft edge
+0719: 20 06 b2 20 0a 43 00 00 80 3e 94 93 20 04 41 e3 00 6c b2 92 20 09 b2 43 00 00 c0 3f 94 10 0a fd 1f 00          ; noise at (x - t / 4 + 99k, 1.5 y)
+073b: 43 9a 99 99 3e 93 41 00 b2 97 94                                                                               ; * max(0, that - 0.3)
+0746: 41 01 b2 20 0f 43 cd cc cc 3e 94 93 94 43 00 00 00 3f 94                                                       ; * (1 - age / 2.5) / 2
+0759: fd 13 fd e6 01 fd e4 01 10 05 0b                                                                               ; store
+0764: 20 08 41 01 6a 22 08 41 80 80 01 49 0d 00 0b
+0773: 0b
 ; Stars
-076b: 41 00 21 05 03 40                                                                                                 ; loop, star n(5)
-0771: 20 04 41 09 74 20 05 6a 21 07                                                                                     ; id(7) = 512 k + n
-077b: 41 00 21 06 03 40                                                                                                 ; loop, w(6) steps back along its trail
-0781: 20 0f 20 06 b2 43 ab aa aa 3c 94 93 20 05 b2 43 00 00 80 39 94 41 00 b2 20 0f 41 00 b2 5d 1b 93 21 13             ; a(19) = age - w / 48, and - n / 4096 while climbing: a tail
-07a3: 41 00 b2 20 13 97 21 14                                                                                           ; b(20) = time since the burst, at least 0
-07ab: 41 01 b2 20 14 43 cd cc cc bf 94 10 07 93 43 00 00 20 3f 94 21 15                                                 ; q(21) = (1 - e^(-1.6 b)) / 1.6
-07c1: 20 07 41 03 6c 41 01 6a 10 01 22 16 20 16 92 41 01 b2 93 21 16                                                    ; direction: up(22), -1..1
-07d6: 20 07 41 07 6c 41 02 6a 10 01 21 17                                                                               ; and turn(23)
-07e2: 43 00 00 00 3f 43 8f c2 f5 3d 20 07 41 05 6c 10 01 94 92 20 15 94 43 6f 12 03 3b 92 21 18                         ; how far(24) = its speed * q + 0.002
-0800: 41 01 b2 20 16 20 16 94 93 91 20 18 94 21 19                                                                      ; sideways part(25)
-080f: 20 10 20 19 20 17 43 00 00 80 3e 92 10 06 94 92 21 1a                                                             ; z(26): towards or away from us
-0821: 43 00 00 80 43 22 1b 20 1b                                                                                        ; screen x = 256 + 256 *
-082a: 20 11 20 19 20 17 10 06 94 92 43 cd cc 4c 3d 20 14 20 15 93 94 92 94 20 1a 95 92                                  ; (X + sideways + wind) / z
-0845: 20 1b 20 1b                                                                                                       ; screen y = 256 - 256 *
-0849: 20 12 41 01 b2 41 00 b2 20 13 96 43 ab aa aa 3f 94 22 1c 20 1c 94 93 94                                           ; (Y, still climbing before the burst
-0861: 20 18 20 16 94 92 43 00 00 20 3e 20 14 20 15 93 94 93 94 20 1a 95 93                                              ; + up - fall) / z
-0878: 20 04 20 05 41 01 71 20 04 41 02 71 6c 6a 41 05 70 41 0c 6a 10 03                                                 ; its colour; half the shells have two
-088e: 43 00 00 c0 3f fd 13 41 01 b2 41 03 b2 20 14 94 93 41 00 b2 97 10 0b                                              ; white-hot at first
-08a5: 43 8f c2 f5 3c 41 01 b2 20 0f 43 cd cc cc 3e 94 93 22 1c 20 1c 94 43 cd cc cc 3f 94 20 0f 41 00 b2 5d 1b          ; 0.03 climbing, then 1.6 * (1 - age / 2.5)^2
-08c8: 41 01 b2 20 06 b2 43 00 00 00 3e 94 93 94                                                                         ; * fading along the trail
-08d6: 41 04 b2 43 00 00 80 3e 20 07 41 0d 6c 20 00 41 01 76 41 11 6c 6a 10 01 43 66 66 66 3f 5e 1b                      ; crackle: late on, each star pops at random, 4 or 0.25
-08f5: 41 01 b2 20 0f 43 cd cc 8c 3f 5e 1b 94
-0902: 20 1a 20 1a 94 95 fd 13 fd e6 01 10 0c                                                                            ; / z^2: nearer is brighter. Add it to the picture
-090f: 20 06 41 01 6a 22 06 41 08 49 0d 00 0b
-091c: 20 05 41 01 6a 22 05 41 80 04 49 0d 00 0b
-092a: 0b
-092b: 20 04 41 01 6a 22 04 41 c0 00 49 0d 00 0b
+0774: 41 00 21 05 03 40                                                                                              ; loop, star n(5)
+077a: 20 04 41 09 74 20 05 6a 21 07                                                                                  ; id(7) = 512 k + n
+0784: 41 00 21 06 03 40                                                                                              ; loop, w(6) steps back along its trail
+078a: 20 0f 20 06 b2 43 ab aa aa 3c 94 93 20 05 b2 43 00 00 80 39 94 41 00 b2 20 0f 41 00 b2 5d 1b 93 21 13          ; a(19) = age - w / 48, and - n / 4096 while climbing: a tail
+07ac: 41 00 b2 20 13 97 21 14                                                                                        ; b(20) = time since the burst, at least 0
+07b4: 41 01 b2 20 14 43 cd cc cc bf 94 10 07 93 43 00 00 20 3f 94 21 15                                              ; q(21) = (1 - e^(-1.6 b)) / 1.6
+07ca: 20 07 41 03 6c 41 01 6a 10 01 22 16 20 16 92 41 01 b2 93 21 16                                                 ; direction: up(22), -1..1
+07df: 20 07 41 07 6c 41 02 6a 10 01 21 17                                                                            ; and turn(23)
+07eb: 43 00 00 00 3f 43 8f c2 f5 3d 20 07 41 05 6c 10 01 94 92 20 15 94 43 6f 12 03 3b 92 21 18                      ; how far(24) = its speed * q + 0.002
+0809: 41 01 b2 20 16 20 16 94 93 91 20 18 94 21 19                                                                   ; sideways part(25)
+0818: 20 10 20 19 20 17 43 00 00 80 3e 92 10 06 94 92 21 1a                                                          ; z(26): towards or away from us
+082a: 43 00 00 80 43 22 1b 20 1b                                                                                     ; screen x = 256 + 256 *
+0833: 20 11 20 19 20 17 10 06 94 92 43 cd cc 4c 3d 20 14 20 15 93 94 92 94 20 1a 95 92                               ; (X + sideways + wind) / z
+084e: 20 1b 20 1b                                                                                                    ; screen y = 256 - 256 *
+0852: 20 12 41 01 b2 41 00 b2 20 13 96 43 ab aa aa 3f 94 22 1c 20 1c 94 93 94                                        ; (Y, still climbing before the burst
+086a: 20 18 20 16 94 92 43 00 00 20 3e 20 14 20 15 93 94 93 94 20 1a 95 93                                           ; + up - fall) / z
+0881: 20 04 20 05 41 01 71 20 04 41 02 71 6c 6a 41 05 70 41 0c 6a 10 03                                              ; its colour; half the shells have two
+0897: 43 00 00 c0 3f fd 13 41 01 b2 41 03 b2 20 14 94 93 41 00 b2 97 10 0b                                           ; white-hot at first
+08ae: 43 8f c2 f5 3c 41 01 b2 20 0f 43 cd cc cc 3e 94 93 22 1c 20 1c 94 43 cd cc cc 3f 94 20 0f 41 00 b2 5d 1b       ; 0.03 climbing, then 1.6 * (1 - age / 2.5)^2
+08d1: 41 01 b2 20 06 b2 43 00 00 00 3e 94 93 94                                                                      ; * fading along the trail
+08df: 41 04 b2 43 00 00 80 3e 20 07 41 0d 6c 20 00 41 01 76 41 11 6c 6a 10 01 43 66 66 66 3f 5e 1b                   ; crackle: late on, each star pops at random, 4 or 0.25
+08fe: 41 01 b2 20 0f 43 cd cc 8c 3f 5e 1b 94
+090b: 20 1a 20 1a 94 95 fd 13 fd e6 01 10 0c                                                                         ; / z^2: nearer is brighter. Add it to the picture
+0918: 20 06 41 01 6a 22 06 41 08 49 0d 00 0b
+0925: 20 05 41 01 6a 22 05 41 80 04 49 0d 00 0b
+0933: 0b
+0934: 20 04 41 01 6a 22 04 41 c0 00 49 0d 00 0b
 
 ; --- 5. HAPPY NEW YEAR, from the first burst on ---
-0939: 20 00 41 ff 09 4a 04 40                                                                                           ; if t > 1279
-0941: 41 00 21 08 03 40                                                                                                 ; loop over 400 x 39 pixels, j(8)
-0947: 20 08 41 90 03 6e 41 a8 01 6a 22 03 41 09 74 20 08 41 90 03 70 41 3c 6a 22 02 6a 41 80 80 04 6a 22 07             ; y(3) from 168, x(2) from 60; pixel(7)
-0969: 20 07 10 04 41 06 10 03                                                                                           ; between what is there and the lettering's colour
-0971: 41 3d 41 0a 20 02 41 40 6a b2 43 cd cc 4c 3e 94 20 03 41 ac 01 6b b2 43 cd cc 4c 3e 94 10 0d                      ; by the drawing at ((x - 64) / 5, (y - 172) / 5)
-0990: 43 cd cc cc 3e 41 03 b2 10 08 10 0b 10 05                                                                         ; with its edges sharpened
-099e: 20 08 41 01 6a 22 08 41 f0 f9 00 49 0d 00 0b
-09ad: 0b
+0942: 20 00 41 ff 09 4a 04 40                                                                                        ; if t > 1279
+094a: 41 00 21 08 03 40                                                                                              ; loop over 400 x 39 pixels, j(8)
+0950: 20 08 41 90 03 6e 41 a8 01 6a 22 03 41 09 74 20 08 41 90 03 70 41 3c 6a 22 02 6a 41 80 80 04 6a 22 07          ; y(3) from 168, x(2) from 60; pixel(7)
+0972: 20 07 10 04 41 06 10 03                                                                                        ; between what is there and the lettering's colour
+097a: 41 3d 41 0a 20 02 41 40 6a b2 43 cd cc 4c 3e 94 20 03 41 ac 01 6b b2 43 cd cc 4c 3e 94 10 0d                   ; by the drawing at ((x - 64) / 5, (y - 172) / 5)
+0999: 43 cd cc cc 3e 41 03 b2 10 08 10 0b 10 05                                                                      ; with its edges sharpened
+09a7: 20 08 41 01 6a 22 08 41 f0 f9 00 49 0d 00 0b
+09b6: 0b
 
 ; --- 6. The boat, crossing once a loop, and its lamp ---
-09ae: 20 0a 43 00 00 98 3e 94 41 d8 00 b2 93 21 1d                                                                      ; left edge(29) = 19 t / 64 - 88
-09bd: 43 00 00 53 43 20 0a 43 00 00 80 3b 94 10 06 43 00 00 c0 3f 94 92 21 1e                                           ; top(30) = 211 + 1.5 sin(t / 256): it bobs
-09d5: 41 00 21 08 03 40                                                                                                 ; loop over 84 x 48 pixels, j(8)
-09db: 20 1d fc 00 20 08 41 d4 00 70 6a 22 02 41 80 04 49 04 40                                                          ; x(2); if on screen
-09ee: 20 1e fc 00 20 08 41 d4 00 6e 6a 41 01 6a 22 03 41 09 74 20 02 6a 41 80 80 04 6a 22 07                            ; y(3), pixel(7)
-0a0b: 20 07 10 04
-0a0f: 41 07 10 03 20 28 20 28 fd e4 01 43 9a 99 99 3e fd 13 fd e4 01 20 29 fd e4 01 fd e6 01                            ; its colour * (0.3 + 2 D + flash)
-0a2c: 41 87 01 41 06 20 02 b2 20 1d 93 43 25 49 12 3f 94 20 03 b2 20 1e 93 43 4a 29 25 3f 94 10 0d                      ; by the drawing, 1.75 wide and 1.55 tall a dot
-0a4b: 43 9a 99 99 3e 41 03 b2 10 08 10 0b 10 05 0b
-0a5a: 20 08 41 01 6a 22 08 41 c0 1f 49 0d 00 0b
-0a68: 20 1d 43 00 00 1e 42 92 20 1e 43 00 00 c0 3f 92 41 06 10 03 41 06 b2 fd 13 fd e6 01 10 0c                         ; a lamp at the masthead
+09b7: 20 0a 43 00 00 98 3e 94 41 d8 00 b2 93 21 1d                                                                   ; left edge(29) = 19 t / 64 - 88
+09c6: 43 00 00 53 43 20 0a 43 00 00 80 3b 94 10 06 43 00 00 c0 3f 94 92 21 1e                                        ; top(30) = 211 + 1.5 sin(t / 256): it bobs
+09de: 41 00 21 08 03 40                                                                                              ; loop over 84 x 48 pixels, j(8)
+09e4: 20 1d fc 00 20 08 41 d4 00 70 6a 22 02 41 80 04 49 04 40                                                       ; x(2); if on screen
+09f7: 20 1e fc 00 20 08 41 d4 00 6e 6a 41 01 6a 22 03 41 09 74 20 02 6a 41 80 80 04 6a 22 07                         ; y(3), pixel(7)
+0a14: 20 07 10 04
+0a18: 41 07 10 03 20 28 20 28 fd e4 01 43 9a 99 99 3e fd 13 fd e4 01 20 29 fd e4 01 fd e6 01                         ; its colour * (0.3 + 2 D + flash)
+0a35: 41 87 01 41 06 20 02 b2 20 1d 93 43 25 49 12 3f 94 20 03 b2 20 1e 93 43 4a 29 25 3f 94 10 0d                   ; by the drawing, 1.75 wide and 1.55 tall a dot
+0a54: 43 9a 99 99 3e 41 03 b2 10 08 10 0b 10 05 0b
+0a63: 20 08 41 01 6a 22 08 41 c0 1f 49 0d 00 0b
+0a71: 20 1d 43 00 00 1e 42 92 20 1e 43 00 00 c0 3f 92 41 06 10 03 41 06 b2 fd 13 fd e6 01 10 0c                      ; a lamp at the masthead
 
 ; --- 7. Sea ---
-0a86: 41 80 84 08 21 01 03 40                                                                                           ; loop over rows 257 to 511, i(1)
-0a8e: 20 01 41 ff 03 71 b2 21 0d 20 01 41 09 76 41 80 02 6b b2 21 0e                                                    ; x(13), q(14) = rows below the horizon
-0aa3: 20 0e 43 00 00 14 43 93                                                                                           ; past the shoreline(16) = y - 404
-0aab: 41 0e b2 20 0d 43 60 fc e7 3a 94 43 0a d7 23 3e 92 10 06 94 93                                                    ; - 14 sin(x / 565 + 0.16): the curve of the bay
-0ac0: 41 09 b2 20 0a 43 00 00 80 3b 94 10 06 94 93                                                                      ; - 9 sin(t / 256): it laps
-0acf: 41 1e b2 20 0d 43 33 33 33 3f 94 41 28 b2 20 0a 43 00 00 00 3d 94 92 10 0a fd 1f 00 43 00 00 00 3f 93 94 93 21 10 ; - 30 * noise
-0af5: 43 00 00 7a 45 20 0e 41 06 b2 92 95 21 0f                                                                         ; z(15) = 4000 / (q + 6): perspective
-0b03: 20 0d 43 00 00 80 43 93 20 0f 94 43 00 00 80 3b 94 21 11                                                          ; X(17) = (x - 256) z / 256
-0b16: 41 03 b2 20 11 94 20 0a 43 ab aa 2a 3e 94 92 41 09 b2 20 0f 94 20 0a 43 ab aa aa 3e 94 92 10 0a                   ; waves: noise at (3X + t / 6, 9z + t / 3)
-0b36: 41 07 b2 20 11 94 20 0a 43 cd cc 4c 3e 94 93 41 15 b2 20 0f 94 20 0a 43 00 00 00 3f 94 92 10 0a                   ; + noise at (7X - t / 5, 21z + t / 2)
-0b56: fd e4 01 41 0e b2 fd 13 fd e6 01 22 2a fd 1f 01 21 11 20 2a fd 1f 02 21 12                                        ; * 14: their slopes nx(17), ny(18)
-0b6f: 20 0d 20 11 41 08 b2 43 9a 99 99 3e 20 0e 94 92 94 92                                                             ; Planar reflection: the sky at x + nx * (8 + 0.3 q),
-0b81: 43 00 00 80 43 43 cd cc 4c 3f 20 0e 94 20 12 41 1e b2 43 66 66 66 3f 20 0e 94 92 94 93 8b 93 10 0f                ; 256 - |0.8 q - ny * (30 + 0.9 q)|. Steeper waves throw it further
-0ba2: 43 8f c2 75 3d 43 d7 a3 70 3f 41 01 b2 20 0e 43 0e 74 5a 3b 94 93 20 12 43 00 00 80 3e 94 92                      ; Fresnel: 0.06 + 0.94 * (1 - q / 300 + ny / 4)^3
-0bc1: 41 00 b2 97 41 01 b2 96 22 13 94 20 13 94 20 13 94 92 fd 13 fd e6 01
-0bd8: 41 08 10 03 20 28 fd e6 01                                                                                        ; + the water's own colour in daylight *
-0be1: 41 01 b2 41 05 b2 43 9a 99 99 3f 20 12 94 41 00 b2 97 41 01 b2 96 94                                              ; (1 + 5 * crest: light comes through it
-0bf8: 41 01 b2 20 0d 43 00 00 40 43 93 43 09 f2 14 3c 94 22 13 20 13 94 92 95 92 fd 13 fd e6 01 fd e4 01                ; / (1 + ((x - 192) / 110)^2)): most of all towards the sun
-0c19: 41 04 10 03 43 cd cc 4c 3e fd 13 fd e6 01 fd e4 01                                                                ; + a little of the night sky
-0c2a: 41 01 b2 43 9a 99 19 3f                                                                                           ; The boat's soft shadow: * (1 - 0.6 *
-0c32: 20 0d 20 1d 41 28 b2 92 22 13 93 20 13 43 00 00 40 43 93 20 0e 94 43 00 00 00 3c 94 93 8b                         ; distance from a line that leans away from the sun
-0c50: 41 26 b2 41 08 b2 43 33 33 b3 3e 20 0e 94 92 22 13 92 43 00 00 00 bf 20 13 95 10 08 94                            ; blurred by b(19) = 8 + 0.35 q
-0c6d: 41 01 b2 20 0e 43 c1 c0 c0 3b 94 93 41 00 b2 97 94 41 03 b2 20 0c 94 41 01 b2 96 94 93 fd 13 fd e6 01             ; * (1 - q / 170) * daylight)
-0c8f: 21 2b                                                                                                             ; the pixel so far(43)
+0a8f: 41 00 21 02 03 40                                                                                              ; first the shoreline, a table of 512 columns, x(2)
+0a95: 20 02 41 02 74                                                                                                 ; its address
+0a9a: 43 00 00 14 43 41 0e b2 20 02 b2 43 60 fc e7 3a 94 43 0a d7 23 3e 92 10 06 94 92                               ; 148 + 14 sin(x / 565 + 0.16): the curve of the bay
+0ab5: 41 09 b2 20 0a 43 00 00 80 3b 94 10 06 94 92                                                                   ; + 9 sin(t / 256): it laps
+0ac4: 41 1e b2 20 02 b2 43 33 33 33 3f 94 41 28 b2 20 0a 43 00 00 00 3d 94 92 10 0a fd 1f 00 43 00 00 00 3f 93 94 92 ; + 30 * noise
+0ae9: 38 02 80 80 f6 04 20 02 41 01 6a 22 02 41 80 04 49 0d 00 0b
+0afd: 41 80 84 08 21 01 03 40                                                                                        ; loop over rows 257 to 511, i(1)
+0b05: 20 01 41 ff 03 71 b2 21 0d 20 01 41 09 76 41 80 02 6b b2 21 0e                                                 ; x(13), q(14) = rows below the horizon
+0b1a: 20 0e 20 01 41 ff 03 71 41 02 74 2a 02 80 80 f6 04 93 22 10                                                    ; rows past the shoreline(16)
+0b2e: 41 06 b2 5d 04 40                                                                                              ; if the sea can be seen here
+0b34: 43 00 00 7a 45 20 0e 41 06 b2 92 95 21 0f                                                                      ; z(15) = 4000 / (q + 6): perspective
+0b42: 20 0d 43 00 00 80 43 93 20 0f 94 43 00 00 80 3b 94 21 11                                                       ; X(17) = (x - 256) z / 256
+0b55: 41 03 b2 20 11 94 20 0a 43 ab aa 2a 3e 94 92 41 09 b2 20 0f 94 20 0a 43 ab aa aa 3e 94 92 10 0a                ; waves: noise at (3X + t / 6, 9z + t / 3)
+0b75: 41 07 b2 20 11 94 20 0a 43 cd cc 4c 3e 94 93 41 15 b2 20 0f 94 20 0a 43 00 00 00 3f 94 92 10 0a                ; + noise at (7X - t / 5, 21z + t / 2)
+0b95: fd e4 01 41 0e b2 fd 13 fd e6 01 22 2a fd 1f 01 21 11 20 2a fd 1f 02 21 12                                     ; * 14: their slopes nx(17), ny(18)
+0bae: 20 0d 20 11 41 08 b2 43 9a 99 99 3e 20 0e 94 92 94 92                                                          ; Planar reflection: the sky at x + nx * (8 + 0.3 q),
+0bc0: 43 00 00 80 43 43 cd cc 4c 3f 20 0e 94 20 12 41 1e b2 43 66 66 66 3f 20 0e 94 92 94 93 8b 93 10 0f             ; 256 - |0.8 q - ny * (30 + 0.9 q)|. Steeper waves throw it further
+0be1: 43 8f c2 75 3d 43 d7 a3 70 3f 41 01 b2 20 0e 43 0e 74 5a 3b 94 93 20 12 43 00 00 80 3e 94 92                   ; Fresnel: 0.06 + 0.94 * (1 - q / 300 + ny / 4)^3
+0c00: 41 00 b2 97 41 01 b2 96 22 13 94 20 13 94 20 13 94 92 fd 13 fd e6 01
+0c17: 41 08 10 03 20 28 fd e6 01                                                                                     ; + the water's own colour in daylight *
+0c20: 41 01 b2 41 05 b2 43 9a 99 99 3f 20 12 94 41 00 b2 97 41 01 b2 96 94                                           ; (1 + 5 * crest: light comes through it
+0c37: 41 01 b2 20 0d 43 00 00 40 43 93 43 09 f2 14 3c 94 22 13 20 13 94 92 95 92 fd 13 fd e6 01 fd e4 01             ; / (1 + ((x - 192) / 110)^2)): most of all towards the sun
+0c58: 41 04 10 03 43 cd cc 4c 3e fd 13 fd e6 01 fd e4 01                                                             ; + a little of the night sky
+0c69: 41 01 b2 43 9a 99 19 3f                                                                                        ; The boat's soft shadow: * (1 - 0.6 *
+0c71: 20 0d 20 1d 41 28 b2 92 22 13 93 20 13 43 00 00 40 43 93 20 0e 94 43 00 00 00 3c 94 93 8b                      ; distance from a line that leans away from the sun
+0c8f: 41 26 b2 41 08 b2 43 33 33 b3 3e 20 0e 94 92 22 13 92 43 00 00 00 bf 20 13 95 10 08 94                         ; blurred by b(19) = 8 + 0.35 q
+0cac: 41 01 b2 20 0e 43 c1 c0 c0 3b 94 93 41 00 b2 97 94 41 03 b2 20 0c 94 41 01 b2 96 94 93 fd 13 fd e6 01          ; * (1 - q / 170) * daylight)
+0cce: 21 2b                                                                                                          ; the pixel so far(43)
+0cd0: 0b
 
 ; --- 8. Beach: from 60 rows before the shoreline(16) ---
-0c91: 20 10 41 44 b2 5e 04 40
-0c99: 20 0e 43 00 00 80 43 92 21 0f                                                                                     ; y(15)
-0ca3: 20 0d 43 cd cc 8c 3f 94 20 0f 43 9a 99 39 40 94 10 0a 21 2a 20 2a fd 1f 00 21 11                                  ; dunes(42): noise at (1.1 x, 2.9 y); height(17)
-0cbe: 20 0d 43 33 33 b3 3f 94 20 0a 43 8c 2e ba 3d 94 92 20 0f 43 66 66 46 40 94 20 0a 43 39 8e e3 3d 94 93 10 0a fd 1f 00 21 12 ; foam pattern(18)
-; Soft shadows: march 5 steps over the dunes towards the sun, over(19)
-0ce7: 41 00 21 08 41 00 b2 21 13 03 40                                                                                  ; loop, j(8)
-0cf2: 20 13
-0cf4: 20 0d 43 00 00 40 43 20 0d 93 20 08 41 01 6a 22 08 b2 22 14 94 43 00 00 80 3c 94 92 43 cd cc 8c 3f 94             ; 1.1 * (x + (192 - x) * j / 64)
-0d16: 20 0f 43 cd cc cc 3f 20 14 94 93 43 9a 99 39 40 94 10 0a fd 1f 00                                                 ; 2.9 * (y - 1.6 j)
-0d2c: 20 11 93 20 14 43 00 00 82 43 20 0b 93 94 43 34 a6 49 39 94 93 41 00 b2 97 92 21 13                               ; how far that dune pokes above the ray to the sun
-0d48: 20 08 41 05 49 0d 00 0b
-0d50: 20 10 41 34 b2 43 ab aa aa bc 10 08 21 14                                                                         ; wet(20): 1 at the water, 0 from 52 rows up the beach
-0d5e: 41 09 10 03                                                                                                       ; sand colour *
-0d62: 43 cd cc 4c 3f 43 0a d7 23 3e 20 01 41 03 6c 41 05 6a 10 01 94 92 43 9a 99 99 3e 20 11 94 92                      ; (0.8 + 0.16 grain + 0.3 height)
-0d81: 41 01 b2 43 cd cc 0c 40 20 2a fd 1f 03 41 00 b2 97 94 92 95 fd 13 fd e6 01                                        ; Ambient occlusion: / (1 + 2.2 * hollowness)
-0d9a: 20 28 43 0a d7 a3 3e 43 00 00 40 3f 41 01 b2 41 05 b2 20 13 94 92 95                                              ; * light: daylight * (0.32 + 0.75 / (1 + 5 over)
-0db1: 43 00 00 40 3f 41 09 b2 20 2a fd 1f 02 94 93 41 00 b2 97 41 01 b2 96 94 92 fd 13 fd e6 01                         ; * slope towards the sun)
-0dcf: 41 0a 10 03 fd e4 01 41 0b 10 03 20 29 fd e6 01 fd e4 01                                                          ; + moonlight + flashes
-0de2: fd e6 01 22 2c                                                                                                    ; dry sand(44)
-0de7: 20 2c 43 33 33 b3 3e fd 13 fd e6 01                                                                               ; wet sand is darker, 0.35 of it,
-0df3: 20 0d 43 00 00 20 43 20 2a fd 1f 01 94 92 43 00 00 80 43 43 00 00 40 3f 20 0e 94 93 43 00 00 20 43 20 2a fd 1f 02 94 92 10 0f ; and mirrors the sky
-0e1d: 43 cd cc cc 3e fd 13 fd e6 01 fd e4 01 20 14 10 0b 21 2c                                                          ; 0.4 of it; mixed by how wet
-0e30: 20 2b 20 2c 20 10 41 7e b2 43 00 00 80 3e 10 08 10 0b                                                             ; sea to sand at the shoreline
-0e42: 20 28 43 66 66 66 3f fd 13 fd e6 01 43 8f c2 75 3d fd 13 fd e4 01 20 29 43 33 33 b3 3e fd 13 fd e6 01 fd e4 01    ; foam: 0.9 daylight + 0.06 + 0.35 flash
-0e67: 20 12 43 d7 a3 f0 3e 93 8b 43 cd cc 4c 3d 41 5f b2 10 08                                                          ; lace, where the pattern is near 0.47
-0e7a: 20 10 41 46 b2 43 0a d7 a3 3c 10 08 94 43 00 00 40 3f 94
-0e8d: 20 10 41 1a b2 20 12 43 00 00 00 3f 93 94 92 41 70 b2 43 0a d7 a3 3d 10 08 97                                     ; or the ragged edge of the last wave
-0ea7: 20 10 41 05 b2 43 7b 14 2e be 10 08 94 43 66 66 66 3f 94 10 0b 21 2b                                              ; none above the shoreline
-0ebe: 0b
-0ebf: 20 01 41 04 74 20 2b fd 0b 04 80 80 40                                                                            ; store
-0ecc: 20 01 41 01 6a 22 01 41 80 80 10 49 0d 00 0b                                                                      ; while i < 512 * 512
+0cd1: 20 10 41 44 b2 5e 04 40
+0cd9: 20 0e 43 00 00 80 43 92 21 0f                                                                                  ; y(15)
+0ce3: 20 0d 43 cd cc 8c 3f 94 20 0f 43 9a 99 39 40 94 10 0a 21 2a 20 2a fd 1f 00 21 11                               ; dunes(42): noise at (1.1 x, 2.9 y); height(17)
+0cfe: 20 0d 43 33 33 b3 3f 94 20 0a 43 8c 2e ba 3d 94 92 20 0f 43 66 66 46 40 94 20 0a 43 39 8e e3 3d 94 93 10 0a fd 1f 00 21 12 ; foam pattern(18)
+; Soft shadows: march 3 steps over the dunes towards the sun, over(19)
+0d27: 41 00 21 08 41 00 b2 21 13 03 40                                                                               ; loop, j(8)
+0d32: 20 13
+0d34: 20 0d 43 00 00 40 43 20 0d 93 20 08 41 01 6a 22 08 b2 22 14 94 43 00 00 80 3c 94 92 43 cd cc 8c 3f 94          ; 1.1 * (x + (192 - x) * j / 64)
+0d56: 20 0f 43 cd cc cc 3f 20 14 94 93 43 9a 99 39 40 94 10 0a fd 1f 00                                              ; 2.9 * (y - 1.6 j)
+0d6c: 20 11 93 20 14 43 00 00 82 43 20 0b 93 94 43 34 a6 49 39 94 93 41 00 b2 97 92 21 13                            ; how far that dune pokes above the ray to the sun
+0d88: 20 08 41 03 49 0d 00 0b
+0d90: 20 10 41 34 b2 43 ab aa aa bc 10 08 21 14                                                                      ; wet(20): 1 at the water, 0 from 52 rows up the beach
+0d9e: 41 09 10 03                                                                                                    ; sand colour *
+0da2: 43 cd cc 4c 3f 43 0a d7 23 3e 20 01 41 03 6c 41 05 6a 10 01 94 92 43 9a 99 99 3e 20 11 94 92                   ; (0.8 + 0.16 grain + 0.3 height)
+0dc1: 41 01 b2 43 cd cc 0c 40 20 2a fd 1f 03 41 00 b2 97 94 92 95 fd 13 fd e6 01                                     ; Ambient occlusion: / (1 + 2.2 * hollowness)
+0dda: 20 28 43 0a d7 a3 3e 43 00 00 40 3f 41 01 b2 41 08 b2 20 13 94 92 95                                           ; * light: daylight * (0.32 + 0.75 / (1 + 8 over)
+0df1: 43 00 00 40 3f 41 09 b2 20 2a fd 1f 02 94 93 41 00 b2 97 41 01 b2 96 94 92 fd 13 fd e6 01                      ; * slope towards the sun)
+0e0f: 41 0a 10 03 fd e4 01 41 0b 10 03 20 29 fd e6 01 fd e4 01                                                       ; + moonlight + flashes
+0e22: fd e6 01 22 2c                                                                                                 ; dry sand(44)
+0e27: 20 2c 43 33 33 b3 3e fd 13 fd e6 01                                                                            ; wet sand is darker, 0.35 of it,
+0e33: 20 0d 43 00 00 20 43 20 2a fd 1f 01 94 92 43 00 00 80 43 43 00 00 40 3f 20 0e 94 93 43 00 00 20 43 20 2a fd 1f 02 94 92 10 0f ; and mirrors the sky
+0e5d: 43 cd cc cc 3e fd 13 fd e6 01 fd e4 01 20 14 10 0b 21 2c                                                       ; 0.4 of it; mixed by how wet
+0e70: 20 2b 20 2c 20 10 41 7e b2 43 00 00 80 3e 10 08 10 0b                                                          ; sea to sand at the shoreline
+0e82: 20 28 43 66 66 66 3f fd 13 fd e6 01 43 8f c2 75 3d fd 13 fd e4 01 20 29 43 33 33 b3 3e fd 13 fd e6 01 fd e4 01 ; foam: 0.9 daylight + 0.06 + 0.35 flash
+0ea7: 20 12 43 d7 a3 f0 3e 93 8b 43 cd cc 4c 3d 41 5f b2 10 08                                                       ; lace, where the pattern is near 0.47
+0eba: 20 10 41 46 b2 43 0a d7 a3 3c 10 08 94 43 00 00 40 3f 94
+0ecd: 20 10 41 1a b2 20 12 43 00 00 00 3f 93 94 92 41 70 b2 43 0a d7 a3 3d 10 08 97                                  ; or the ragged edge of the last wave
+0ee7: 20 10 41 05 b2 43 7b 14 2e be 10 08 94 43 66 66 66 3f 94 10 0b 21 2b                                           ; none above the shoreline
+0efe: 0b
+0eff: 20 01 41 04 74 20 2b fd 0b 04 80 80 40                                                                         ; store
+0f0c: 20 01 41 01 6a 22 01 41 80 80 10 49 0d 00 0b                                                                   ; while i < 512 * 512
 
 ; --- 9. Bloom: average the light into 64x64, blur it, and add it back in step 10 ---
-0edb: 41 80 80 e8 04 41 00 41 80 88 04 fc 0b 00                                                                         ; clear
-0ee9: 41 00 21 01 03 40                                                                                                 ; loop over all pixels, i(1)
-0eef: 20 01 41 0c 76 41 06 74 20 01 41 03 76 41 3f 71 6a 41 80 c0 26 6a 22 02 20 02 10 04                               ; its 8 x 8 block(2)
-0f0b: 20 01 41 04 74 fd 00 04 80 80 40 41 0c b2 fd 13 fd e8 01 43 00 00 80 3c fd 13 fd e6 01 fd e4 01 10 05             ; += min(light, 12) / 64
-0f2d: 20 01 41 01 6a 22 01 41 80 80 10 49 0d 00 0b
-0f3c: 41 00 21 04 03 40                                                                                                 ; loop, 4 times across and 4 down, k(4)
-0f42: 41 80 80 f0 04 41 80 80 e8 04 41 80 88 04 fc 0a 00 00                                                             ; copy
-0f54: 41 c0 00 41 01 20 04 41 01 71 1b 21 05                                                                            ; step(5) = 1 or 64
-0f61: 41 00 21 08 03 40                                                                                                 ; loop, j(8)
-0f67: 20 08 41 80 c0 26 6a 20 08 41 80 80 27 6a 22 02 20 05 6b 10 04                                                    ; left +
-0f7c: 20 02 10 04 22 2a 20 2a fd e4 01 fd e4 01 20 02 20 05 6a 10 04 fd e4 01                                           ; 2 * middle + right
-0f94: 43 00 00 80 3e fd 13 fd e6 01 10 05                                                                               ; / 4
-0fa0: 20 08 41 01 6a 22 08 41 80 20 49 0d 00 0b
-0fae: 20 04 41 01 6a 22 04 41 08 49 0d 00 0b
+0f1b: 41 80 80 e8 04 41 00 41 80 88 04 fc 0b 00                                                                      ; clear
+0f29: 41 00 21 01 03 40                                                                                              ; loop over all pixels, i(1)
+0f2f: 20 01 41 0c 76 41 06 74 20 01 41 03 76 41 3f 71 6a 41 80 c0 26 6a 22 02 20 02 10 04                            ; its 8 x 8 block(2)
+0f4b: 20 01 41 04 74 fd 00 04 80 80 40 41 0c b2 fd 13 fd e8 01 43 00 00 80 3c fd 13 fd e6 01 fd e4 01 10 05          ; += min(light, 12) / 64
+0f6d: 20 01 41 01 6a 22 01 41 80 80 10 49 0d 00 0b
+0f7c: 41 00 21 04 03 40                                                                                              ; loop, 4 times across and 4 down, k(4)
+0f82: 41 80 80 f0 04 41 80 80 e8 04 41 80 88 04 fc 0a 00 00                                                          ; copy
+0f94: 41 c0 00 41 01 20 04 41 01 71 1b 21 05                                                                         ; step(5) = 1 or 64
+0fa1: 41 00 21 08 03 40                                                                                              ; loop, j(8)
+0fa7: 20 08 41 80 c0 26 6a 20 08 41 80 80 27 6a 22 02 20 05 6b 10 04                                                 ; left +
+0fbc: 20 02 10 04 22 2a 20 2a fd e4 01 fd e4 01 20 02 20 05 6a 10 04 fd e4 01                                        ; 2 * middle + right
+0fd4: 43 00 00 80 3e fd 13 fd e6 01 10 05                                                                            ; / 4
+0fe0: 20 08 41 01 6a 22 08 41 80 20 49 0d 00 0b
+0fee: 20 04 41 01 6a 22 04 41 08 49 0d 00 0b
 
 ; --- 10. Film curve, from linear light to the picture ---
-0fbb: 41 00 21 01 03 40                                                                                                 ; loop over all pixels, i(1)
-0fc1: 20 01 41 02 74                                                                                                    ; its address, for the store
-0fc6: 20 01 41 04 74 fd 00 04 80 80 40 43 1f 85 6b 3f fd 13 fd e6 01                                                    ; 0.92 light
-0fdb: 20 01 41 ff 03 71 b2 43 00 00 60 40 93 43 00 00 00 3e 94 20 01 41 09 76 b2 43 00 00 60 40 93 43 00 00 00 3e 94 10 09 ; + 0.17 bloom
-1002: 43 7b 14 2e 3e fd 13 fd e6 01 fd e4 01 22 2a                                                                      ; v(42)
-1011: 43 d7 a3 20 40 fd 13 fd e6 01 43 8f c2 f5 3c fd 13 fd e4 01 20 2a fd e6 01                                        ; v (2.51 v + 0.03)
-102a: 20 2a 20 2a 43 1f 85 1b 40 fd 13 fd e6 01 43 3d 0a 17 3f fd 13 fd e4 01 fd e6 01 43 29 5c 0f 3e fd 13 fd e4 01    ; v (2.43 v + 0.59) + 0.14
-104f: fd e7 01 fd e3 01 43 00 00 7f 43 fd 13 fd e6 01                                                                   ; divided, square root, * 255
-105f: 20 01 41 df 07 6a 10 01 fd 13 fd e4 01 fd f8 01 22 2a                                                             ; + a random fraction, so that smooth skies don't show bands
-1071: 20 2a fd 86 01 22 2a 20 2a fd 66 fd 1b 00                                                                         ; four bytes
-107f: 41 80 80 80 78 72 36 02 00                                                                                        ; opaque
-1088: 20 01 41 01 6a 22 01 41 80 80 10 49 0d 00 0b
+0ffb: 41 00 21 01 03 40                                                                                              ; loop over all pixels, i(1)
+1001: 20 01 41 02 74                                                                                                 ; its address, for the store
+1006: 20 01 41 04 74 fd 00 04 80 80 40 43 1f 85 6b 3f fd 13 fd e6 01                                                 ; 0.92 light
+101b: 20 01 41 ff 03 71 b2 43 00 00 60 40 93 43 00 00 00 3e 94 20 01 41 09 76 b2 43 00 00 60 40 93 43 00 00 00 3e 94 10 09 ; + 0.17 bloom
+1042: 43 7b 14 2e 3e fd 13 fd e6 01 fd e4 01 22 2a                                                                   ; v(42)
+1051: 43 d7 a3 20 40 fd 13 fd e6 01 43 8f c2 f5 3c fd 13 fd e4 01 20 2a fd e6 01                                     ; v (2.51 v + 0.03)
+106a: 20 2a 20 2a 43 1f 85 1b 40 fd 13 fd e6 01 43 3d 0a 17 3f fd 13 fd e4 01 fd e6 01 43 29 5c 0f 3e fd 13 fd e4 01 ; v (2.43 v + 0.59) + 0.14
+108f: fd e7 01 fd e3 01 43 00 00 7f 43 fd 13 fd e6 01                                                                ; divided, square root, * 255
+109f: 20 01 41 df 07 6a 10 01 fd 13 fd e4 01 fd f8 01 22 2a                                                          ; + a random fraction, so that smooth skies don't show bands
+10b1: 20 2a fd 86 01 22 2a 20 2a fd 66 fd 1b 00                                                                      ; four bytes
+10bf: 41 80 80 80 78 72 36 02 00                                                                                     ; opaque
+10c8: 20 01 41 01 6a 22 01 41 80 80 10 49 0d 00 0b
 
-1097: 41 00 0b                                                                                                          ; return 0
+10d7: 41 00 0b                                                                                                       ; return 0
 
 ; === F1 hash(n) -> 0..1 ===
-109a: 1d 00                                                                                                             ; size, no locals
-109c: 20 00 41 b7 bc 02 6a 22 00 20 00 6c 41 c3 84 3d 6c 41 10 76                                                       ; (n + 40503)^2 * 1000003, top 16 bits
-10b0: b3 43 00 00 80 37 94 0b                                                                                           ; / 65536
+10da: 1d 00                                                                                                          ; size, no locals
+10dc: 20 00 41 b7 bc 02 6a 22 00 20 00 6c 41 c3 84 3d 6c 41 10 76                                                    ; (n + 40503)^2 * 1000003, top 16 bits
+10f0: b3 43 00 00 80 37 94 0b                                                                                        ; / 65536
 
 ; === F2 height(p): the noise texture's height at pixel p, wrapping ===
-10b8: 12 00                                                                                                             ; size, no locals
-10ba: 20 00 41 ff ff 0f 71 41 04 74 2a 02 80 80 c0 02 0b
+10f8: 12 00                                                                                                          ; size, no locals
+10fa: 20 00 41 ff ff 0f 71 41 04 74 2a 02 80 80 c0 02 0b
 
 ; === F3 colour(i): three bytes b of the palette, as (b / 128)^2 ===
-10cb: 2d 01 01 7b                                                                                                       ; size, v(1)
-10cf: 20 00 41 3f 71 41 03 6c fd 5c 00 80 80 f8 04                                                                      ; load 4 bytes
-10de: fd 89 01 fd a9 01 fd fb 01 43 00 00 00 3c fd 13 fd e6 01                                                          ; widen to floats, / 128
-10f1: 22 01 20 01 fd e6 01 0b                                                                                           ; squared
+110b: 2d 01 01 7b                                                                                                    ; size, v(1)
+110f: 20 00 41 3f 71 41 03 6c fd 5c 00 80 80 f8 04                                                                   ; load 4 bytes
+111e: fd 89 01 fd a9 01 fd fb 01 43 00 00 00 3c fd 13 fd e6 01                                                       ; widen to floats, / 128
+1131: 22 01 20 01 fd e6 01 0b                                                                                        ; squared
 
 ; === F4 load(i): the four floats at unit i ===
-10f9: 11 00                                                                                                             ; size, no locals
-10fb: 20 00 41 04 74 41 f0 ff ff 07 71 fd 00 04 00 0b
+1139: 11 00                                                                                                          ; size, no locals
+113b: 20 00 41 04 74 41 f0 ff ff 07 71 fd 00 04 00 0b
 
 ; === F5 store(i, v) ===
-110b: 13 00                                                                                                             ; size, no locals
-110d: 20 00 41 04 74 41 f0 ff ff 07 71 20 01 fd 0b 04 00 0b
+114b: 13 00                                                                                                          ; size, no locals
+114d: 20 00 41 04 74 41 f0 ff ff 07 71 20 01 fd 0b 04 00 0b
 
 ; === F6 sin(x): sine of x turns, as a parabola ===
-111f: 18 00                                                                                                             ; size, no locals
-1121: 20 00 20 00 90 93 22 00 43 00 00 00 3f 20 00 8b 93 94 41 10 b2 94 0b                                              ; r = x - nearest(x); 16 r (0.5 - |r|)
+115f: 18 00                                                                                                          ; size, no locals
+1161: 20 00 20 00 90 93 22 00 43 00 00 00 3f 20 00 8b 93 94 41 10 b2 94 0b                                           ; r = x - nearest(x); 16 r (0.5 - |r|)
 
 ; === F7 exp(x) for x <= 0: (1 + x / 16)^16 ===
-1138: 26 00                                                                                                             ; size, no locals
-113a: 20 00 43 00 00 80 3d 94 41 01 b2 92 41 00 b2 97
-114a: 22 00 20 00 94 22 00 20 00 94 22 00 20 00 94 22 00 20 00 94 0b                                                    ; squared four times
+1178: 26 00                                                                                                          ; size, no locals
+117a: 20 00 43 00 00 80 3d 94 41 01 b2 92 41 00 b2 97
+118a: 22 00 20 00 94 22 00 20 00 94 22 00 20 00 94 22 00 20 00 94 0b                                                 ; squared four times
 
 ; === F8 smooth(x, a, k): smoothstep of (x - a) * k ===
-115f: 21 00                                                                                                             ; size, no locals
-1161: 20 00 20 01 93 20 02 94 41 00 b2 97 41 01 b2 96 22 00                                                             ; clamped to 0..1
-1173: 20 00 94 41 03 b2 20 00 20 00 92 93 94 0b                                                                         ; u^2 (3 - 2u)
+119f: 21 00                                                                                                          ; size, no locals
+11a1: 20 00 20 01 93 20 02 94 41 00 b2 97 41 01 b2 96 22 00                                                          ; clamped to 0..1
+11b3: 20 00 94 41 03 b2 20 00 20 00 92 93 94 0b                                                                      ; u^2 (3 - 2u)
 
 ; === F9 bloom(u, v): bilinear sample of the 64x64 bloom image ===
-1181: a0 01 03 01 7f 02 7b 01 7d                                                                                        ; size, p(2), f(3), 1 - f(4), g(5)
-118a: 20 00 41 00 b2 97 41 3f b2 96 22 00 8e fc 00 20 01 41 00 b2 97 41 3f b2 96 22 01 8e fc 00 41 06 74 6a 41 ff 1f 71 41 04 74 21 02 ; u and v within 0..63; p = address of the pixel
-11b5: 41 01 b2 fd 13 20 00 20 00 8e 93 fd 13 22 03 fd e5 01 21 04                                                       ; f = fraction of u
-11c9: 20 02 fd 00 04 80 80 e8 04 20 04 fd e6 01 20 02 fd 00 04 90 80 e8 04 20 03 fd e6 01 fd e4 01                      ; top two, mixed
-11e8: 41 01 b2 20 01 20 01 8e 93 22 05 93 fd 13 fd e6 01                                                                ; * (1 - g), the fraction of v
-11f9: 20 02 fd 00 04 80 88 e8 04 20 04 fd e6 01 20 02 fd 00 04 90 88 e8 04 20 03 fd e6 01 fd e4 01                      ; bottom two, mixed
-1218: 20 05 fd 13 fd e6 01 fd e4 01 0b                                                                                  ; * g
+11c1: a0 01 03 01 7f 02 7b 01 7d                                                                                     ; size, p(2), f(3), 1 - f(4), g(5)
+11ca: 20 00 41 00 b2 97 41 3f b2 96 22 00 8e fc 00 20 01 41 00 b2 97 41 3f b2 96 22 01 8e fc 00 41 06 74 6a 41 ff 1f 71 41 04 74 21 02 ; u and v within 0..63; p = address of the pixel
+11f5: 41 01 b2 fd 13 20 00 20 00 8e 93 fd 13 22 03 fd e5 01 21 04                                                    ; f = fraction of u
+1209: 20 02 fd 00 04 80 80 e8 04 20 04 fd e6 01 20 02 fd 00 04 90 80 e8 04 20 03 fd e6 01 fd e4 01                   ; top two, mixed
+1228: 41 01 b2 20 01 20 01 8e 93 22 05 93 fd 13 fd e6 01                                                             ; * (1 - g), the fraction of v
+1239: 20 02 fd 00 04 80 88 e8 04 20 04 fd e6 01 20 02 fd 00 04 90 88 e8 04 20 03 fd e6 01 fd e4 01                   ; bottom two, mixed
+1258: 20 05 fd 13 fd e6 01 fd e4 01 0b                                                                               ; * g
 
 ; === F10 noise(u, v): bilinear sample of the noise texture, wrapping ===
-1223: 9e 01 03 01 7f 02 7b 01 7d                                                                                        ; size, p(2), f(3), 1 - f(4), g(5)
-122c: 20 00 8e fc 00 41 ff 03 71 20 01 8e fc 00 41 09 74 6a 41 ff ff 0f 71 41 04 74 21 02                               ; p = address of the pixel
-1248: 41 01 b2 fd 13 20 00 20 00 8e 93 fd 13 22 03 fd e5 01 21 04                                                       ; f = fraction of u
-125c: 20 02 fd 00 04 80 80 c0 02 20 04 fd e6 01 20 02 fd 00 04 90 80 c0 02 20 03 fd e6 01 fd e4 01                      ; top two, mixed
-127b: 41 01 b2 20 01 20 01 8e 93 22 05 93 fd 13 fd e6 01                                                                ; * (1 - g), the fraction of v
-128c: 20 02 41 80 c0 00 6a 41 f0 ff ff 01 71 22 02 fd 00 04 80 80 c0 02 20 04 fd e6 01 20 02 fd 00 04 90 80 c0 02 20 03 fd e6 01 fd e4 01 ; bottom two, mixed
-12b8: 20 05 fd 13 fd e6 01 fd e4 01 0b                                                                                  ; * g
+1263: 9e 01 03 01 7f 02 7b 01 7d                                                                                     ; size, p(2), f(3), 1 - f(4), g(5)
+126c: 20 00 8e fc 00 41 ff 03 71 20 01 8e fc 00 41 09 74 6a 41 ff ff 0f 71 41 04 74 21 02                            ; p = address of the pixel
+1288: 41 01 b2 fd 13 20 00 20 00 8e 93 fd 13 22 03 fd e5 01 21 04                                                    ; f = fraction of u
+129c: 20 02 fd 00 04 80 80 c0 02 20 04 fd e6 01 20 02 fd 00 04 90 80 c0 02 20 03 fd e6 01 fd e4 01                   ; top two, mixed
+12bb: 41 01 b2 20 01 20 01 8e 93 22 05 93 fd 13 fd e6 01                                                             ; * (1 - g), the fraction of v
+12cc: 20 02 41 80 c0 00 6a 41 f0 ff ff 01 71 22 02 fd 00 04 80 80 c0 02 20 04 fd e6 01 20 02 fd 00 04 90 80 c0 02 20 03 fd e6 01 fd e4 01 ; bottom two, mixed
+12f8: 20 05 fd 13 fd e6 01 fd e4 01 0b                                                                               ; * g
 
 ; === F11 mix(a, b, f) ===
-12c3: 15 00                                                                                                             ; size, no locals
-12c5: 20 00 20 01 20 00 fd e5 01 20 02 fd 13 fd e6 01 fd e4 01 0b
+1303: 15 00                                                                                                          ; size, no locals
+1305: 20 00 20 01 20 00 fd e5 01 20 02 fd 13 fd e6 01 fd e4 01 0b
 
 ; === F12 splat(x, y, light): add light at a point, shared between the 4 nearest pixels ===
-12d9: 91 01 03 01 7f 02 7d 02 7f                                                                                        ; size, i(3) f(4) g(5) k(6) q(7)
-12e2: 20 00 8e fc 00 41 ff 03 49 20 01 8e fc 00 41 ff 03 49 71 04 40                                                    ; if it is on screen
-12f7: 20 01 8e fc 00 41 09 74 20 00 8e fc 00 6a 41 80 80 04 6a 21 03                                                    ; i = its pixel
-130c: 20 00 20 00 8e 93 21 04 20 01 20 01 8e 93 21 05                                                                   ; f, g = fractions
-131c: 03 40                                                                                                             ; loop over the 4 pixels
-131e: 20 03 20 06 41 01 71 6a 20 06 41 01 76 41 09 74 6a 22 07                                                          ; q
-1331: 20 07 10 04 20 02                                                                                                 ; light there + light *
-1337: 20 04 41 01 b2 93 20 06 41 01 71 b2 92 20 05 41 01 b2 93 20 06 41 01 76 b2 92 94 8b                               ; how near
-1353: fd 13 fd e6 01 fd e4 01 10 05                                                                                     ; store
-135d: 20 06 41 01 6a 22 06 41 04 49 0d 00 0b
-136a: 0b 0b
+1319: 91 01 03 01 7f 02 7d 02 7f                                                                                     ; size, i(3) f(4) g(5) k(6) q(7)
+1322: 20 00 8e fc 00 41 ff 03 49 20 01 8e fc 00 41 ff 03 49 71 04 40                                                 ; if it is on screen
+1337: 20 01 8e fc 00 41 09 74 20 00 8e fc 00 6a 41 80 80 04 6a 21 03                                                 ; i = its pixel
+134c: 20 00 20 00 8e 93 21 04 20 01 20 01 8e 93 21 05                                                                ; f, g = fractions
+135c: 03 40                                                                                                          ; loop over the 4 pixels
+135e: 20 03 20 06 41 01 71 6a 20 06 41 01 76 41 09 74 6a 22 07                                                       ; q
+1371: 20 07 10 04 20 02                                                                                              ; light there + light *
+1377: 20 04 41 01 b2 93 20 06 41 01 71 b2 92 20 05 41 01 b2 93 20 06 41 01 76 b2 92 94 8b                            ; how near
+1393: fd 13 fd e6 01 fd e4 01 10 05                                                                                  ; store
+139d: 20 06 41 01 6a 22 06 41 04 49 0d 00 0b
+13aa: 0b 0b
 
 ; === F13 dots(base, stride, u, v): a 1-bit drawing in the data, blurred between its dots ===
-136c: 80 01 02 03 7f 01 7d                                                                                              ; size, k(4) p(5) spare(6) sum(7)
-1373: 03 40                                                                                                             ; loop over the 4 nearest dots
-1375: 20 07
-1377: 20 02 8e fc 00 20 04 41 01 71 6a 22 05 20 01 41 03 74 49                                                          ; inside the drawing?
-138a: 20 00 20 03 8e fc 00 20 04 41 01 76 6a 20 01 6c 6a 20 05 41 03 75 6a 41 ff 03 71 2d 00 80 80 f8 04                ; its byte
-13ab: 20 05 41 07 71 74 41 07 76 71 b2                                                                                  ; its bit
-13b6: 20 02 20 02 8e 93 41 01 b2 93 20 04 41 01 71 b2 92 20 03 20 03 8e 93 41 01 b2 93 20 04 41 01 76 b2 92 94 8b 94    ; * how near
-13db: 92 21 07
-13de: 20 04 41 01 6a 22 04 41 04 49 0d 00 0b
-13eb: 20 07 0b
+13ac: 80 01 02 03 7f 01 7d                                                                                           ; size, k(4) p(5) spare(6) sum(7)
+13b3: 03 40                                                                                                          ; loop over the 4 nearest dots
+13b5: 20 07
+13b7: 20 02 8e fc 00 20 04 41 01 71 6a 22 05 20 01 41 03 74 49                                                       ; inside the drawing?
+13ca: 20 00 20 03 8e fc 00 20 04 41 01 76 6a 20 01 6c 6a 20 05 41 03 75 6a 41 ff 03 71 2d 00 80 80 f8 04             ; its byte
+13eb: 20 05 41 07 71 74 41 07 76 71 b2                                                                               ; its bit
+13f6: 20 02 20 02 8e 93 41 01 b2 93 20 04 41 01 71 b2 92 20 03 20 03 8e 93 41 01 b2 93 20 04 41 01 76 b2 92 94 8b 94 ; * how near
+141b: 92 21 07
+141e: 20 04 41 01 6a 22 04 41 04 49 0d 00 0b
+142b: 20 07 0b
 
 ; === F14 cloud(x, y): cloud thickness there ===
-13ee: 22 00                                                                                                             ; size, no locals
-13f0: 20 01 43 00 80 80 43 96 fc 01 41 09 74 20 00 fc 01 6a 41 ff ff 0f 71 41 02 74 2a 02 80 80 c0 04 0b
+142e: 22 00                                                                                                          ; size, no locals
+1430: 20 01 43 00 80 80 43 96 fc 01 41 09 74 20 00 fc 01 6a 41 ff ff 0f 71 41 02 74 2a 02 80 80 c0 04 0b
 
 ; === F15 mirror(x, y): the light at that point of the sky ===
-1411: 28 00                                                                                                             ; size, no locals
-1413: 20 01 43 00 00 80 43 96 fc 01 41 09 74 20 00 43 00 80 ff 43 96 fc 01 6a 41 ff ff 0f 71 41 04 74 fd 00 04 80 80 40 0b
+1451: 28 00                                                                                                          ; size, no locals
+1453: 20 01 43 00 00 80 43 96 fc 01 41 09 74 20 00 43 00 80 ff 43 96 fc 01 6a 41 ff ff 0f 71 41 04 74 fd 00 04 80 80 40 0b
 
-143a: 0b cb 02 01 00 41 80 80 f8 04 0b c1 02                                                                            ; data section: 321 bytes at 0x9e0000
+147a: 0b cb 02 01 00 41 80 80 f8 04 0b c1 02                                                                         ; data section: 321 bytes at 0x9e0000
 ; palette: b means (b / 128)^2 of linear light
-1447: 1e 2f 48                                                                                                          ; 0 zenith
-144a: 70 4e 36                                                                                                          ; 1 horizon
-144d: 80 63 44                                                                                                          ; 2 sunlight
-1450: 39 35 3c                                                                                                          ; 3 cloud shade
-1453: 08 0d 15                                                                                                          ; 4 night sky
-1456: 1d 18 1d                                                                                                          ; 5 burst light on cloud
-1459: ce 9d 5b                                                                                                          ; 6 lettering
-145c: 18 15 16                                                                                                          ; 7 boat
-145f: 08 1b 1e                                                                                                          ; 8 water
-1462: 5b 4d 3d                                                                                                          ; 9 sand
-1465: 12 15 1d                                                                                                          ; 10 moonlight
-1468: 32 2e 32                                                                                                          ; 11 burst light on sand
-146b: 80 3c 28                                                                                                          ; 12 red
-146e: 34 80 4a                                                                                                          ; 13 green
-1471: 4c 51 80                                                                                                          ; 14 blue
-1474: 80 6b 39                                                                                                          ; 15 gold
-1477: 80 3c 73                                                                                                          ; 16 pink
-147a: 00 33 48                                                                                                          ; 17 dusk: how much sooner green and blue fade
-147d: 00 00 00 00 00 00 00                                                                                              ; blank row above the lettering
-1484: 89 cf 3c 88 45 f4 42 2f 9c f0                                                                                     ; #...#..###..####..####..#...#....#...#.#####.#...#....#...#.#####..###..####.
-148e: 8a 28 a2 88 65 04 42 28 22 88                                                                                     ; #...#.#...#.#...#.#...#.#...#....##..#.#.....#...#....#...#.#.....#...#.#...#
-1498: 8a 28 a2 50 55 04 41 48 22 88                                                                                     ; #...#.#...#.#...#.#...#..#.#.....#.#.#.#.....#...#.....#.#..#.....#...#.#...#
-14a2: fb ef 3c 20 4d e5 40 8f 3e f0                                                                                     ; #####.#####.####..####....#......#..##.####..#.#.#......#...####..#####.####.
-14ac: 8a 28 20 20 45 05 40 88 22 a0                                                                                     ; #...#.#...#.#.....#.......#......#...#.#.....#.#.#......#...#.....#...#.#.#..
-14b6: 8a 28 20 20 45 06 c0 88 22 90                                                                                     ; #...#.#...#.#.....#.......#......#...#.#.....##.##......#...#.....#...#.#..#.
-14c0: 8a 28 20 20 45 f4 40 8f a2 88                                                                                     ; #...#.#...#.#.....#.......#......#...#.#####.#...#......#...#####.#...#.#...#
-14ca: 00 00 00 00                                                                                                       ; with the boat's blank first row, a blank row below the lettering
-14ce: 00 00 00 00 00 00                                                                                                 ; ................................................
-14d4: 00 00 02 00 00 00                                                                                                 ; ......................#.........................
-14da: 00 00 02 00 00 00                                                                                                 ; ......................#.........................
-14e0: 00 00 03 00 00 00                                                                                                 ; ......................##........................
-14e6: 00 00 07 00 00 00                                                                                                 ; .....................###........................
-14ec: 00 00 0b 00 00 00                                                                                                 ; ....................#.##........................
-14f2: 00 00 13 00 00 00                                                                                                 ; ...................#..##........................
-14f8: 00 00 23 00 00 00                                                                                                 ; ..................#...##........................
-14fe: 00 00 43 80 00 00                                                                                                 ; .................#....###.......................
-1504: 00 00 82 40 00 00                                                                                                 ; ................#.....#..#......................
-150a: 00 01 02 20 00 00                                                                                                 ; ...............#......#...#.....................
-1510: 00 02 02 10 00 00                                                                                                 ; ..............#.......#....#....................
-1516: 00 04 02 08 00 00                                                                                                 ; .............#........#.....#...................
-151c: 00 08 02 04 00 00                                                                                                 ; ............#.........#......#..................
-1522: 00 10 02 02 00 00                                                                                                 ; ...........#..........#.......#.................
-1528: 00 20 ff f1 00 00                                                                                                 ; ..........#.....############...#................
-152e: 00 40 ff f0 80 00                                                                                                 ; .........#......############....#...............
-1534: 00 80 cc c0 40 00                                                                                                 ; ........#.......##..##..##.......#..............
-153a: 01 00 cc c0 20 00                                                                                                 ; .......#........##..##..##........#.............
-1540: 02 00 cc c0 10 00                                                                                                 ; ......#.........##..##..##.........#............
-1546: 04 00 ff c0 08 06                                                                                                 ; .....#..........##########..........#........##.
-154c: 08 00 ff c0 04 7e                                                                                                 ; ....#...........##########...........#...######.
-1552: d0 00 ff c0 03 fc                                                                                                 ; ##.#............##########............########..
-1558: f0 0f ff e0 ff f8                                                                                                 ; ####........###############.....#############...
-155e: ff ff ff ff ff f8                                                                                                 ; #############################################...
-1564: ff ff ff ff ff f0                                                                                                 ; ############################################....
-156a: 7f ff ff ff ff e0                                                                                                 ; .##########################################.....
-1570: 7f ff ff ff ff c0                                                                                                 ; .#########################################......
-1576: 3f ff ff ff ff 80                                                                                                 ; ..#######################################.......
-157c: 1f ff ff ff fe 00                                                                                                 ; ...####################################.........
-1582: 0f ff ff ff f8 00                                                                                                 ; ....#################################...........
+1487: 1e 2f 48                                                                                                       ; 0 zenith
+148a: 70 4e 36                                                                                                       ; 1 horizon
+148d: 80 63 44                                                                                                       ; 2 sunlight
+1490: 39 35 3c                                                                                                       ; 3 cloud shade
+1493: 08 0d 15                                                                                                       ; 4 night sky
+1496: 1d 18 1d                                                                                                       ; 5 burst light on cloud
+1499: ce 9d 5b                                                                                                       ; 6 lettering
+149c: 18 15 16                                                                                                       ; 7 boat
+149f: 08 1b 1e                                                                                                       ; 8 water
+14a2: 5b 4d 3d                                                                                                       ; 9 sand
+14a5: 12 15 1d                                                                                                       ; 10 moonlight
+14a8: 32 2e 32                                                                                                       ; 11 burst light on sand
+14ab: 80 3c 28                                                                                                       ; 12 red
+14ae: 34 80 4a                                                                                                       ; 13 green
+14b1: 4c 51 80                                                                                                       ; 14 blue
+14b4: 80 6b 39                                                                                                       ; 15 gold
+14b7: 80 3c 73                                                                                                       ; 16 pink
+14ba: 00 33 48                                                                                                       ; 17 dusk: how much sooner green and blue fade
+14bd: 00 00 00 00 00 00 00                                                                                           ; blank row above the lettering
+14c4: 89 cf 3c 88 45 f4 42 2f 9c f0                                                                                  ; #...#..###..####..####..#...#....#...#.#####.#...#....#...#.#####..###..####.
+14ce: 8a 28 a2 88 65 04 42 28 22 88                                                                                  ; #...#.#...#.#...#.#...#.#...#....##..#.#.....#...#....#...#.#.....#...#.#...#
+14d8: 8a 28 a2 50 55 04 41 48 22 88                                                                                  ; #...#.#...#.#...#.#...#..#.#.....#.#.#.#.....#...#.....#.#..#.....#...#.#...#
+14e2: fb ef 3c 20 4d e5 40 8f 3e f0                                                                                  ; #####.#####.####..####....#......#..##.####..#.#.#......#...####..#####.####.
+14ec: 8a 28 20 20 45 05 40 88 22 a0                                                                                  ; #...#.#...#.#.....#.......#......#...#.#.....#.#.#......#...#.....#...#.#.#..
+14f6: 8a 28 20 20 45 06 c0 88 22 90                                                                                  ; #...#.#...#.#.....#.......#......#...#.#.....##.##......#...#.....#...#.#..#.
+1500: 8a 28 20 20 45 f4 40 8f a2 88                                                                                  ; #...#.#...#.#.....#.......#......#...#.#####.#...#......#...#####.#...#.#...#
+150a: 00 00 00 00                                                                                                    ; with the boat's blank first row, a blank row below the lettering
+150e: 00 00 00 00 00 00                                                                                              ; ................................................
+1514: 00 00 02 00 00 00                                                                                              ; ......................#.........................
+151a: 00 00 02 00 00 00                                                                                              ; ......................#.........................
+1520: 00 00 03 00 00 00                                                                                              ; ......................##........................
+1526: 00 00 07 00 00 00                                                                                              ; .....................###........................
+152c: 00 00 0b 00 00 00                                                                                              ; ....................#.##........................
+1532: 00 00 13 00 00 00                                                                                              ; ...................#..##........................
+1538: 00 00 23 00 00 00                                                                                              ; ..................#...##........................
+153e: 00 00 43 80 00 00                                                                                              ; .................#....###.......................
+1544: 00 00 82 40 00 00                                                                                              ; ................#.....#..#......................
+154a: 00 01 02 20 00 00                                                                                              ; ...............#......#...#.....................
+1550: 00 02 02 10 00 00                                                                                              ; ..............#.......#....#....................
+1556: 00 04 02 08 00 00                                                                                              ; .............#........#.....#...................
+155c: 00 08 02 04 00 00                                                                                              ; ............#.........#......#..................
+1562: 00 10 02 02 00 00                                                                                              ; ...........#..........#.......#.................
+1568: 00 20 ff f1 00 00                                                                                              ; ..........#.....############...#................
+156e: 00 40 ff f0 80 00                                                                                              ; .........#......############....#...............
+1574: 00 80 cc c0 40 00                                                                                              ; ........#.......##..##..##.......#..............
+157a: 01 00 cc c0 20 00                                                                                              ; .......#........##..##..##........#.............
+1580: 02 00 cc c0 10 00                                                                                              ; ......#.........##..##..##.........#............
+1586: 04 00 ff c0 08 06                                                                                              ; .....#..........##########..........#........##.
+158c: 08 00 ff c0 04 7e                                                                                              ; ....#...........##########...........#...######.
+1592: d0 00 ff c0 03 fc                                                                                              ; ##.#............##########............########..
+1598: f0 0f ff e0 ff f8                                                                                              ; ####........###############.....#############...
+159e: ff ff ff ff ff f8                                                                                              ; #############################################...
+15a4: ff ff ff ff ff f0                                                                                              ; ############################################....
+15aa: 7f ff ff ff ff e0                                                                                              ; .##########################################.....
+15b0: 7f ff ff ff ff c0                                                                                              ; .#########################################......
+15b6: 3f ff ff ff ff 80                                                                                              ; ..#######################################.......
+15bc: 1f ff ff ff fe 00                                                                                              ; ...####################################.........
+15c2: 0f ff ff ff f8 00                                                                                              ; ....#################################...........
