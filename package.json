@@ -1,0 +1,17 @@
+{
+  "name": "sundown",
+  "version": "0.1.0",
+  "private": true,
+  "description": "A sunset, a passing fishing boat and New Year firecrackers in one small hand-written file that is both a WebAssembly module and a web page",
+  "license": "MIT",
+  "repository": "github:0niket/sundown",
+  "type": "module",
+  "engines": { "node": ">=22" },
+  "scripts": {
+    "build": "sh tools/build.sh",
+    "test": "node --test --test-reporter=spec tests/*.test.mjs",
+    "bench": "node tools/bench.mjs",
+    "evidence": "node tools/evidence.mjs"
+  },
+  "devDependencies": { "playwright": "1.63.0" }
+}

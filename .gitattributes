@@ -1,0 +1,5 @@
+* text=auto eol=lf
+# A WebAssembly binary that is also the web page
+index.html binary linguist-generated
+*.png binary
+*.gif binary
