@@ -253,3 +253,17 @@ test("clouds drift across the sky", async () => {
   assert.ok(e > 300, `${e} cloud edge pixels`);
   assert.notDeepEqual(a, b);
 });
+
+test("volumetric light: clouds cast shafts that point away from the sun", async () => {
+  await frame(560); const sy = 100, prof = (r) => { // brightness around the sun at radius r, upper half
+    const v = Array.from({ length: 60 }, (_, i) => { const a = Math.PI * (1.04 + 0.92 * i / 59); let q = 0; for (let k = 0; k < 4; k++) q += hdr(Math.round(96 + (r + k) * Math.cos(a)), Math.round(sy + (r + k) * Math.sin(a)), 0); return q / 4; });
+    return v.map((q, i) => q - v.slice(Math.max(0, i - 6), i + 7).reduce((a, b) => a + b) / v.slice(Math.max(0, i - 6), i + 7).length); };
+  const A = prof(62), B = prof(74), dot = (u, v) => u.reduce((a, q, i) => a + q * v[i], 0), corr = dot(A, B) / Math.sqrt(dot(A, A) * dot(B, B));
+  assert.ok(stats(A)[1] > 3, `shaft contrast ${stats(A)[1].toFixed(1)}`);
+  assert.ok(corr > 0.6, `rays line up from r = 62 to 74: ${corr.toFixed(2)}`);
+  // The mechanism itself: the light at a pixel must fall when cloud lies between it and the sun, not only on it.
+  let clear = [0, 0], shade = [0, 0]; const n = tex(), cl = (px, py) => Math.max(0, n[(py * 512 + px + 70) & 65535] - 112);
+  for (let py = 10; py < 80; py += 2) for (let px = 20; px < 172; px += 2) { if (cl(px, py) > 0) continue; const r = Math.hypot(px - 96, py - sy); if (r < 40 || r > 80) continue; let o = 0; for (let k = 1; k < 16; k++) o += cl(px + ((96 - px) * k >> 4), py + ((sy - py) * k >> 4)); const q = o > 60 ? shade : clear; q[0] += hdr(px, py, 0) * r; q[1]++; }
+  assert.ok(shade[1] > 50 && clear[1] > 50, `${shade[1]} shaded and ${clear[1]} clear pixels`);
+  assert.ok(shade[0] / shade[1] < 0.9 * clear[0] / clear[1], `behind cloud ${(shade[0] / shade[1]).toFixed(0)}, clear ${(clear[0] / clear[1]).toFixed(0)}`);
+});
