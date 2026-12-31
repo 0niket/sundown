@@ -209,3 +209,19 @@ test("the reflection never wraps round to the far edge", async () => {
   for (let t = 60; t <= 300; t += 12) { const far = black(await frame(t), 130, 160).filter(([x]) => x > 200); assert.equal(far.length, 0, `${far.length} px of boat at the right edge at t = ${t}`); }
   for (let t = 1800; t <= 2040; t += 12) { const far = black(await frame(t), 130, 160).filter(([x]) => x < 56); assert.equal(far.length, 0, `${far.length} px of boat at the left edge at t = ${t}`); }
 });
+
+/** The HDR buffer: one unclamped i32 per channel, at byte 0x40000. Call frame(t) first. */
+const hdr = (px, py, c) => new Int32Array(x.m.buffer)[65536 + (py * 256 + px) * 4 + c];
+
+test("HDR sky: the sun is stored far beyond display white, and its reflection keeps that energy", async () => {
+  await frame(600);
+  const core = hdr(96, 105, 0); assert.ok(core > 10000, `sun stored as ${core}`);
+  let glint = 0; for (let y = 130; y < 190; y++) for (let px = 60; px < 130; px++) glint = Math.max(glint, hdr(px, y, 0));
+  assert.ok(glint > 1000, `brightest glint ${glint}`);
+});
+
+test("tone mapping: highlights roll off instead of clipping to a flat disc", async () => {
+  const p = await frame(300), levels = new Set(); let flat = 0;
+  for (let i = 0; i < 131072; i += 4) { levels.add(p[i + 2]); if (p[i] === 255 && p[i + 1] === 255 && p[i + 2] === 255) flat++; }
+  assert.ok(flat < 700, `${flat} pixels clipped to pure white`); // the sun's disc was 1,000+ before
+});
