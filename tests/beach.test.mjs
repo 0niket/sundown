@@ -300,3 +300,18 @@ test("ambient occlusion: hollows between the dunes are darker, with or without t
   await frame(1282); const v = area(4, 228, 252, 252, sand), dark = quant([...v], 0.05), open = quant([...v], 0.6);
   assert.ok(dark < 0.75 * open, `hollow ${dark.toFixed(0)}, open sand ${open.toFixed(0)}`);
 });
+
+test("soft shadows on the sand grow longer as the sun sinks, with blurred edges", async () => {
+  const shade = async (t) => { await frame(t); const v = area(6, 226, 250, 250, sand), full = quant([...v], 0.9); return v.map((s) => s / full); };
+  const high = await shade(40), low = await shade(700), covered = (v) => v.filter((s) => s < 0.7).length / v.length;
+  assert.ok(covered(low) > 1.6 * covered(high), `in shadow: ${(100 * covered(high)).toFixed(0)}% early, ${(100 * covered(low)).toFixed(0)}% at sunset`);
+  const half = low.filter((s) => s > 0.5 && s < 0.85).length / low.length;
+  assert.ok(half > 0.2, `${(100 * half).toFixed(0)}% in half-shadow`);
+});
+
+test("the boat drops a soft shadow on the water, wider and fainter with distance", async () => {
+  await frame(640); // boat centre x = 74, sun x = 96, so the shadow leans left on its way to us
+  const lit = (x0, x1, y0, y1) => quant(area(x0, y0, x1, y1, ratio), 0.5);
+  const near = lit(62, 72, 156, 164) / lit(20, 30, 156, 164), far = lit(54, 64, 176, 186) / lit(10, 20, 176, 186);
+  assert.ok(near < 0.8, `near the boat ${near.toFixed(2)}`); assert.ok(far > near + 0.05, `further away ${far.toFixed(2)}`);
+});
