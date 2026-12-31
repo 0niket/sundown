@@ -112,10 +112,11 @@ export const frame = (t) => {
   // 1. Cloud thickness
   for (let y = 0; y < 258; y++) for (let x = 0; x < N; x++) { const z = 9000 / (290 - y); C[y * N + x] = max(0, sample(T, 9, (x - 256) * z / 64 + 296 + t / 12, z * 4 + 60 + t / 40)[0] * 3.6 - 1.75); }
   const cloud = (x, y) => C[(max(0, min(257, y)) | 0) * N + (max(0, x) | 0)];
-  // 2. Sky
+  // 2. Sky. Light shafts are smooth, so one pixel in four is enough
+  let way = 0;
   for (let y = 0; y < 257; y++) for (let x = 0; x < N; x++) {
-    const i = y * N + x, dx = 192 - x, dy = sunY - y, r2 = (dx * dx + dy * dy) / 65536, c = C[i]; let way = 0;
-    for (let j = 1; j < 9; j++) way += cloud(x + dx * j / 9, y + dy * j / 9);
+    const i = y * N + x, dx = 192 - x, dy = sunY - y, r2 = (dx * dx + dy * dy) / 65536, c = C[i];
+    if (day > 0 && !(i & 3)) { way = 0; for (let j = 1; j < 9; j++) way += cloud(x + dx * j / 9, y + dy * j / 9); }
     const L = 1 / (1 + way / 2), cover = smooth(c, 0, 1.8), halo = 0.03 / (r2 + 0.01), v = y / 256;
     const lit = 1 / (1 + 2.5 * cloud(x + dx / 16, y + dy / 16));
     const air = add(mix(colour(0), colour(1), v * v), mul(colour(2), halo * L + L / (6 * r2 + 1.1) + 90 * smooth(sqrt(r2), 0.058, -80) * (1 - cover)));
@@ -141,6 +142,7 @@ export const frame = (t) => {
   splat(boatX + 39.5, boatY + 1.5, mul(colour(6), 6));
   // 4. Sea and sand
   const mirror = (x, y) => get((max(0, min(256, y)) | 0) * N + (max(0, min(511, x)) | 0));
+  let over = 0;
   for (let y = 257; y < N; y++) for (let x = 0; x < N; x++) {
     const i = y * N + x, q = y - 256, z = 4000 / (q + 6), X = (x - 256) * z / 256;
     const shore = y - 404 - 14 * sin(x / 565 + 0.16) - 9 * sin(t / 256) - 30 * (sample(T, 9, x * 0.7, 40 + t / 32)[0] - 0.5);
@@ -150,8 +152,8 @@ export const frame = (t) => {
     const shade = 1 - 0.6 * smooth(off, 38 + blur, -0.5 / blur) * clamp(1 - q / 170) * clamp(3 * day);
     let out = mul(add(mul(mirror(x + nx * (8 + 0.3 * q), 256 - abs(0.8 * q - ny * (30 + 0.9 * q))), fresnel), mul(mul(colour(8), D), glow), mul(colour(4), 0.2)), shade);
     if (shore > -60) {
-      const n = sample(T, 9, x * 1.1, y * 2.9), f = sample(T, 9, x * 1.4 + t / 11, y * 3.1 - t / 9)[0], grain = hash(i * 3 + 5); let over = 0;
-      for (let j = 1; j < 4; j++) over += max(0, sample(T, 9, (x + (192 - x) * j / 64) * 1.1, (y - 1.6 * j) * 2.9)[0] - n[0] - j * (260 - sunY) / 5200);
+      const n = sample(T, 9, x * 1.1, y * 2.9), f = sample(T, 9, x * 1.4 + t / 11, y * 3.1 - t / 9)[0], grain = hash(i * 3 + 5);
+      if (!(i & 1)) { over = 0; for (let j = 1; j < 4; j++) over += max(0, sample(T, 9, (x + (192 - x) * j / 64) * 1.1, (y - 1.6 * j) * 2.9)[0] - n[0] - j * (260 - sunY) / 5200); }
       const wet = smooth(shore, 52, -1 / 48), sunlit = 0.32 + 0.75 / (1 + 8 * over) * clamp(0.75 - 9 * n[2]);
       const light = add(mul(D, sunlit), colour(10), mul(colour(11), flash)), albedo = mul(colour(9), (0.8 + 0.16 * grain + 0.3 * n[0]) / (1 + 2.2 * max(0, n[3])));
       let sand = mul(albedo, light); sand = mix(sand, add(mul(sand, 0.35), mul(mirror(x + 160 * n[1], 256 - 0.75 * q + 160 * n[2]), 0.4)), wet);
@@ -166,7 +168,8 @@ export const frame = (t) => {
   for (let p = 0; p < 8; p++) { const d = p & 1 ? 256 : 4, Q = B.slice(); for (let i = 0; i < 64 * 64 * 4; i++) B[i] = ((Q[i - d] ?? 0) + 2 * Q[i] + (Q[i + d] ?? 0)) / 4; }
   // 6. Film curve
   const out = new Uint8ClampedArray(N * N * 4);
-  for (let i = 0; i < N * N; i++) { const at = (x) => min(63, max(0, (x - 3.5) / 8)), b = sample(B, 6, at(i & 511), at(i >> 9)), dither = hash(i + 991) - 0.5;
+  let b;
+  for (let i = 0; i < N * N; i++) { const at = (x) => min(63, max(0, (x - 3.5) / 8)), dither = hash(i + 991) - 0.5; if (!(i & 1)) b = sample(B, 6, at(i & 511), at(i >> 9));
     for (let c = 0; c < 3; c++) { const v = H[i * 4 + c] * 0.92 + b[c] * 0.17; out[i * 4 + c] = max(0, sqrt(v * (2.51 * v + 0.03) / (v * (2.43 * v + 0.59) + 0.14)) * 255 + dither); } out[i * 4 + 3] = 255; }
   return { H, C, B, out };
 };

@@ -22,3 +22,4 @@ Written by `tools/golf.sh`. Every row passed the whole test suite.
 | 5512 | -192 | perf: sample textures without function calls (first frame 226 ms, day 52.7 ms, sunset 51.5 ms, show 62.4 ms in Chrome 159.0.8154.112) |
 | 5576 | -64 | perf: shoreline table, no sea under dry sand, no sun march at night (first frame 205 ms, day 45.4 ms, sunset 45.6 ms, show 47.7 ms in Chrome 159.0.8154.112) |
 | 5599 | -23 | perf: star properties once per star, not once per trail step (first frame 211 ms, day 45.3 ms, sunset 45.6 ms, show 47.3 ms in Chrome 159.0.8154.112) |
+| 5628 | -29 | perf: share smooth light between neighbouring pixels (first frame 189 ms, day 34.1 ms, sunset 33.8 ms, show 40.3 ms in Chrome 159.0.8154.112) |
