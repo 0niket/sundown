@@ -102,3 +102,25 @@ test("sand meets the sea at a foam line that laps", async () => {
   assert.ok(day[0] > day[1] && day[1] > day[2] && lum(day) > 110, `sand ${day}`);
   assert.ok(lum(night) > 14 && lum(night) < 70, `night sand ${night}`);
 });
+
+/** Pure black pixels in a band of rows: silhouettes. */
+const black = (p, y0, y1) => {
+  const s = [];
+  for (let i = y0 * 1024; i < y1 * 1024; i += 4) if (p[i] + p[i + 1] + p[i + 2] === 0) s.push([(i >> 2) & 255, i >> 10]);
+  return s;
+};
+const avgX = (s) => s.reduce((a, [x]) => a + x, 0) / s.length;
+
+test("surfers ride across the waves", async () => {
+  const at = []; for (const t of [100, 160, 220]) { const s = black(await frame(t), 140, 195); assert.ok(s.length > 60 && s.length < 400, `${s.length} px at ${t}`); at.push(avgX(s)); }
+  assert.ok(Math.max(...at) - Math.min(...at) > 8, `surfers near x = ${at}`);
+});
+
+test("people dance on the sand, day and night", async () => {
+  for (const t of [100, 700, 1500]) {
+    const a = black(await frame(t), 205, 256), b = black(await frame(t + 16), 205, 256);
+    assert.ok(a.length > 200 && a.length < 1500, `${a.length} px at ${t}`);
+    const seen = new Set(a.map(String)), kept = b.filter((q) => seen.has(String(q))).length;
+    assert.ok(kept < 0.8 * a.length, "nobody moved");
+  }
+});
