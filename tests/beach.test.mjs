@@ -237,12 +237,19 @@ test("procedural noise: smooth, varied, fractal, and tileable", async () => {
   assert.ok(step(4) > 1.5 * step(1) && step(32) > 1.5 * step(4), "detail at several scales");
   const seam = stats(Array.from({ length: 256 }, (_, y) => Math.abs(n[y * 256 + 255] - n[y * 256])))[0], top = stats(Array.from({ length: 256 }, (_, i) => Math.abs(n[65280 + i] - n[i])))[0];
   assert.ok(seam < 12 && top < 12, `seams ${seam}, ${top}`);
+  let worst = 0; for (let i = 256; i < 65536; i++) worst = Math.max(worst, Math.abs(n[i] - n[i - 256]));
+  assert.ok(worst < 30, `a line in the texture: jump of ${worst}`);
+  // Weights that don't sum to one leave a grid: pixels on cell borders would be darker than their neighbours.
+  const grid = [0, 0]; for (let y = 0; y < 256; y++) for (let px = 1; px < 255; px++) { const i = y * 256 + px, d = 2 * n[i] - n[i - 1] - n[i + 1]; if (px % 8 === 0 || px % 8 === 7) grid[0] += d / 64; else grid[1] += d / 192; }
+  assert.ok(Math.abs(grid[0] - grid[1]) / 256 < 0.4, `grid lines: ${((grid[0] - grid[1]) / 256).toFixed(2)}`);
+  const a = [...n], b = a.map((_, i) => n[(65536 - i) & 65535]), [ma, sa] = stats(a), mirror = a.reduce((q, v, i) => q + (v - ma) * (b[i] - ma), 0) / 65536 / sa / sa;
+  assert.ok(Math.abs(mirror) < 0.5, `mirror image of itself: ${mirror.toFixed(2)}`);
 });
 
 test("clouds drift across the sky", async () => {
-  const row = async (t, y) => { await frame(t); return Array.from({ length: 80 }, (_, i) => hdr(170 + i, y, 0)); };
-  const a = await row(400, 40), b = await row(480, 40);
-  const bumps = a.filter((v, i) => i > 2 && i < 77 && (v - a[i - 3]) * (a[i + 3] - v) < 0).length;
-  assert.ok(stats(a)[1] > 8 && bumps > 1, `spread ${stats(a)[1]}, ${bumps} bumps`);
+  // Away from the sun, a clear sky changes by 1 or 2 per pixel along a row. Clouds have edges.
+  const sky = async (t) => { await frame(t); let edges = 0; const v = []; for (let y = 5; y < 95; y++) for (let px = 170; px < 250; px++) { v.push(hdr(px, y, 0)); if (Math.abs(hdr(px, y, 0) - hdr(px + 4, y, 0)) > 20) edges++; } return [edges, v]; };
+  const [e, a] = await sky(300), [, b] = await sky(364);
+  assert.ok(e > 300, `${e} cloud edge pixels`);
   assert.notDeepEqual(a, b);
 });
