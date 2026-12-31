@@ -42,3 +42,4 @@ Written by `tools/tdd.sh`. Each red row ran before the bytes that make it pass.
 | red | volumetric light | 25 | 1 | 1478 | AssertionError [ERR_ASSERTION]: rays line up from r = 62 to 74: 0.34 |
 | green | volumetric light | 26 | 0 | 1607 |  |
 | red | planar reflection with Fresnel | 26 | 1 | 1607 | AssertionError [ERR_ASSERTION]: reflects 0.73 of the light at the horizon |
+| green | planar reflection with Fresnel | 27 | 0 | 1641 |  |
