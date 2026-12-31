@@ -12,8 +12,8 @@ The sun goes down over an empty beach while a fishing boat crosses the sea. Nigh
 WebAssembly ignores. The browser runs its script and reads the rest of the module as a comment. There are no libraries,
 no imports, no GPU, no image files and no build step. Every pixel is computed on the CPU.
 
-Prefer pixels? The first version, 2,319 bytes, is tagged
-[`pixel-art-v1`](https://github.com/0niket/sundown/tree/pixel-art-v1).
+Prefer pixels? The first version, 2,319 bytes, is at
+[`14ac99b`](https://github.com/0niket/sundown/tree/14ac99baa3ad34bfdb56175f5cc4348f1f021f2f).
 
 ## Run it
 
