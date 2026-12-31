@@ -101,3 +101,17 @@ test("the sea: waves, planar reflection, Fresnel, glowing crests and the boat's 
 test("the beach: wet sand, dune shadows, occlusion and foam match the model", async () => {
   for (const t of [200, 700, 960, 1500]) same(`rows 330 to 511 at ${t}`, match((await frame(t)).H, wanted(t).H, N * 330 * 4), 0.98);
 });
+
+test("bloom, film curve and the finished picture match the model", async () => {
+  for (const t of [0, 560, 800, 1000, 1240, 1300, 1700, 2047]) {
+    const g = await frame(t), w = wanted(t); same(`bloom at ${t}`, match(g.B, w.B, 0, 64 * 64 * 4), 0.98);
+    let off = 0, sum = 0; for (let i = 0; i < g.out.length; i++) { const d = Math.abs(g.out[i] - w.out[i]); sum += d * d; if (d > 3) off++; }
+    const psnr = 10 * Math.log10(255 * 255 / (sum / g.out.length)); assert.ok(psnr > 38, `picture at ${t}: ${psnr.toFixed(1)} dB from the model, ${off} values off by more than 3`);
+  }
+});
+
+test("every pixel is opaque, a frame depends only on t, and no t traps", async () => {
+  const a = (await frame(1500)).out.slice(); for (let i = 3; i < a.length; i += 4) if (a[i] !== 255) assert.fail(`alpha ${a[i]}`);
+  for (const t of [3, -1, -2147483648, 2147483647, 1e9]) await frame(t);
+  assert.deepEqual((await frame(1500)).out, a);
+});
