@@ -1,11 +1,9 @@
-# sunya
-
-*Sunya* is Sanskrit for zero. It has the sun in it.
+# sundown
 
 The sun goes down on an empty beach while a fishing boat crosses the sea. Night falls, and firecrackers go off over
 the water. All of it is **one hand-written file of 1,147 bytes**, and one loop takes 32.8 seconds.
 
-![The whole loop](evidence/sunya.gif)
+![The whole loop](evidence/sundown.gif)
 
 `index.html` is a valid WebAssembly module *and* the web page that plays it. The page sits in a custom section that
 WebAssembly ignores. The browser runs its script and reads the rest of the module as a comment. The script fetches its own
@@ -56,7 +54,7 @@ Chris Tate's zerolang examples do far more: 3D ocean waves, smoke, a city, sound
 | --- | --- | --- | --- |
 | zerolang `ocean-wasm` | 7,197 | 40,354 | 47,551 |
 | zerolang `fireworks` | 18,137 | 30,805 | 48,942 |
-| **sunya** | in one file | in one file | **1,147** |
+| **sundown** | in one file | in one file | **1,147** |
 
 Their optional multi-threaded modules are not counted. Sizes are from zerolang at `549e2715`.
 

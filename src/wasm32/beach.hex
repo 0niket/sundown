@@ -1,4 +1,4 @@
-; sunya: sunset, surfers, night and firecrackers in one hand-written file.
+; sundown: sunset, a fishing boat, night and firecrackers in one hand-written file.
 ; Memory:
 ; 0x000000  the 256x256 RGBA frame, a = (y<<10) | (x<<2) | channel
 ; 0x040000  the same frame in HDR: one i32 per channel, unclamped, at 0x40000 + 4a
