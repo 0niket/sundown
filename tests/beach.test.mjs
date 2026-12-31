@@ -65,7 +65,7 @@ test("the sun sinks to the horizon", async () => {
 });
 
 test("golden day, red dusk, blue night", async () => {
-  const day = mean(await frame(300), 200, 100, 256, 127), dusk = mean(await frame(900), 200, 100, 256, 127), night = mean(await frame(1190), 200, 40, 256, 127);
+  const day = mean(await frame(300), 200, 100, 256, 127), dusk = mean(await frame(900), 200, 100, 256, 127), night = mean(await frame(1240), 200, 40, 256, 127);
   assert.ok(day[0] > 180 && day[0] > day[1] && day[1] > day[2], `day ${day}`);
   assert.ok(dusk[0] > 1.5 * dusk[1] && lum(dusk) < lum(day) / 1.5, `dusk ${dusk}`);
   assert.ok(night[2] > night[1] && night[1] > night[0] && lum(night) < 50, `night ${night}`);
@@ -73,6 +73,7 @@ test("golden day, red dusk, blue night", async () => {
 
 test("stars come out only after dark", async () => {
   assert.equal(stars(await frame(300)), 0);
-  const n = stars(await frame(1190));
+  const n = stars(await frame(1240));
   assert.ok(n > 15 && n < 200, `${n} stars`);
+  assert.ok(lum(mean(await frame(1240), 0, 0, 16, 1)) < 60, "hash streak in the corner");
 });

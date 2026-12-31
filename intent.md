@@ -14,8 +14,8 @@ compiler, assembler or code generator.
 | Ticks | What happens |
 | --- | --- |
 | 0 to 800 | The sun sinks to the horizon. Surfers ride, people play on the sand |
-| 800 to 1,150 | Dusk. The sky reddens, blue goes first and red last. Stars come out |
-| 1,150 to 2,047 | Night. Firecrackers burst over the sea and reflect in the water. People dance |
+| 800 to 1,220 | Dusk. The sky reddens, blue goes first and red last. Stars come out |
+| 1,220 to 2,047 | Night. Firecrackers burst over the sea and reflect in the water. People dance |
 
 ## Behavior and priorities
 
