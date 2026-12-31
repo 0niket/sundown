@@ -80,3 +80,16 @@ test("the show: 32,768 stars, thousands in the air at once, spread in depth", ()
 test("firecrackers, smoke and flashes in machine code match the model", async () => {
   for (const t of [1240, 1290, 1400, 1777, 2040]) same(`night sky at ${t}`, match((await frame(t)).H, wanted(t).H, 0, N * 165 * 4), 0.99); // rows above the lettering
 });
+
+test("HAPPY NEW YEAR comes with the first burst; the boat sails left to right all the while", async () => {
+  // The lettering is lit by its own colour, (206 / 128)^2 in red, wherever a dot of the drawing is solid.
+  const letters = (H) => model.HAPPY.rows.map((r, j) => [...r].map((_, i) => (H[((172 + j * 5) * N + 64 + i * 5) * 4] > 2.4 && Math.abs(H[((172 + j * 5) * N + 64 + i * 5) * 4 + 2] - (91 / 128) ** 2) < 0.03 ? "#" : ".")).join(""));
+  assert.ok(!letters((await frame(1279)).H).join("").includes("#"), "too early");
+  for (const t of [1280, 1600, 2047]) assert.deepEqual(letters((await frame(t)).H), model.HAPPY.rows);
+  // Darkest column near the horizon, in daylight: the hull
+  let last = -1; for (let t = 300; t < 900; t += 60) { const { H } = await frame(t); let best = 1e9, at = 0; for (let px = 20; px < 492; px++) { let v = 0; for (let y = 246; y < 254; y++) for (let d = -16; d < 17; d++) v += H[(y * N + px + d) * 4]; if (v < best) { best = v; at = px; } } assert.ok(at > last + 8, `hull at ${at} after ${last}`); last = at; }
+});
+
+test("lettering, boat and lamp match the model", async () => {
+  for (const t of [100, 800, 1280, 1900, 2047]) same(`rows 165 to 256 at ${t}`, match((await frame(t)).H, wanted(t).H, N * 165 * 4, N * 257 * 4), 0.99);
+});
