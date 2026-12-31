@@ -112,7 +112,7 @@ const black = (p, y0, y1) => {
 const avgX = (s) => s.reduce((a, [x]) => a + x, 0) / s.length;
 
 /** Sky pixels far brighter than the night sky: sparks. Stars are at most 1 in 400. */
-const sparks = (p, y0 = 0, y1 = 128) => { let n = 0; for (let i = y0 * 1024; i < y1 * 1024; i += 4) if (p[i] + p[i + 1] + p[i + 2] > 260) n++; return n; };
+const sparks = (p, y0 = 0, y1 = 80) => { let n = 0; for (let i = y0 * 1024; i < y1 * 1024; i += 4) if (p[i] + p[i + 1] + p[i + 2] > 260) n++; return n; };
 
 test("firecrackers only after dark, bursting all through the night", async () => {
   const quiet = sparks(await frame(1240));
@@ -151,7 +151,7 @@ test("sparks scatter instead of swirling like a pinwheel", async () => {
     const p = await frame(b * 128 + 44), cx = 64 + ((b * 13524 >> 2) & 127), cy = 39 + ((b * 13524 >> 10) & 31);
     const ring = (r0, r1) => {
       const h = Array(64).fill(0);
-      for (let y = 0; y < 128; y++) for (let x = 0; x < 256; x++) {
+      for (let y = 0; y < 80; y++) for (let x = 0; x < 256; x++) { // above the lettering
         const i = (y * 256 + x) * 4, d = Math.hypot(x - cx, y - cy);
         if (d >= r0 && d < r1 && p[i] + p[i + 1] + p[i + 2] > bg[i] + bg[i + 1] + bg[i + 2] + 60) h[Math.floor((Math.atan2(y - cy, x - cx) / Math.PI + 1) * 32) % 64]++;
       }
@@ -314,4 +314,23 @@ test("the boat drops a soft shadow on the water, wider and fainter with distance
   const at = async (y0, y1) => { let q = 0; for (let t = 480; t < 640; t += 10) { await frame(t); const b = 9 * t / 64 - 16, mid = Math.round(b + (b - 96) * ((y0 + y1) / 2 - 128) / 64); const lit = (cx) => stats(area(cx - 4, y0, cx + 5, y1, (px, y) => hdr(px, y, 1)))[0]; q += lit(mid) / lit(192 - mid) / 16; } return q; };
   const near = await at(154, 164), far = await at(180, 190);
   assert.ok(near < 0.75, `near the boat ${near.toFixed(2)}`); assert.ok(far > near + 0.08, `further away ${far.toFixed(2)}, near ${near.toFixed(2)}`);
+});
+
+const HAPPY_NEW_YEAR = [
+  "#...#..###..####..####..#...#....#...#.#####.#...#....#...#.#####..###..####.",
+  "#...#.#...#.#...#.#...#.#...#....##..#.#.....#...#....#...#.#.....#...#.#...#",
+  "#...#.#...#.#...#.#...#..#.#.....#.#.#.#.....#...#.....#.#..#.....#...#.#...#",
+  "#####.#####.####..####....#......#..##.####..#.#.#......#...####..#####.####.",
+  "#...#.#...#.#.....#.......#......#...#.#.....#.#.#......#...#.....#...#.#.#..",
+  "#...#.#...#.#.....#.......#......#...#.#.....##.##......#...#.....#...#.#..#.",
+  "#...#.#...#.#.....#.......#......#...#.#####.#...#......#...#####.#...#.#...#",
+];
+/** Reads gold pixels in rows 82..95 back as text, one character per 2x2 block. */
+const lettering = () => Array.from({ length: 7 }, (_, r) => Array.from({ length: 77 }, (_, c) => (hdr(49 + 2 * c, 82 + 2 * r, 0) > 380 && hdr(50 + 2 * c, 83 + 2 * r, 2) < 200 ? "#" : ".")).join(""));
+
+test("HAPPY NEW YEAR appears with the first firecracker, stays for the show, and shines in the water", async () => {
+  await frame(1279); assert.ok(!lettering().join("").includes("#"), "too early");
+  for (const t of [1280, 1500, 1800, 2047]) { await frame(t); assert.deepEqual(lettering(), HAPPY_NEW_YEAR); }
+  await frame(1400); const lit = area(49, 160, 203, 174, (px, y) => hdr(px, y, 0) > 120).filter(Boolean).length;
+  assert.ok(lit > 250, `${lit} pixels of it in the sea`);
 });

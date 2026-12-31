@@ -51,3 +51,4 @@ Written by `tools/tdd.sh`. Each red row ran before the bytes that make it pass.
 | green | ambient occlusion in the sand | 30 | 0 | 1800 |  |
 | red | soft shadows | 30 | 2 | 1800 | AssertionError [ERR_ASSERTION]: in shadow: 21% early, 20% at sunset |
 | green | soft shadows | 32 | 0 | 2007 |  |
+| red | Happy New Year with the first firecracker | 32 | 1 | 2018 | AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal: |
