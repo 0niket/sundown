@@ -26,3 +26,4 @@ Written by `tools/tdd.sh`. Each red row ran before the bytes that make it pass.
 | red | the loop follows the clock, so it lasts 33 s on any device | 18 | 1 | 1161 | AssertionError [ERR_ASSERTION]: after a stall: tick 314 at 6729 ms, so the loop would run long |
 | green | the loop follows the clock, so it lasts 33 s on any device | 19 | 0 | 1174 |  |
 | red | nobody on the beach | 16 | 1 | 1174 | AssertionError [ERR_ASSERTION]: 1278 black pixels at t = 0 |
+| green | nobody on the beach | 17 | 0 | 978 |  |
