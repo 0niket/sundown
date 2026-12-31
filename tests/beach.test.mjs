@@ -170,8 +170,8 @@ test("size budget: tests/budget.txt, which only goes down", () => {
 });
 
 test("sparks only ever add light: a dying burst leaves no dark specks", async () => {
-  const bg = await frame(1240); // same night sky, no sparks. Rows above the boat only
-  for (let t = 1280; t < 2048; t += 5) { const p = await frame(t); for (let i = 0; i < 98 * 1024; i++) if (p[i] < bg[i]) assert.fail(`t ${t}: ${p[i]} < ${bg[i]} at ${(i >> 2) & 255},${i >> 10}`); }
+  const bg = await frame(1240); // same night sky, no sparks. Rows above the lettering only
+  for (let t = 1280; t < 2048; t += 5) { const p = await frame(t); for (let i = 0; i < 82 * 1024; i++) if (p[i] < bg[i]) assert.fail(`t ${t}: ${p[i]} < ${bg[i]} at ${(i >> 2) & 255},${i >> 10}`); }
 });
 
 test("the beach is empty: no silhouettes on the sand or in the near water", async () => {
@@ -326,7 +326,7 @@ const HAPPY_NEW_YEAR = [
   "#...#.#...#.#.....#.......#......#...#.#####.#...#......#...#####.#...#.#...#",
 ];
 /** Reads gold pixels in rows 82..95 back as text, one character per 2x2 block. */
-const lettering = () => Array.from({ length: 7 }, (_, r) => Array.from({ length: 77 }, (_, c) => (hdr(49 + 2 * c, 82 + 2 * r, 0) > 380 && hdr(50 + 2 * c, 83 + 2 * r, 2) < 200 ? "#" : ".")).join(""));
+const lettering = () => Array.from({ length: 7 }, (_, r) => Array.from({ length: 77 }, (_, c) => ([0, 1].every((d) => [500, 330, 90].every((v, k) => hdr(49 + d + 2 * c, 82 + d + 2 * r, k) === v)) ? "#" : ".")).join(""));
 
 test("HAPPY NEW YEAR appears with the first firecracker, stays for the show, and shines in the water", async () => {
   await frame(1279); assert.ok(!lettering().join("").includes("#"), "too early");
