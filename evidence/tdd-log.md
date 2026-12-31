@@ -32,3 +32,4 @@ Written by `tools/tdd.sh`. Each red row ran before the bytes that make it pass.
 | red | the boat is reflected in the sea | 18 | 1 | 1121 | AssertionError [ERR_ASSERTION]: 0 px of reflection |
 | green | the boat is reflected in the sea | 19 | 0 | 1126 |  |
 | red | the boat bobs on the swell | 19 | 1 | 1126 | AssertionError [ERR_ASSERTION]: mast tops 101 |
+| green | the boat bobs on the swell | 20 | 0 | 1138 |  |
