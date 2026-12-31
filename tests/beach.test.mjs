@@ -225,3 +225,24 @@ test("tone mapping: highlights roll off instead of clipping to a flat disc", asy
   for (let i = 0; i < 131072; i += 4) { levels.add(p[i + 2]); if (p[i] === 255 && p[i + 1] === 255 && p[i + 2] === 255) flat++; }
   assert.ok(flat < 100, `${flat} pixels clipped to pure white`); // 749 without tone mapping
 });
+
+/** The baked noise texture: 256x256 bytes at 0x140000. */
+const tex = () => new Uint8Array(x.m.buffer, 0x140000, 65536);
+const stats = (v) => { const m = v.reduce((a, b) => a + b, 0) / v.length; return [m, Math.sqrt(v.reduce((a, b) => a + (b - m) ** 2, 0) / v.length)]; };
+
+test("procedural noise: smooth, varied, fractal, and tileable", async () => {
+  await frame(0); const n = tex(), step = (d, i0 = 0) => stats(Array.from({ length: 65536 }, (_, i) => Math.abs(n[i] - n[(i + d + i0) & 65535])))[0];
+  assert.ok(stats([...n])[1] > 22, "varied");
+  assert.ok(step(1) < 6 && step(1) > 0.5 && step(256) < 6, `neighbours differ by ${step(1)}, ${step(256)}`);
+  assert.ok(step(4) > 1.5 * step(1) && step(32) > 1.5 * step(4), "detail at several scales");
+  const seam = stats(Array.from({ length: 256 }, (_, y) => Math.abs(n[y * 256 + 255] - n[y * 256])))[0], top = stats(Array.from({ length: 256 }, (_, i) => Math.abs(n[65280 + i] - n[i])))[0];
+  assert.ok(seam < 12 && top < 12, `seams ${seam}, ${top}`);
+});
+
+test("clouds drift across the sky", async () => {
+  const row = async (t, y) => { await frame(t); return Array.from({ length: 80 }, (_, i) => hdr(170 + i, y, 0)); };
+  const a = await row(400, 40), b = await row(480, 40);
+  const bumps = a.filter((v, i) => i > 2 && i < 77 && (v - a[i - 3]) * (a[i + 3] - v) < 0).length;
+  assert.ok(stats(a)[1] > 8 && bumps > 1, `spread ${stats(a)[1]}, ${bumps} bumps`);
+  assert.notDeepEqual(a, b);
+});
