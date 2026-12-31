@@ -1,10 +1,10 @@
-1-boat-arrives: 3.1 s after load
-2-golden-hour: 8.1 s after load
+1-boat-arrives: 4.4 s after load
+2-golden-hour: 9.4 s after load
 3-boat-meets-sun: 12.6 s after load
-4-dusk: 16.1 s after load
-5-night-falls: 19.6 s after load
-6-firecrackers: 21.5 s after load
-7-finale: 28.1 s after load
-measured loop: 32.76 s
+4-dusk: 15.8 s after load
+5-first-shells: 21.1 s after load
+6-show: 25.4 s after load
+7-finale: 30.3 s after load
+measured loop: 32.79 s
 page errors: 0 
 Chrome 159.0.8154.112

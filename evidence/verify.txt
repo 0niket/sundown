@@ -1,8 +1,8 @@
 $ sha256sum index.html
-c737bd329a44e276de9cdaf10a760b9d671610547bd61727f909a06add2cd8b2  index.html
+8160e340b186ff4c281565f863ffbcf7b1d46c9d577a6813d5ede33efe94e7c0  index.html
 
 $ wc -c index.html
-2319 index.html
+5936 index.html
 
 $ file index.html
 index.html: WebAssembly (wasm) binary module version 0x1 (MVP)
@@ -14,33 +14,33 @@ $ zero verify-wasm-leaf --wasm index.html --target wasm32-browser
 {
   "ok": true,
   "code": "verified",
-  "message": "verified 5 wasm32 function(s) under profile zerolang-wasm32-browser-v1",
+  "message": "verified 16 wasm32 function(s) under profile zerolang-wasm32-browser-v1",
   "profile": "zerolang-wasm32-browser-v1",
   "target": "wasm32-browser",
   "leaf": {
-    "bytes": 2319,
-    "sha256": "sha256:c737bd329a44e276de9cdaf10a760b9d671610547bd61727f909a06add2cd8b2",
+    "bytes": 5936,
+    "sha256": "sha256:8160e340b186ff4c281565f863ffbcf7b1d46c9d577a6813d5ede33efe94e7c0",
     "funcIndex": null
   },
   "facts": {
-    "bytes": 1788,
-    "instructions": 1021,
-    "locals": 36,
-    "loops": 9,
-    "boundedLoops": 9,
-    "calls": 20,
+    "bytes": 4814,
+    "instructions": 2396,
+    "locals": 45,
+    "loops": 21,
+    "boundedLoops": 21,
+    "calls": 102,
     "indirectCalls": 0,
-    "memoryOps": 16,
-    "maxStackDepth": 7,
+    "memoryOps": 30,
+    "maxStackDepth": 10,
     "usesSimd": true,
     "writesMemory": true,
-    "memoryBytes": 1441792,
+    "memoryBytes": 16777216,
     "maxGrowPages": 0
   },
   "oracle": {
     "used": true,
     "name": "builtin-wasm32",
-    "checked": 1021
+    "checked": 2396
   },
   "offset": null,
   "bytesHex": null,
@@ -48,5 +48,5 @@ $ zero verify-wasm-leaf --wasm index.html --target wasm32-browser
   "disagreements": []
 }
 
-$ node tools/bench.mjs   # Intel Xeon 2.10 GHz cloud VM, Node v22.24.0
-2048 frames: median 8.36 ms, p99 9.51 ms, worst 16.63 ms (budget 16 ms)
+$ node tools/bench-chrome.mjs   # Intel Xeon 2.10 GHz cloud server
+first frame 199 ms, day 33.6 ms, sunset 31.5 ms, show 38.7 ms in Chrome 159.0.8154.112
