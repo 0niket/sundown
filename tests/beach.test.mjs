@@ -334,3 +334,11 @@ test("HAPPY NEW YEAR appears with the first firecracker, stays for the show, and
   await frame(1400); const lit = area(49, 160, 203, 174, (px, y) => hdr(px, y, 0) > 120).filter(Boolean).length;
   assert.ok(lit > 250, `${lit} pixels of it in the sea`);
 });
+
+test("spray: droplets leap off the foam line, rise, and fall back", async () => {
+  // At night the water is dark, so droplets stand out. Count bright lone pixels up to 16 rows above the foam.
+  const drops = async (t) => { await frame(t); const at = []; for (let px = 2; px < 254; px++) { let foam = 0, fy = 0; for (let y = 186; y < 230; y++) if (hdr(px, y, 0) > foam && hdr(px, y + 1, 0) > 60) { foam = hdr(px, y, 0); fy = y; } for (let y = fy - 17; y < fy - 4; y++) { const v = hdr(px, y, 0); if (v > 60 && v > hdr(px - 1, y, 0) + 40 && v > hdr(px + 1, y, 0) + 40) at.push(fy - y); } } return at; };
+  const a = await drops(1240), b = await drops(1244);
+  assert.ok(a.length > 30 && a.length < 200, `${a.length} droplets`);
+  assert.ok(Math.max(...a) >= 13, `highest ${Math.max(...a)} rows`); assert.notDeepEqual(a, b);
+});

@@ -53,3 +53,4 @@ Written by `tools/tdd.sh`. Each red row ran before the bytes that make it pass.
 | green | soft shadows | 32 | 0 | 2007 |  |
 | red | Happy New Year with the first firecracker | 32 | 1 | 2018 | AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal: |
 | green | Happy New Year with the first firecracker | 33 | 0 | 2208 |  |
+| red | spray particles off the foam | 33 | 1 | 2208 | AssertionError [ERR_ASSERTION]: 4 droplets |
