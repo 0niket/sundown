@@ -93,3 +93,7 @@ test("HAPPY NEW YEAR comes with the first burst; the boat sails left to right al
 test("lettering, boat and lamp match the model", async () => {
   for (const t of [100, 800, 1280, 1900, 2047]) same(`rows 165 to 256 at ${t}`, match((await frame(t)).H, wanted(t).H, N * 165 * 4, N * 257 * 4), 0.99);
 });
+
+test("the sea: waves, planar reflection, Fresnel, glowing crests and the boat's soft shadow match the model", async () => {
+  for (const t of [200, 620, 800, 1350]) same(`rows 257 to 330 at ${t}`, match((await frame(t)).H, wanted(t).H, N * 257 * 4, N * 330 * 4), 0.98); // beyond the foam
+});
