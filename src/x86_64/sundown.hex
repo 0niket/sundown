@@ -13,7 +13,7 @@
 0000: 7f 45 4c 46 02 01 01 00 00 00 00 00 00 00 00 00 02 00 3e 00 01 00 00 00 ; 64-bit, little-endian, executable, x86-64
 0018: 00 07 00 08 00 00 00 00 40 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 ; entry 0x8000700, program headers at 0x40
 0030: 00 00 00 00 40 00 38 00 03 00 00 00 00 00 00 00 ; 3 of them
-0040: 01 00 00 00 05 00 00 00 00 00 00 00 00 00 00 00 00 00 00 08 00 00 00 00 00 00 00 08 00 00 00 00 84 14 00 00 00 00 00 00 84 14 00 00 00 00 00 00 00 10 00 00 00 00 00 00 ; the whole file: read, execute
+0040: 01 00 00 00 05 00 00 00 00 00 00 00 00 00 00 00 00 00 00 08 00 00 00 00 00 00 00 08 00 00 00 00 10 1b 00 00 00 00 00 00 10 1b 00 00 00 00 00 00 00 10 00 00 00 00 00 00 ; the whole file: read, execute
 0078: 01 00 00 00 06 00 00 00 00 00 00 00 00 00 00 00 00 00 00 20 00 00 00 00 00 00 00 20 00 00 00 00 00 00 00 00 00 00 00 00 00 00 a0 00 00 00 00 00 00 10 00 00 00 00 00 00 ; 10 MB of zeroed memory: read, write
 00b0: 51 e5 74 64 06 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 10 00 00 00 00 00 00 00 ; stack: never executable
 00e8: cc cc cc cc cc cc cc cc cc cc cc cc cc cc cc cc cc cc cc cc cc cc cc cc ; unused: traps
@@ -323,4 +323,123 @@
 1469: 41 ff c0 41 81 f8 01 01 00 00
 1473: 0f 82 4e fd ff ff ; jb -> srow
 
-1479: 41 5f 41 5e 41 5d 41 5c 5d 5b c3 ; give the caller's registers back
+; --- 4. The show: 64 shells of 512 stars, in 3D ---
+1479: 45 31 c0 ; shell k, r8
+; @shell
+147c: 45 6b c8 0b 8b 45 80 2d 00 05 00 00 44 29 c8 89 45 f0 83 c0 30 3d d0 00 00 00 ; n = t - 1280 - 11k; in the air from -48 to 159
+1496: 0f 83 a1 04 00 00 ; jae -> nextshell
+149c: f3 0f 2a 45 f0 f3 41 0f 59 47 bc f3 0f 11 45 bc ; age = n / 64
+14ac: 43 8d 7c 80 03 41 ff 14 24 f3 41 0f 58 47 80 f3 0f 11 45 c0 ; distance Z, 1..2
+14c0: 41 6b f8 07 ff c7 41 ff 14 24 f3 41 0f 5c 47 88 f3 41 0f 59 47 24 f3 0f 59 45 c0 f3 0f 11 45 c4 ; X
+14e0: 41 6b f8 0b 83 c7 02 41 ff 14 24 f3 41 0f 59 47 2c f3 41 0f 58 47 28 f3 0f 59 45 c0 f3 0f 11 45 c8 ; height Y
+1501: 83 7d f0 00 ; smoke, once it has burst
+1505: 0f 8e 8a 01 00 00 ; jle -> stars
+150b: f3 0f 10 45 bc f3 41 0f 59 47 30 f3 41 0f 58 47 34 f3 0f 11 45 cc ; radius 40 + 24 age
+1521: f3 41 0f 10 47 ac f3 0f 59 45 c4 f3 0f 5e 45 c0 f3 41 0f 58 47 ac f3 0f 10 4d bc f3 41 0f 59 4f 38 f3 0f 58 c1 f3 0f 2c c0 83 e8 40 89 45 f4 ; left = 256 + 256 X / Z + 10 age - 64
+1550: f3 41 0f 10 47 ac f3 0f 59 45 c8 f3 0f 5e 45 c0 f3 41 0f 10 4f ac f3 0f 5c c8 f3 0f 2c c1 83 e8 40 89 45 f8 ; top = 256 - 256 Y / Z - 64
+1574: 0f 28 73 90 41 0f 58 75 c0 ; xmm6 = flashes + night: what lights it
+157d: f3 41 0f 10 7f 80 f3 0f 10 45 bc f3 41 0f 59 47 14 f3 0f 5c f8 f3 41 0f 59 7f 88 ; xmm7 = (1 - age / 2.5) / 2
+1598: 45 31 c9 ; row r9
+; @smy
+159b: 44 89 c8 03 45 f8 3d 01 01 00 00 ; on the sky?
+15a6: 0f 83 d9 00 00 00 ; jae -> smnexty
+15ac: 45 31 d2 ; column r10
+; @smx
+15af: 44 89 d0 03 45 f4 3d 00 02 00 00 ; on screen?
+15ba: 0f 83 b5 00 00 00 ; jae -> smnextx
+15c0: f3 0f 2a c0 f3 0f 11 45 90 44 89 c9 03 4d f8 c1 e1 09 01 c1 41 89 cb ; x; pixel r11
+15d7: 41 8d 42 c0 f3 0f 2a c0 f3 0f 59 c0 41 8d 41 c0 f3 0f 2a c8 f3 0f 59 c9 f3 0f 58 c1 f3 0f 51 c0 ; distance from the middle
+15f7: f3 0f 10 4d cc f3 41 0f 10 57 3c f3 0f 5e d1 41 ff 54 24 08 44 0f 28 c0 ; soft edge
+160f: f3 0f 10 45 90 f3 0f 10 4d 84 f3 41 0f 59 4f 9c f3 0f 5c c1 41 6b c0 63 f3 0f 2a c8 f3 0f 58 c1 44 89 c8 03 45 f8 f3 0f 2a c8 f3 41 0f 59 4f 24 41 ff 54 24 38 ; noise at (x - t / 4 + 99k, 1.5 y)
+1644: f3 41 0f 5c 47 40 0f 57 c9 f3 0f 5f c1 f3 41 0f 59 c0 f3 0f 59 c7 0f c6 c0 00 0f 59 c6 ; max(0, that - 0.3) * edge * fade * light
+1661: 44 89 d8 c1 e0 04 0f 58 80 00 00 10 20 0f 29 80 00 00 10 20 ; added to the sky
+; @smnextx
+1675: 41 ff c2 41 81 fa 80 00 00 00
+167f: 0f 82 2a ff ff ff ; jb -> smx
+; @smnexty
+1685: 41 ff c1 41 81 f9 80 00 00 00
+168f: 0f 82 06 ff ff ff ; jb -> smy
+; @stars
+1695: 45 31 c9 ; star n, r9
+; @star
+1698: 44 89 c0 c1 e0 09 44 01 c8 89 45 fc ; id = 512 k + n
+16a4: 6b 7d fc 03 ff c7 41 ff 14 24 f3 0f 58 c0 f3 41 0f 5c 47 80 0f 28 f0 ; direction: up xmm6, -1..1
+16bb: 6b 7d fc 05 41 ff 14 24 f3 41 0f 59 47 54 f3 41 0f 58 47 88 0f 28 f8 ; speed xmm7
+16d2: f3 41 0f 10 47 80 0f 28 ce f3 0f 59 ce f3 0f 5c c1 f3 44 0f 51 c0 ; sideways share
+16e8: 6b 7d fc 07 83 c7 02 41 ff 14 24 f3 0f 11 45 90 41 ff 54 24 18 f3 41 0f 59 c0 44 0f 28 c8 f3 0f 10 45 90 f3 41 0f 58 47 9c 41 ff 54 24 18 f3 44 0f 59 c0 ; split into x xmm9 and depth xmm8
+171b: f3 45 0f 10 57 e4 f3 0f 10 45 bc 0f 57 c9 0f 2f c1 ; brightness xmm10: 0.03 while climbing
+172c: 72 5a ; jb -> lit
+172e: f3 41 0f 59 47 14 f3 45 0f 10 57 80 f3 44 0f 5c d0 f3 45 0f 59 d2 f3 45 0f 59 57 00 ; then 1.6 * (1 - age / 2.5)^2
+174a: f3 0f 10 45 bc f3 41 0f 10 4f f0 0f 2f c1 ; crackle after 1.1: each star pops at random, 4 or 0.25
+1758: 76 2e ; jbe -> lit
+175a: 6b 7d fc 0d 8b 45 80 d1 f8 6b c0 11 01 c7 41 ff 14 24 f3 41 0f 10 4f c8 f3 41 0f 10 57 6c 0f 2f c2
+177b: 77 06 ; ja over the next line
+177d: f3 41 0f 10 4f 9c
+1783: f3 44 0f 59 d1
+; @lit
+1788: 44 89 c8 83 e0 01 44 89 c1 83 e1 02 0f af c1 44 01 c0 31 d2 b9 05 00 00 00 f7 f1 c1 e2 04 44 0f 28 9a c0 00 9e 20 ; colour xmm11; half the shells have two
+17ae: 45 31 d2 ; w, r10: steps back along the trail
+; @trail
+17b1: f3 0f 10 4d bc f3 41 0f 2a c2 f3 41 0f 59 47 44 f3 0f 5c c8 f7 45 bc 00 00 00 80 ; a = age - w / 48
+17cc: 74 0f ; jz over the next line
+17ce: f3 41 0f 2a c1 f3 41 0f 59 47 48 f3 0f 5c c8 ; and - n / 4096 while climbing: a tail
+17dd: 44 0f 28 e1 45 0f 57 ed f3 45 0f 5f ec ; xmm12 = a, b xmm13 = max(0, a)
+17ea: 41 0f 28 c5 f3 41 0f 59 47 4c 41 ff 54 24 20 f3 45 0f 10 77 80 f3 44 0f 5c f0 f3 45 0f 59 77 50 ; q xmm14 = (1 - e^(-1.6 b)) / 1.6: motion with drag, solved exactly
+180a: 44 0f 28 ff f3 45 0f 59 fe f3 45 0f 58 7f 58 ; how far xmm15 = speed * q + 0.002
+1819: 41 0f 28 df f3 41 0f 59 d8 f3 0f 58 5d c0 f3 0f 11 5d 98 ; z
+182c: 41 0f 28 e5 f3 41 0f 5c e6 ; b - q
+1835: 41 0f 28 c7 f3 41 0f 59 c1 f3 0f 58 45 c4 0f 28 cc f3 41 0f 59 4f 5c f3 0f 58 c1 f3 41 0f 59 47 ac f3 0f 5e c3 f3 41 0f 58 47 ac f3 0f 11 45 90 ; screen x = 256 + 256 (X + sideways + wind) / z
+1865: 0f 57 d2 f3 41 0f 5d d4 f3 41 0f 59 57 64 f3 0f 59 d2 f3 41 0f 10 4f 80 f3 0f 5c ca f3 0f 59 4d c8 ; Y, still climbing before the burst
+1886: 41 0f 28 d7 f3 0f 59 d6 f3 0f 58 ca f3 41 0f 59 67 60 f3 0f 5c cc ; + up - fall
+189c: f3 41 0f 59 4f ac f3 0f 5e cb f3 41 0f 10 57 ac f3 0f 5c d1 f3 0f 11 55 94 ; screen y = 256 - 256 * that / z
+18b5: f3 41 0f 10 57 80 41 0f 28 dd f3 41 0f 59 5f 90 f3 0f 5c d3 0f 57 db f3 0f 5f d3 f3 41 0f 10 4f 24 0f c6 c9 00 41 0f 28 c3 41 ff 54 24 10 ; white-hot at first
+18e3: f3 41 0f 2a ca f3 41 0f 59 4f 68 f3 41 0f 10 57 80 f3 0f 5c d1 f3 41 0f 59 d2 f3 0f 10 5d 98 f3 0f 59 db f3 0f 5e d3 0f c6 d2 00 0f 59 d0 ; * brightness * (1 - w / 8) / z^2
+1911: f3 0f 10 45 90 f3 0f 10 4d 94 41 ff 54 24 48 ; splat
+1920: 41 ff c2 41 83 fa 08
+1927: 0f 82 84 fe ff ff ; jb -> trail
+192d: 41 ff c1 41 81 f9 00 02 00 00
+1937: 0f 82 5b fd ff ff ; jb -> star
+; @nextshell
+193d: 41 ff c0 41 83 f8 40
+1944: 0f 82 32 fb ff ff ; jb -> shell
+
+; --- 5. HAPPY NEW YEAR, from the first burst on ---
+194a: 81 7d 80 ff 04 00 00 ; t > 1279?
+1951: 0f 8e 8f 00 00 00 ; jle -> noletters
+1957: 45 31 d2 ; row r10
+; @lrow
+195a: 45 31 db ; column r11
+; @lcol
+195d: 41 8d 82 ab 00 00 00 c1 e0 09 42 8d 44 18 3c c1 e0 04 89 45 f4 ; pixel (60 + column, 171 + row)
+1972: f3 41 0f 2a c3 f3 41 0f 59 47 70 f3 41 0f 2a ca f3 41 0f 59 4f 70 bf 3d 03 00 08 be 18 00 00 00 41 ff 54 24 50 ; the drawing, 0.48 dots a pixel
+1997: f3 41 0f 10 4f 40 f3 41 0f 10 57 08 41 ff 54 24 08 ; edges sharpened
+19a8: 0f 28 d0 8b 45 f4 0f 28 80 00 00 10 20 41 0f 28 4d e0 41 ff 54 24 10 8b 45 f4 0f 29 80 00 00 10 20 ; mixed in
+19c9: 41 ff c3 41 81 fb 90 01 00 00
+19d3: 0f 82 84 ff ff ff ; jb -> lcol
+19d9: 41 ff c2 41 83 fa 20
+19e0: 0f 82 74 ff ff ff ; jb -> lrow
+; @noletters
+
+; --- 6. The boat, crossing once a loop, and its lamp ---
+19e6: f3 0f 10 45 84 f3 41 0f 59 47 74 f3 41 0f 5c 47 78 f3 0f 11 45 d0 ; left edge = 19 t / 64 - 88
+19fc: f3 0f 10 45 84 f3 41 0f 59 47 94 41 ff 54 24 18 f3 41 0f 59 47 24 f3 41 0f 58 47 7c f3 0f 11 45 d4 ; top = 211 + 1.5 sin(t / 256): it bobs
+1a1d: 0f 28 73 80 0f 58 f6 0f 58 73 90 f3 41 0f 10 47 40 0f c6 c0 00 0f 58 f0 41 0f 59 75 f0 ; its colour * (2 D + flash + 0.3)
+1a3a: 45 31 d2 ; row r10
+; @brow
+1a3d: 45 31 db ; column r11
+; @bcol
+1a40: f3 0f 2c 45 d0 44 01 d8 3d 00 02 00 00 ; on screen?
+1a4d: 73 72 ; jae -> bnext
+1a4f: f3 0f 2a c0 f3 0f 5c 45 d0 f3 41 0f 59 46 80 ; column in the drawing, 1.75 pixels a dot
+1a5e: f3 0f 2c 4d d4 42 8d 4c 11 01 f3 0f 2a c9 f3 0f 5c 4d d4 f3 41 0f 59 4e 84 ; row, 1.55 pixels a dot
+1a77: c1 e1 09 01 c8 c1 e0 04 89 45 f4 bf b7 04 00 08 be 06 00 00 00 41 ff 54 24 50
+1a91: f3 41 0f 10 4e 88 f3 41 0f 10 57 0c 41 ff 54 24 08 ; edges sharpened
+1aa2: 0f 28 d0 8b 45 f4 0f 28 80 00 00 10 20 0f 28 ce 41 ff 54 24 10 8b 45 f4 0f 29 80 00 00 10 20 ; mixed in
+; @bnext
+1ac1: 41 ff c3 41 83 fb 54
+1ac8: 0f 82 72 ff ff ff ; jb -> bcol
+1ace: 41 ff c2 41 83 fa 30
+1ad5: 0f 82 62 ff ff ff ; jb -> brow
+1adb: f3 0f 10 45 d0 f3 41 0f 58 46 8c f3 0f 10 4d d4 f3 41 0f 58 4f 24 f3 41 0f 10 57 ec 0f c6 d2 00 41 0f 59 55 e0 41 ff 54 24 48 ; a lamp at the masthead
+
+1b05: 41 5f 41 5e 41 5d 41 5c 5d 5b c3 ; give the caller's registers back
