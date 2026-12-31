@@ -7,3 +7,4 @@ Written by `tools/golf.sh`. Every row passed the whole test suite.
 | 1297 | | whole story, one file, before trimming |
 | 1294 | 3 | page: f returns 0 and is called inside putImageData |
 | 1230 | 64 | eight people in one loop, sprite inlined |
+| 1206 | 24 | burst and clamp inlined, one function type |
