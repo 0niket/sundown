@@ -273,3 +273,12 @@ test("planar reflection: the sea is the sky mirrored, strongest at grazing angle
   assert.ok(stats(far)[0] > 0.8 && stats(far)[0] < 1.05, `reflects ${stats(far)[0].toFixed(2)} of the light at the horizon`);
   assert.ok(stats(far)[0] > 1.35 * stats(near)[0], `far ${stats(far)[0].toFixed(2)}, near ${stats(near)[0].toFixed(2)}`);
 });
+
+test("roughness map: glassy patches mirror the sky, rough ones scatter it", async () => {
+  await frame(1000);
+  // How much the reflection jumps between neighbouring pixels, per 16x6 block. Stars are blue at t = 1000, so red is clean.
+  const rough = []; for (let y = 136; y < 190; y += 6) for (let px = 160; px < 240; px += 16) rough.push(stats(area(px, y, px + 16, y + 6, (a, b) => Math.abs(hdr(a, b, 0) - hdr(a + 1, b, 0)) / (hdr(a, b, 0) + 4)))[0]);
+  rough.sort((a, b) => a - b); const lo = rough[4], hi = rough[rough.length - 5];
+  assert.ok(hi > 0.12, `rough patches vary by ${(hi * 100).toFixed(1)}%`);
+  assert.ok(hi > 4 * lo, `rough ${(hi * 100).toFixed(1)}%, glassy ${(lo * 100).toFixed(1)}%`);
+});

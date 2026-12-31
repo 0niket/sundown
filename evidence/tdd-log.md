@@ -43,3 +43,4 @@ Written by `tools/tdd.sh`. Each red row ran before the bytes that make it pass.
 | green | volumetric light | 26 | 0 | 1607 |  |
 | red | planar reflection with Fresnel | 26 | 1 | 1607 | AssertionError [ERR_ASSERTION]: reflects 0.73 of the light at the horizon |
 | green | planar reflection with Fresnel | 27 | 0 | 1641 |  |
+| red | roughness map | 27 | 1 | 1641 | AssertionError [ERR_ASSERTION]: rough patches vary by 2.4% |
