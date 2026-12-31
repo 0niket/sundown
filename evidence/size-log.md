@@ -1,0 +1,8 @@
+# Size log
+
+Written by `tools/golf.sh`. Every row passed the whole test suite.
+
+| Bytes | Saved | Step |
+| --- | --- | --- |
+| 1297 | | whole story, one file, before trimming |
+| 1294 | 3 | page: f returns 0 and is called inside putImageData |
