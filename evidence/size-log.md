@@ -15,3 +15,4 @@ Written by `tools/golf.sh`. Every row passed the whole test suite.
 | 1135 | 3 | refactor, all frames identical: boat column and its offset in one OR |
 | 1133 | 2 | refactor, all frames identical: leading zeros of the boat come free |
 | 1147 | | scene change, not a trim: people out, fishing boat in, loop tied to the clock (see the TDD log) |
+| 2018 | -11 | refactor, all frames identical: skip alpha, and compute either sand or sea, for speed |
