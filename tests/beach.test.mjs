@@ -262,3 +262,14 @@ test("volumetric light: clouds cast shafts that point away from the sun", async 
   assert.ok(shade[1] > 50 && clear[1] > 50, `${shade[1]} shaded and ${clear[1]} clear pixels`);
   assert.ok(shade[0] / shade[1] < 0.9 * clear[0] / clear[1], `behind cloud ${(shade[0] / shade[1]).toFixed(0)}, clear ${(clear[0] / clear[1]).toFixed(0)}`);
 });
+
+/** Sea brightness divided by the sky straight above it, mirrored at the horizon (row 128.5). Red channel, no boat. */
+const ratio = (px, y) => hdr(px, y, 0) / Math.max(1, hdr(px, 255 - y, 0));
+const area = (x0, y0, x1, y1, g) => { const v = []; for (let y = y0; y < y1; y++) for (let px = x0; px < x1; px++) v.push(g(px, y)); return v; };
+
+test("planar reflection: the sea is the sky mirrored, strongest at grazing angles (Fresnel)", async () => {
+  await frame(1000); // sun gone, boat near x = 120: use the right side
+  const far = area(170, 130, 250, 140, ratio), near = area(170, 178, 250, 190, ratio);
+  assert.ok(stats(far)[0] > 0.8 && stats(far)[0] < 1.05, `reflects ${stats(far)[0].toFixed(2)} of the light at the horizon`);
+  assert.ok(stats(far)[0] > 1.35 * stats(near)[0], `far ${stats(far)[0].toFixed(2)}, near ${stats(near)[0].toFixed(2)}`);
+});
