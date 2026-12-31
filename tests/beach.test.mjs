@@ -49,3 +49,11 @@ test("size budget: tests/budget.txt", () => {
 test("procedural noise: height, slopes and hollows match the model", async () => {
   const { T } = await frame(0); same("noise texture", match(T, model.texture(), 0, N * N * 4, false), 0.9999);
 });
+
+test("sky: clouds, sun, light shafts, dusk and stars match the model", async () => {
+  for (const t of [0, 330, 700, 980, 1220]) {
+    const g = await frame(t), w = wanted(t);
+    same(`cloud thickness at ${t}`, match(g.C, w.C, 0, N * 258, false));
+    same(`sky at ${t}`, match(g.H, w.H, 0, N * 200 * 4)); // rows above the boat
+  }
+});
