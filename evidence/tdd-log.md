@@ -46,3 +46,4 @@ Written by `tools/tdd.sh`. Each red row ran before the bytes that make it pass.
 | red | roughness map | 27 | 1 | 1641 | AssertionError [ERR_ASSERTION]: rough patches vary by 2.4% |
 | green | roughness map | 28 | 0 | 1706 |  |
 | red | subsurface scattering in the wave crests | 28 | 1 | 1706 | AssertionError [ERR_ASSERTION]: extra green towards the sun 34, away from it 13 |
+| green | subsurface scattering in the wave crests | 29 | 0 | 1741 |  |

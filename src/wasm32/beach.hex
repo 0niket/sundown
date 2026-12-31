@@ -28,11 +28,11 @@
 0181: 03 05 04 00 00 00 01                                                                                  ; F0 f, F1 sin, F2 cloud: T0. F3 smooth: T1
 0188: 05 04 01 01 16 16                                                                                     ; memory, 22 pages
 018e: 07 09 02 01 66 00 00 01 6d 02 00                                                                      ; exports "f" = F0, "m" = memory
-0199: 0a e7 09 04                                                                                           ; code section, 4 bodies
+0199: 0a 8a 0a 04                                                                                           ; code section, 4 bodies
 
 ; === F0 f(t): draw frame t ===
 ; locals: a(1) byte address, c(2) channel, y(3), d(4) daylight, p(5) pixel, e(6) scratch, q(7) ripple, x(8) and i(9) boat, n(13) night, r(14) noise
-019d: 97 09 03 0f 7f 01 7d 0b 7f                                                                            ; size, 15 x i32, 1 x f32, 11 x i32
+019d: ba 09 03 0f 7f 01 7d 0b 7f                                                                            ; size, 15 x i32, 1 x f32, 11 x i32
 ; First call only: bake the noise. Four octaves, cell size S = 64, 32, 16, 8. Each pixel sums its 4 cell corners.
 ; i(17) = pixel p(5, 16 bits) octave(2) corner k(2). S(18), P(19) corner
 01a6: 41 00 28 02 80 80 50 45 04 40                                                                         ; if the texture is empty
@@ -173,51 +173,54 @@
 05ac: 41 c0 03 20 03 41 03 6c 41 01 76 6b                                                                   ; Fresnel: 448 - 1.5y, all light at the horizon, half near the shore
 05b8: 20 1a 6a 6c 41 08 75                                                                                  ; + wave w, * reflection / 256
 05bf: 20 02 41 04 20 02 6b 6c                                                                               ; the water itself: c * (4 - c) is teal
-05c7: 20 03 41 80 01 6b 6c 20 04 6c 41 0d 75 6a                                                             ; * (y - 128) * d / 8192: more of it where less is reflected
-05d5: 20 06 41 00 4a 1b 6a                                                                                  ; foam + (e > 0 ? sand : sea)
-05dc: 0b                                                                                                    ; end sky or not
+05c7: 20 03 41 80 01 6b 6c 20 04 6c 41 0d 75                                                                ; * (y - 128) * d / 8192: more of it where less is reflected
+05d4: 20 1a b2 fc 01 41 08 74                                                                               ; Subsurface scattering: where the wave is a crest, 256w
+05dc: 20 05 41 a0 7f 6a c0 22 18 20 18 6c 41 07 75 41 10 6a 6d                                              ; / ((x - 96)^2 / 128 + 16): sunlight comes through it
+05ef: 41 c0 00 6a 6c 41 06 75 6a                                                                            ; the water's own colour * (64 + that) / 64
+05f8: 20 06 41 00 4a 1b 6a                                                                                  ; foam + (e > 0 ? sand : sea)
+05ff: 0b                                                                                                    ; end sky or not
 
 
 
-05dd: 36 02 80 80 10                                                                                        ; store light
-05e2: 20 01 41 01 6a 22 01                                                                                  ; a += 1
-05e9: 41 80 80 10 49 0d 00                                                                                  ; while a < 0x40000
-05f0: 0b                                                                                                    ; end loop
+0600: 36 02 80 80 10                                                                                        ; store light
+0605: 20 01 41 01 6a 22 01                                                                                  ; a += 1
+060c: 41 80 80 10 49 0d 00                                                                                  ; while a < 0x40000
+0613: 0b                                                                                                    ; end loop
 
-05f1: 03 40                                                                                                 ; tone mapping: loop over every byte, i
-05f3: 20 0f                                                                                                 ; i
-05f5: 20 0f 41 02 74 28 02 80 80 10 b2                                                                      ; V, as a float
-0600: 22 10 20 10 94 22 10                                                                                  ; w = V^2
-0607: 20 10 41 a0 3f b2 92 95 41 ff 01 b2 94 a8                                                             ; 255 w / (w + 90^2): an S-curve like film. Highlights roll off and never clip
-0615: 41 ff 01 20 0f 41 03 71 41 03 47 1b                                                                   ; but alpha is always 255
-0621: 3a 00 00                                                                                              ; store
-0624: 20 0f 41 01 6a 22 0f                                                                                  ; i += 1
-062b: 41 80 80 10 49 0d 00                                                                                  ; while i < 0x40000
-0632: 0b                                                                                                    ; end loop
+0614: 03 40                                                                                                 ; tone mapping: loop over every byte, i
+0616: 20 0f                                                                                                 ; i
+0618: 20 0f 41 02 74 28 02 80 80 10 b2                                                                      ; V, as a float
+0623: 22 10 20 10 94 22 10                                                                                  ; w = V^2
+062a: 20 10 41 a0 3f b2 92 95 41 ff 01 b2 94 a8                                                             ; 255 w / (w + 90^2): an S-curve like film. Highlights roll off and never clip
+0638: 41 ff 01 20 0f 41 03 71 41 03 47 1b                                                                   ; but alpha is always 255
+0644: 3a 00 00                                                                                              ; store
+0647: 20 0f 41 01 6a 22 0f                                                                                  ; i += 1
+064e: 41 80 80 10 49 0d 00                                                                                  ; while i < 0x40000
+0655: 0b                                                                                                    ; end loop
 
-0633: 41 00 0b                                                                                              ; return 0
+0656: 41 00 0b                                                                                              ; return 0
 
 ; === F1 sin(x) -> about 4096 * sin(2 pi x / 256), as a parabola ===
-0636: 14 01 01 7d                                                                                           ; size, local: f32 r(1)
-063a: 20 00 c0 b2 22 01                                                                                     ; r = (signed byte) x
-0640: 41 80 01 b2                                                                                           ; 128.0, a byte shorter as a converted integer
-0644: 20 01 8b 93 94 a8 0b                                                                                  ; r * (128 - |r|)
+0659: 14 01 01 7d                                                                                           ; size, local: f32 r(1)
+065d: 20 00 c0 b2 22 01                                                                                     ; r = (signed byte) x
+0663: 41 80 01 b2                                                                                           ; 128.0, a byte shorter as a converted integer
+0667: 20 01 8b 93 94 a8 0b                                                                                  ; r * (128 - |r|)
 
 ; === F2 cloud(p): how much noise at texture pixel p stands above a threshold ===
-064b: 15 00                                                                                                 ; size, no locals
-064d: 20 00 41 ff ff 03 71 2d 00 80 80 50                                                                   ; noise
-0659: 41 f0 00 6b b2 fc 01 0b                                                                               ; - 112, at least 0
+066e: 15 00                                                                                                 ; size, no locals
+0670: 20 00 41 ff ff 03 71 2d 00 80 80 50                                                                   ; noise
+067c: 41 f0 00 6b b2 fc 01 0b                                                                               ; - 112, at least 0
 
 ; === F3 smooth(x, S): smoothstep of x mod S, from 0 to S. S is a power of 2 ===
-0661: 21 00                                                                                                 ; size, no locals
-0663: 20 00 20 01 41 01 6b 71 22 00 20 00 6c                                                                ; u = x mod S; u^2
-0670: 20 01 41 03 6c 20 00 41 01 74 6b 6c                                                                   ; * (3S - 2u)
-067c: 20 01 20 01 6c 6e 0b                                                                                  ; / S^2
+0684: 21 00                                                                                                 ; size, no locals
+0686: 20 00 20 01 41 01 6b 71 22 00 20 00 6c                                                                ; u = x mod S; u^2
+0693: 20 01 41 03 6c 20 00 41 01 74 6b 6c                                                                   ; * (3S - 2u)
+069f: 20 01 20 01 6c 6e 0b                                                                                  ; / S^2
 
-0683: 0b 25 01 00 41 82 80 d4 00 0b 1c                                                                      ; data section: 28 bytes at 0x150002
+06a6: 0b 25 01 00 41 82 80 d4 00 0b 1c                                                                      ; data section: 28 bytes at 0x150002
 ; fishing boat heading right: left half from row 2, 2 spare bytes, right half
-068e: 01 02 04 08 10 20 40 80 ff 7f 7f 3f 00 00
-069c: 40 c0 40 40 40 78 48 49 7b 7f ff ff fe fc
+06b1: 01 02 04 08 10 20 40 80 ff 7f 7f 3f 00 00
+06bf: 40 c0 40 40 40 78 48 49 7b 7f ff ff fe fc
 ; .........#......  mast
 ; ........##......
 ; .......#.#......  net boom
