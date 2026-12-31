@@ -92,7 +92,7 @@ test("the sea mirrors the sky above it, broken up by moving waves", async () => 
 test("sand meets the sea at a foam line that laps", async () => {
   const line = async (t) => { // y of the brightest blue step in a column: foam
     const p = await frame(t); let best = 0, at = 0;
-    for (let y = 185; y < 230; y++) { const v = p[(y * 256 + 230) * 4 + 2]; if (v > best) { best = v; at = y; } }
+    for (let y = 185; y < 230; y++) { const v = p[(y * 256 + 250) * 4 + 2]; if (v > best) { best = v; at = y; } }
     return at;
   };
   const ys = []; for (let t = 300; t < 556; t += 16) ys.push(await line(t));
@@ -112,15 +112,21 @@ const black = (p, y0, y1) => {
 const avgX = (s) => s.reduce((a, [x]) => a + x, 0) / s.length;
 
 test("surfers ride across the waves", async () => {
-  const at = []; for (const t of [100, 160, 220]) { const s = black(await frame(t), 140, 195); assert.ok(s.length > 60 && s.length < 400, `${s.length} px at ${t}`); at.push(avgX(s)); }
+  for (const t of [100, 700]) { const n = black(await frame(t), 134, 192).length; assert.ok(n > 400 && n < 900, `${n} px at ${t}`); }
+  const at = []; // rows 136..149 hold only the farthest surfer; averaging all three cancels out
+  for (const t of [100, 160, 220]) { const s = black(await frame(t), 136, 149); assert.ok(s.length > 30); at.push(avgX(s)); }
   assert.ok(Math.max(...at) - Math.min(...at) > 8, `surfers near x = ${at}`);
 });
 
 test("people dance on the sand, day and night", async () => {
   for (const t of [100, 700, 1500]) {
-    const a = black(await frame(t), 205, 256), b = black(await frame(t + 16), 205, 256);
+    const a = black(await frame(t), 198, 256), b = black(await frame(t + 16), 198, 256);
     assert.ok(a.length > 200 && a.length < 1500, `${a.length} px at ${t}`);
     const seen = new Set(a.map(String)), kept = b.filter((q) => seen.has(String(q))).length;
     assert.ok(kept < 0.8 * a.length, "nobody moved");
   }
+});
+
+test("nobody is cut off at the edge of the frame", async () => {
+  for (let t = 0; t < 2048; t += 37) for (const [x, y] of black(await frame(t), 134, 256)) if (x < 2 || x > 253) assert.fail(`silhouette at ${x},${y} when t = ${t}`);
 });

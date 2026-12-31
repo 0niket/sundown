@@ -12,3 +12,4 @@ Written by `tools/tdd.sh`. Each red row ran before the bytes that make it pass.
 | green | sea mirrors the sky, foam laps the sand | 8 | 0 | 434 |  |
 | red | surfers and dancers | 8 | 2 | 434 | AssertionError [ERR_ASSERTION]: 0 px at 100 |
 | green | surfers and dancers | 10 | 0 | 692 |  |
+| green | bigger people, redrawn surfer, nobody cut off | 11 | 0 | 694 |  |

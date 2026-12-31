@@ -10,7 +10,7 @@
 001f: 03 05 04 00 01 02 03                      ; F0 put: T0, F1 f: T1, F2 sin: T2, F3 sprite: T3
 0026: 05 04 01 01 05 05                         ; memory, 5 pages
 002c: 07 09 02 01 66 00 01 01 6d 02 00          ; exports "f" = F1, "m" = memory
-0037: 0a d0 04 04                               ; code section, 4 bodies
+0037: 0a d2 04 04                               ; code section, 4 bodies
 
 ; === F0 put(a, v): store v clamped to 255, alpha always 255 ===
 003b: 21 00                                     ; size, no locals
@@ -23,7 +23,7 @@
 
 ; === F1 f(t): draw frame t ===
 ; locals: a(1) byte address, c(2) channel, y(3), d(4) daylight, p(5) pixel, e(6) scratch, q(7) ripple, k(8) person
-005d: bf 03 01 08 7f                            ; size, 8 x i32
+005d: be 03 01 08 7f                            ; size, 8 x i32
 0062: 03 40                                     ; loop
 0064: 20 01                                     ; a, for put
 0066: 41 b0 02 20 00 41 02 76 6b                ; 304 - t/4
@@ -80,52 +80,52 @@
 01a2: 03 40                                     ; loop over k: three surfers
 01a4: 41 10                                     ; sprite 16
 01a6: 20 00 20 08 41 d5 00 6c 6a 10 02          ; sin(t + 85k)
-01b1: 41 04 75 41 7c 71                         ; / 16, whole pixels: x +- 64
-01b7: 20 08 41 80 e4 00 6c 6a                   ; + k * 12 rows, 128 bytes
-01bf: 41 90 9b 09 6a                            ; + row 150, x 100
+01b1: 41 05 75 41 7c 71                         ; / 32, whole pixels: x +- 32
+01b7: 20 08 41 a0 f2 00 6c 6a                   ; + k * (14 rows + 72 px)
+01bf: 41 a0 c1 08 6a                            ; + row 136, x 40
 01c4: 41 00 10 03                               ; draw, not flipped
 01c8: 20 08 41 01 6a 22 08                      ; k += 1
 01cf: 41 03 49 0d 00                            ; while k < 3
 01d4: 0b                                        ; end
 01d5: 41 00 21 08                               ; k = 0
-01d9: 03 40                                     ; loop over k: eight dancers
+01d9: 03 40                                     ; loop over k: five dancers
 01db: 41 00                                     ; sprite 0
-01dd: 20 08 41 ac d9 00 6c 41 fc ff 00 71       ; k * (11 rows + 43 px), rows mod 16
-01e9: 41 80 d0 0d 6a                            ; + row 218
-01ee: 20 00 41 08 6c 20 08 41 25 6c 6a 10 02    ; sin(8t + 37k)
-01fb: 41 80 78 71 6a                            ; whole rows: jump +- 4
-0200: 20 00 41 04 76 20 08 6a 41 01 71 41 07 6c ; flip 0 or 7, switching every 16 ticks
-020e: 10 03                                     ; draw
-0210: 20 08 41 01 6a 22 08                      ; k += 1
-0217: 41 08 49 0d 00                            ; while k < 8
-021c: 0b 0b                                     ; end
+01dd: 20 08 41 d4 a9 01 6c 41 fc 3f 71          ; k * (21 rows + 53 px), rows mod 8
+01e8: 41 a0 e0 0c 6a                            ; + row 204, x 8
+01ed: 20 00 41 08 6c 20 08 41 25 6c 6a 10 02    ; sin(8t + 37k)
+01fa: 41 80 78 71 6a                            ; whole rows: jump +- 4
+01ff: 20 00 41 04 76 20 08 6a 41 01 71 41 07 6c ; flip 0 or 7, switching every 16 ticks
+020d: 10 03                                     ; draw
+020f: 20 08 41 01 6a 22 08                      ; k += 1
+0216: 41 05 49 0d 00                            ; while k < 5
+021b: 0b 0b                                     ; end
 
 ; === F2 sin(x) -> about 4096 * sin(2 pi x / 256), as a parabola ===
-021e: 15 01 01 7d                               ; size, local: f32 r(1)
-0222: 20 00 c0 b2 22 01                         ; r = (signed byte) x
-0228: 43 00 00 00 43                            ; 128.0
-022d: 20 01 8b 93 94 a8 0b                      ; r * (128 - |r|)
+021d: 15 01 01 7d                               ; size, local: f32 r(1)
+0221: 20 00 c0 b2 22 01                         ; r = (signed byte) x
+0227: 43 00 00 00 43                            ; 128.0
+022c: 20 01 8b 93 94 a8 0b                      ; r * (128 - |r|)
 
-; === F3 sprite(n, pos, flip): black 8x16 silhouette from data byte n, top left at byte pos ===
-0234: 55 01 01 7f                               ; size, local: i32 i(3)
-0238: 03 40                                     ; loop over 128 pixels
-023a: 20 03 41 03 76 20 00 6a                   ; n + row
-0242: 41 1f 71 2d 00 80 80 10                   ; sprite row byte
-024a: 20 03 20 02 73 41 07 71 74                ; << column, mirrored when flip = 7
-0253: 41 80 01 71 04 40                         ; if the top bit of the byte is set
-0259: 20 01 20 03 41 07 71 41 02 74 6a          ; pos + 4 * column
-0264: 20 03 41 03 76 41 0a 74 6a                ; + 1024 * row
-026d: 41 fc ff 0f 71                            ; inside the frame
-0272: 41 80 80 80 78 36 02 00                   ; = opaque black
-027a: 0b                                        ; end
-027b: 20 03 41 01 6a 22 03                      ; i += 1
-0282: 41 80 01 49 0d 00                         ; while i < 128
-0288: 0b 0b                                     ; end
+; === F3 sprite(n, pos, flip): 8x16 silhouette from data byte n, drawn 16x32, top left at byte pos ===
+0233: 58 01 01 7f                               ; size, local: i32 i(3)
+0237: 03 40                                     ; loop over 512 pixels
+0239: 20 03 41 05 76 20 00 6a                   ; n + row / 2
+0241: 41 1f 71 2d 00 80 80 10                   ; sprite row byte
+0249: 20 03 41 01 76 20 02 73 41 07 71 74       ; << column / 2, mirrored when flip = 7
+0255: 41 80 01 71 04 40                         ; if the top bit of the byte is set
+025b: 20 01 20 03 41 0f 71 41 02 74 6a          ; pos + 4 * column
+0266: 20 03 41 04 76 41 0a 74 6a                ; + 1024 * row
+026f: 41 fc ff 0f 71                            ; inside the frame
+0274: 41 80 80 80 78 36 02 00                   ; = opaque black
+027c: 0b                                        ; end
+027d: 20 03 41 01 6a 22 03                      ; i += 1
+0284: 41 80 04 49 0d 00                         ; while i < 512
+028a: 0b 0b                                     ; end
 
-028a: 0b 28 01 00 41 80 80 10 0b 20             ; data section: 32 bytes at 0x40000
+028c: 0b 28 01 00 41 80 80 10 0b 20             ; data section: 32 bytes at 0x40000
 ; dancer: arm up, leg out
-0294: 19 19 1a 3c 78 b8 b8 30                   ; ...##..#  ...##..#  ...##.#.  ..####..  .####...  #.###...  #.###...  ..##....
-029c: 38 3c 6c 46 c2 83 00 00                   ; ..###...  ..####..  .##.##..  .#...##.  ##....#.  #.....##
-; surfer: crouched on a board
-02a4: 18 18 7d 9a 1c 34 66 ff                   ; ...##...  ...##...  .#####.#  #..##.#.  ...###..  ..##.#..  .##..##.  ########
-02ac: 7e 00 00 00 00 00 00 00                   ; .######.
+0296: 19 19 1a 3c 78 b8 b8 30                   ; ...##..#  ...##..#  ...##.#.  ..####..  .####...  #.###...  #.###...  ..##....
+029e: 38 3c 6c 46 c2 83 00 00                   ; ..###...  ..####..  .##.##..  .#...##.  ##....#.  #.....##
+; surfer: leaning forward, arms out, on a board
+02a6: 0c 0c 98 7e 19 18 1c 36                   ; ....##..  ....##..  #..##...  .######.  ...##..#  ...##...  ...###..  ..##.##.
+02ae: 62 41 fe 3f 00 00 00 00                   ; .##...#.  .#.....#  #######.  ..######
