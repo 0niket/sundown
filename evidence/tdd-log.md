@@ -14,3 +14,4 @@ Written by `tools/tdd.sh`. Each red row ran before the bytes that make it pass.
 | green | surfers and dancers | 10 | 0 | 692 |  |
 | green | bigger people, redrawn surfer, nobody cut off | 11 | 0 | 694 |  |
 | red | firecrackers and their reflection | 12 | 2 | 694 | AssertionError [ERR_ASSERTION]: sparks 63,63,63,63,63,63,63,63,63,63,63,63,63,63,63 |
+| green | firecrackers and their reflection | 14 | 0 | 922 |  |
