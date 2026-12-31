@@ -22,3 +22,4 @@ Written by `tools/tdd.sh`. Each red row ran before the bytes that make it pass.
 | green | the module is also the web page | 17 | 0 | 1297 |  |
 | red | size budget 1160 | 17 | 1 | 1297 | AssertionError [ERR_ASSERTION]: 1297 bytes, budget 1160 |
 | green | size budget as a ratchet | 18 | 0 | 1297 |  |
+| red | sparks must never darken the sky | 18 | 1 | 1162 | AssertionError [ERR_ASSERTION]: t 1330: 0 < 3 at 90,18 |

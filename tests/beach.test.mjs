@@ -188,3 +188,8 @@ test("size budget: tests/budget.txt, which only goes down", () => {
   const n = readFileSync(file).length, max = +readFileSync(root + "tests/budget.txt", "utf8");
   assert.ok(n <= max, `${n} bytes, budget ${max}`);
 });
+
+test("sparks only ever add light: a dying burst leaves no dark specks", async () => {
+  const bg = await frame(1240); // same night sky, no sparks
+  for (let t = 1280; t < 2048; t += 5) { const p = await frame(t); for (let i = 0; i < 131072; i++) if (p[i] < bg[i]) assert.fail(`t ${t}: ${p[i]} < ${bg[i]} at ${(i >> 2) & 255},${i >> 10}`); }
+});
