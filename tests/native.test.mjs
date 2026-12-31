@@ -42,7 +42,7 @@ test("native: bloom, film curve and the finished pictures", { skip }, () => {
 });
 
 test("native: run by the operating system, it streams 1,024 pictures and stops", { skip, timeout: 240000 }, async () => {
-  const child = spawn(exe, { stdio: ["ignore", "pipe", "inherit"] }), HEAD = Buffer.from("P7 WIDTH 512\nHEIGHT 512 DEPTH 4\nMAXVAL 255\nTUPLTYPE RGB_ALPHA\nENDHDR\n"), SIZE = HEAD.length + N * N * 4;
+  const child = spawn(exe, { stdio: ["ignore", "pipe", "inherit"] }), HEAD = Buffer.from("P7\nWIDTH 512\nHEIGHT 512\nDEPTH 4\nMAXVAL 255\nTUPLTYPE RGB_ALPHA\nENDHDR\n"), SIZE = HEAD.length + N * N * 4;
   const picture = Buffer.alloc(SIZE); let have = 0, n = 0;
   for await (let chunk of child.stdout) while (chunk.length) { const c = chunk.copy(picture, have); have += c; chunk = chunk.subarray(c); if (have === SIZE) { assert.ok(picture.subarray(0, HEAD.length).equals(HEAD), `header ${n}`); if (TICKS.includes(2 * n)) { const p = psnr(picture.subarray(HEAD.length), wanted(2 * n).out); assert.ok(p > 38, `picture ${n}: PSNR ${p.toFixed(1)} dB`); } n++; have = 0; } }
   assert.equal(n, 1024); assert.equal(have, 0); assert.equal(child.exitCode ?? await new Promise((r) => child.on("exit", r)), 0);
