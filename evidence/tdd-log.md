@@ -28,3 +28,4 @@ Written by `tools/tdd.sh`. Each red row ran before the bytes that make it pass.
 | red | nobody on the beach | 16 | 1 | 1174 | AssertionError [ERR_ASSERTION]: 1278 black pixels at t = 0 |
 | green | nobody on the beach | 17 | 0 | 978 |  |
 | red | a fishing boat crosses from left to right | 17 | 1 | 978 | AssertionError [ERR_ASSERTION]: 0 px at t = 260 |
+| green | a fishing boat crosses from left to right | 18 | 0 | 1121 |  |

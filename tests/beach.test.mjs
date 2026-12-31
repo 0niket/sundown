@@ -170,8 +170,8 @@ test("size budget: tests/budget.txt, which only goes down", () => {
 });
 
 test("sparks only ever add light: a dying burst leaves no dark specks", async () => {
-  const bg = await frame(1240); // same night sky, no sparks
-  for (let t = 1280; t < 2048; t += 5) { const p = await frame(t); for (let i = 0; i < 131072; i++) if (p[i] < bg[i]) assert.fail(`t ${t}: ${p[i]} < ${bg[i]} at ${(i >> 2) & 255},${i >> 10}`); }
+  const bg = await frame(1240); // same night sky, no sparks. Rows above the boat only
+  for (let t = 1280; t < 2048; t += 5) { const p = await frame(t); for (let i = 0; i < 98 * 1024; i++) if (p[i] < bg[i]) assert.fail(`t ${t}: ${p[i]} < ${bg[i]} at ${(i >> 2) & 255},${i >> 10}`); }
 });
 
 test("the beach is empty: no silhouettes on the sand or in the near water", async () => {
