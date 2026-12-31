@@ -1,8 +1,8 @@
 $ sha256sum index.html
-6db461c92e7fa71465edb1f3918b4bcfc41ade7f9a85cf89edda07bc0ce468fa  index.html
+6626ba7fec60a12d4aa13614e3bc4936991f5c11b5076c436823e29e199da620  index.html
 
 $ wc -c index.html
-1161 index.html
+1147 index.html
 
 $ file index.html
 index.html: WebAssembly (wasm) binary module version 0x1 (MVP)
@@ -18,13 +18,13 @@ $ zero verify-wasm-leaf --wasm index.html --target wasm32-browser
   "profile": "zerolang-wasm32-browser-v1",
   "target": "wasm32-browser",
   "leaf": {
-    "bytes": 1161,
-    "sha256": "sha256:6db461c92e7fa71465edb1f3918b4bcfc41ade7f9a85cf89edda07bc0ce468fa",
+    "bytes": 1147,
+    "sha256": "sha256:6626ba7fec60a12d4aa13614e3bc4936991f5c11b5076c436823e29e199da620",
     "funcIndex": null
   },
   "facts": {
-    "bytes": 726,
-    "instructions": 423,
+    "bytes": 701,
+    "instructions": 410,
     "locals": 15,
     "loops": 3,
     "boundedLoops": 3,
@@ -40,7 +40,7 @@ $ zero verify-wasm-leaf --wasm index.html --target wasm32-browser
   "oracle": {
     "used": true,
     "name": "builtin-wasm32",
-    "checked": 423
+    "checked": 410
   },
   "offset": null,
   "bytesHex": null,
@@ -49,4 +49,4 @@ $ zero verify-wasm-leaf --wasm index.html --target wasm32-browser
 }
 
 $ node tools/bench.mjs   # Intel Xeon 2.10 GHz cloud VM, Node v22.24.0
-2048 frames: median 3.65 ms, p99 3.93 ms, worst 4.99 ms (budget 16 ms)
+2048 frames: median 3.63 ms, p99 3.97 ms, worst 5.00 ms (budget 16 ms)
