@@ -204,3 +204,8 @@ test("the boat bobs on the swell, and its hull never lifts off the water", async
   for (let t = 400; t < 1700; t += 16) { tops.add(await top(t)); assert.ok(black(await frame(t), 128, 129).length > 10, `gap under the hull at t = ${t}`); }
   assert.ok(tops.size >= 3 && Math.max(...tops) - Math.min(...tops) <= 5, `mast tops ${[...tops]}`);
 });
+
+test("the reflection never wraps round to the far edge", async () => {
+  for (let t = 60; t <= 300; t += 12) { const far = black(await frame(t), 130, 160).filter(([x]) => x > 200); assert.equal(far.length, 0, `${far.length} px of boat at the right edge at t = ${t}`); }
+  for (let t = 1800; t <= 2040; t += 12) { const far = black(await frame(t), 130, 160).filter(([x]) => x < 56); assert.equal(far.length, 0, `${far.length} px of boat at the left edge at t = ${t}`); }
+});
