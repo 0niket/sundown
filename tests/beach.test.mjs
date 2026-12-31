@@ -290,3 +290,13 @@ test("subsurface scattering: wave crests between us and the sun glow green from 
   assert.ok(sunny > 60 && sunny > 1.8 * away, `extra green towards the sun ${sunny.toFixed(0)}, away from it ${away.toFixed(0)}`);
   await frame(1240); assert.ok(area(84, 150, 108, 188, (px, y) => hdr(px, y, 1)).sort((a, b) => a - b)[456] < 40, "no glow at night"); // median: stars reflect too
 });
+
+/** Sand brightness with the grain averaged out: mean of a 7x7 block, red channel. */
+const sand = (px, y) => area(px - 3, y - 3, px + 4, y + 4, (a, b) => hdr(a, b, 0)).reduce((a, b) => a + b, 0) / 49;
+const quant = (v, q) => v.sort((a, b) => a - b)[Math.floor(v.length * q)];
+
+test("ambient occlusion: hollows between the dunes are darker, with or without the sun", async () => {
+  // At night there is no sun, so any large-scale shading of the sand is occlusion. t = 1282: lit from all over by a flash.
+  await frame(1282); const v = area(4, 228, 252, 252, sand), dark = quant([...v], 0.05), open = quant([...v], 0.6);
+  assert.ok(dark < 0.75 * open, `hollow ${dark.toFixed(0)}, open sand ${open.toFixed(0)}`);
+});
