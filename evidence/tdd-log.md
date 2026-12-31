@@ -57,3 +57,4 @@ Written by `tools/tdd.sh`. Each red row ran before the bytes that make it pass.
 | green | spray particles off the foam | 34 | 0 | 2329 |  |
 | red | spray without a repeating pattern | 34 | 1 | 2329 | AssertionError [ERR_ASSERTION]: one offset repeats 13 times among 87 droplets |
 | green | spray without a repeating pattern | 35 | 0 | 2340 |  |
+| green | sky, clouds, sun, light shafts and stars | 6 | 0 | 2498 |  |
