@@ -30,3 +30,4 @@ Written by `tools/tdd.sh`. Each red row ran before the bytes that make it pass.
 | red | a fishing boat crosses from left to right | 17 | 1 | 978 | AssertionError [ERR_ASSERTION]: 0 px at t = 260 |
 | green | a fishing boat crosses from left to right | 18 | 0 | 1121 |  |
 | red | the boat is reflected in the sea | 18 | 1 | 1121 | AssertionError [ERR_ASSERTION]: 0 px of reflection |
+| green | the boat is reflected in the sea | 19 | 0 | 1126 |  |
