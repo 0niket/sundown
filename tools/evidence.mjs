@@ -1,12 +1,10 @@
 // Opens index.html in real Chrome at phone size, lets it play in real time, and screenshots it as the story goes by.
 import { createServer } from "node:http";
 import { readFileSync, writeFileSync } from "node:fs";
-import { createRequire } from "node:module";
-import { execSync } from "node:child_process";
-const { chromium } = createRequire(execSync("npm root -g", { encoding: "utf8" }).trim() + "/")("playwright");
+import { launch } from "./chrome.mjs";
 const root = new URL("..", import.meta.url).pathname;
 const server = createServer((q, r) => r.writeHead(200, { "content-type": "text/html" }).end(readFileSync(root + "index.html"))).listen(0);
-const browser = await chromium.launch({ executablePath: process.env.CHROME ?? "/usr/bin/google-chrome", args: ["--no-sandbox"] });
+const browser = await launch();
 const page = await browser.newPage({ viewport: { width: 390, height: 420 }, deviceScaleFactor: 2 });
 const errors = []; page.on("pageerror", (e) => errors.push(String(e))); page.on("console", (m) => m.type() === "error" && !/favicon/.test(m.text() + m.location().url) && errors.push(m.text()));
 await page.goto(`http://127.0.0.1:${server.address().port}/`);

@@ -1,16 +1,14 @@
-// Opens the one file in a real Chrome. Needs Playwright (global is fine) and Chrome; set CHROME to override the path.
+// Opens the one file in a real Chrome. Set CHROME to override its path.
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { createServer } from "node:http";
 import { readFileSync } from "node:fs";
-import { createRequire } from "node:module";
-import { execSync } from "node:child_process";
-const { chromium } = createRequire(execSync("npm root -g", { encoding: "utf8" }).trim() + "/")("playwright");
+import { launch } from "../tools/chrome.mjs";
 const file = new URL("../index.html", import.meta.url).pathname;
 
 test("the same file is a web page: Chrome plays exactly what the module computes", async () => {
   const seen = [], server = createServer((q, r) => { seen.push(q.url); r.writeHead(200, { "content-type": "text/html" }).end(readFileSync(file)); }).listen(0);
-  const browser = await chromium.launch({ executablePath: process.env.CHROME ?? "/usr/bin/google-chrome", args: ["--no-sandbox"] });
+  const browser = await launch();
   try {
     const page = await browser.newPage({ viewport: { width: 390, height: 844 } }), errors = [];
     page.on("pageerror", (e) => errors.push(String(e)));
