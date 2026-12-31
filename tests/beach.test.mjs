@@ -193,3 +193,8 @@ test("a fishing boat crosses from left to right, in from one edge and out at the
   const part = await boat(130); // coming in: only its bow, and nothing wrapped round to the right edge
   assert.ok(part.length > 20 && part.every(([x]) => x < 32), "wraps round the edge");
 });
+
+test("the boat passes in front of the setting sun and shows in the water", async () => {
+  const x = avgX(await boat(780)); assert.ok(Math.abs(x - 96) < 16, `boat at ${x}, sun at 96`);
+  const n = black(await frame(780), 130, 156).length; assert.ok(n > 100, `${n} px of reflection`);
+});
