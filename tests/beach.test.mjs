@@ -183,3 +183,8 @@ test("sparks scatter instead of swirling like a pinwheel", async () => {
   }
   assert.ok(sum / 6 < 0.35, `ring-to-ring correlation ${(sum / 6).toFixed(2)}`);
 });
+
+test("size budget", () => {
+  const n = readFileSync(file).length;
+  assert.ok(n <= 1160, `${n} bytes, budget 1160`);
+});

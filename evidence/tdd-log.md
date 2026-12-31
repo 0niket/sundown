@@ -20,3 +20,4 @@ Written by `tools/tdd.sh`. Each red row ran before the bytes that make it pass.
 | green | bursts light the sand and scatter | 16 | 0 | 942 |  |
 | red | the module is also the web page | 16 | 1 | 942 | page.evaluate: TypeError: Cannot read properties of null (reading 'getContext') |
 | green | the module is also the web page | 17 | 0 | 1297 |  |
+| red | size budget 1160 | 17 | 1 | 1297 | AssertionError [ERR_ASSERTION]: 1297 bytes, budget 1160 |
