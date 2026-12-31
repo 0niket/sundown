@@ -23,3 +23,4 @@ Written by `tools/tdd.sh`. Each red row ran before the bytes that make it pass.
 | red | size budget 1160 | 17 | 1 | 1297 | AssertionError [ERR_ASSERTION]: 1297 bytes, budget 1160 |
 | green | size budget as a ratchet | 18 | 0 | 1297 |  |
 | red | sparks must never darken the sky | 18 | 1 | 1162 | AssertionError [ERR_ASSERTION]: t 1330: 0 < 3 at 90,18 |
+| red | the loop follows the clock, so it lasts 33 s on any device | 18 | 1 | 1161 | AssertionError [ERR_ASSERTION]: after a stall: tick 314 at 6729 ms, so the loop would run long |

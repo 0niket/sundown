@@ -23,6 +23,14 @@ test("the same file is a web page: Chrome plays exactly what the module computes
     const tick = (px) => { for (let t = 0; t < 600; t++) { f(t); if (px.equals(Buffer.from(m.buffer, 0, 262144))) return t; } return -1; };
     const ta = tick(a), tb = tick(b);
     assert.ok(ta >= 0 && tb > ta, `ticks on screen: ${ta}, then ${tb}`);
+    // The story must take under 45 s on any device, so it has to follow the clock, not count timer calls.
+    const clock = await page.evaluate(() => performance.now()), c = Buffer.from(await shot()), tc = tick(c);
+    assert.ok(Math.abs(tc - clock / 16) < 12, `tick ${tc} at ${clock.toFixed(0)} ms`);
+    await page.evaluate(() => { const end = performance.now() + 1500; while (performance.now() < end); }); // a stall, as on a slow phone
+    await page.waitForTimeout(60);
+    const late = await page.evaluate(() => performance.now()), td = tick(Buffer.from(await shot()));
+    assert.ok(Math.abs(td - late / 16) < 12, `after a stall: tick ${td} at ${late.toFixed(0)} ms, so the loop would run long`);
+    assert.ok(2048 * 16 < 45000);
     const box = await page.locator("canvas").boundingBox();
     assert.ok(box.width > 340 && box.x >= 0 && box.x + box.width <= 390, `canvas ${JSON.stringify(box)} on a 390 px phone`);
     assert.ok(seen.every((u) => u === "/" || u === "/favicon.ico"), `requests ${seen}`);
