@@ -198,3 +198,9 @@ test("the boat passes in front of the setting sun and shows in the water", async
   const x = avgX(await boat(780)); assert.ok(Math.abs(x - 96) < 16, `boat at ${x}, sun at 96`);
   const n = black(await frame(780), 130, 156).length; assert.ok(n > 100, `${n} px of reflection`);
 });
+
+test("the boat bobs on the swell, and its hull never lifts off the water", async () => {
+  const top = async (t) => Math.min(...(await boat(t)).map(([, y]) => y)), tops = new Set();
+  for (let t = 400; t < 1700; t += 16) { tops.add(await top(t)); assert.ok(black(await frame(t), 128, 129).length > 10, `gap under the hull at t = ${t}`); }
+  assert.ok(tops.size >= 3 && Math.max(...tops) - Math.min(...tops) <= 5, `mast tops ${[...tops]}`);
+});
