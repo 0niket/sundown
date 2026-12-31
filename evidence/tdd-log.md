@@ -40,3 +40,4 @@ Written by `tools/tdd.sh`. Each red row ran before the bytes that make it pass.
 | red | procedural noise and clouds | 23 | 2 | 1215 | AssertionError [ERR_ASSERTION]: varied |
 | green | procedural noise and clouds | 25 | 0 | 1478 |  |
 | red | volumetric light | 25 | 1 | 1478 | AssertionError [ERR_ASSERTION]: rays line up from r = 62 to 74: 0.34 |
+| green | volumetric light | 26 | 0 | 1607 |  |

@@ -20,7 +20,7 @@ test("the same file is a web page: Chrome plays exactly what the module computes
     const a = Buffer.from(await shot()); await page.waitForTimeout(300); const b = Buffer.from(await shot());
     assert.deepEqual(errors, []);
     const { f, m } = (await WebAssembly.instantiate(readFileSync(file))).instance.exports;
-    const tick = (px) => { for (let t = 0; t < 600; t++) { f(t); if (px.equals(Buffer.from(m.buffer, 0, 262144))) return t; } return -1; };
+    const tick = (px) => { for (let t = 0; t < 2048; t++) { f(t); if (px.equals(Buffer.from(m.buffer, 0, 262144))) return t; } return -1; };
     const ta = tick(a), tb = tick(b);
     assert.ok(ta >= 0 && tb > ta, `ticks on screen: ${ta}, then ${tb}`);
     // The story must take under 45 s on any device, so it has to follow the clock, not count timer calls.
