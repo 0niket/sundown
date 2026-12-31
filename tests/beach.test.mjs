@@ -57,3 +57,26 @@ test("sky: clouds, sun, light shafts, dusk and stars match the model", async () 
     same(`sky at ${t}`, match(g.H, w.H, 0, N * 200 * 4)); // rows above the boat
   }
 });
+
+test("3D firecrackers: the exact solution agrees with stepping the forces", () => {
+  // Newton's way: 20,000 small steps of v' = -K v - G from the same start. Star 7 of shell 3, half a trail aside.
+  const S = { ...model.shell(3, 1280 + 33), age: 0 }, K = 1.6, G = 0.25, WIND = 0.05;
+  for (const n of [7, 200, 511]) {
+    const p0 = model.star(S, n, 0, 1313), e = 1e-3, p1 = model.star({ ...S, age: e }, n, 0, 1313);
+    let p = [p0.x, p0.y, p0.z], v = [(p1.x - p0.x) / e, (p1.y - p0.y) / e, (p1.z - p0.z) / e]; const h = 2 / 20000;
+    for (let i = 0; i < 20000; i++) { const f = [-K * (v[0] - WIND), -K * v[1] - G, -K * v[2]]; v = v.map((q, c) => q + f[c] * h); p = p.map((q, c) => q + v[c] * h); }
+    const want = model.star({ ...S, age: 2 }, n, 0, 1313);
+    assert.ok(Math.hypot(p[0] - want.x, p[1] - want.y, p[2] - want.z) < 0.03, `star ${n}: stepped ${p.map((q) => q.toFixed(3))}, exact ${[want.x, want.y, want.z].map((q) => q.toFixed(3))}`);
+  }
+});
+
+test("the show: 32,768 stars, thousands in the air at once, spread in depth", () => {
+  assert.equal(model.SHELLS * model.STARS, 32768);
+  let most = 0, zs = [];
+  for (let t = 1280; t < 2048; t += 16) { let n = 0; for (let k = 0; k < model.SHELLS; k++) { const S = model.shell(k, t); if (S && S.age >= 0) { n += model.STARS; if (t === 1600) for (let i = 0; i < 512; i += 8) zs.push(model.star(S, i, 0, t).z); } } most = Math.max(most, n); }
+  assert.ok(most > 7000, `${most} at once`); assert.ok(Math.max(...zs) - Math.min(...zs) > 0.8, "depth");
+});
+
+test("firecrackers, smoke and flashes in machine code match the model", async () => {
+  for (const t of [1240, 1290, 1400, 1777, 2040]) same(`night sky at ${t}`, match((await frame(t)).H, wanted(t).H, 0, N * 165 * 4), 0.99); // rows above the lettering
+});
