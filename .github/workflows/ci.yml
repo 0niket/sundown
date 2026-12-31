@@ -1,0 +1,33 @@
+name: CI
+on:
+  push:
+    branches: [main]
+  pull_request:
+permissions:
+  contents: read
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  test:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - name: Get zerolang, pinned
+        run: |
+          git init -q "$RUNNER_TEMP/zerolang" && cd "$RUNNER_TEMP/zerolang"
+          git fetch -q --depth 1 https://github.com/vercel-labs/zerolang.git 549e2715dcf3999992184a444efc555e6ff01ee8
+          git checkout -q FETCH_HEAD
+          printf '#!/bin/sh\nexec node --disable-warning=ExperimentalWarning "%s/src/cli.ts" "$@"\n' "$PWD" > "$RUNNER_TEMP/zero"
+          chmod +x "$RUNNER_TEMP/zero"
+      - name: Install Playwright
+        run: npm install --no-audit --no-fund
+      - name: Test
+        run: npm test
+        env:
+          ZERO: ${{ runner.temp }}/zero
+          CHROME: /usr/bin/google-chrome
