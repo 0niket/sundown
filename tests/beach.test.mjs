@@ -42,3 +42,37 @@ test("a frame is opaque and depends only on t", async () => {
   await frame(1500);
   assert.deepEqual(await frame(100), a);
 });
+
+/** Centroid y and count of near-white-hot sky pixels: the sun. */
+const sun = (p) => {
+  let n = 0, sy = 0;
+  for (let y = 0; y < 128; y++) for (let x = 0; x < 256; x++) if (p[(y * 256 + x) * 4 + 1] > 250) { n++; sy += y; }
+  return { n, y: sy / n };
+};
+/** Lone pixels much brighter than the pixel to their left. */
+const stars = (p) => {
+  let n = 0;
+  for (let y = 0; y < 100; y++) for (let x = 1; x < 256; x++) { const i = (y * 256 + x) * 4; if (p[i + 1] > p[i - 3] + 60) n++; }
+  return n;
+};
+
+test("the sun sinks to the horizon", async () => {
+  const ys = [];
+  for (const t of [0, 200, 400, 600]) { const s = sun(await frame(t)); assert.ok(s.n > 200, `sun missing at ${t}: ${s.n} px`); ys.push(s.y); }
+  assert.ok(ys[0] < 50 && ys[3] > 95, `sun path ${ys}`);
+  assert.deepEqual([...ys].sort((a, b) => a - b), ys);
+  assert.equal(sun(await frame(1100)).n, 0);
+});
+
+test("golden day, red dusk, blue night", async () => {
+  const day = mean(await frame(300), 200, 100, 256, 127), dusk = mean(await frame(900), 200, 100, 256, 127), night = mean(await frame(1190), 200, 40, 256, 127);
+  assert.ok(day[0] > 180 && day[0] > day[1] && day[1] > day[2], `day ${day}`);
+  assert.ok(dusk[0] > 1.5 * dusk[1] && lum(dusk) < lum(day) / 1.5, `dusk ${dusk}`);
+  assert.ok(night[2] > night[1] && night[1] > night[0] && lum(night) < 50, `night ${night}`);
+});
+
+test("stars come out only after dark", async () => {
+  assert.equal(stars(await frame(300)), 0);
+  const n = stars(await frame(1190));
+  assert.ok(n > 15 && n < 200, `${n} stars`);
+});
