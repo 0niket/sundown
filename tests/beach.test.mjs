@@ -46,7 +46,7 @@ test("a frame is opaque and depends only on t", async () => {
 /** Centroid y and count of near-white-hot sky pixels: the sun. */
 const sun = (p) => {
   let n = 0, sy = 0;
-  for (let y = 0; y < 128; y++) for (let x = 0; x < 256; x++) if (p[(y * 256 + x) * 4 + 1] > 250) { n++; sy += y; }
+  for (let y = 0; y < 128; y++) for (let x = 0; x < 256; x++) if (p[(y * 256 + x) * 4 + 1] > 236) { n++; sy += y; }
   return { n, y: sy / n };
 };
 /** Lone pixels much brighter than the pixel to their left. */
@@ -223,5 +223,5 @@ test("HDR sky: the sun is stored far beyond display white, and its reflection ke
 test("tone mapping: highlights roll off instead of clipping to a flat disc", async () => {
   const p = await frame(300), levels = new Set(); let flat = 0;
   for (let i = 0; i < 131072; i += 4) { levels.add(p[i + 2]); if (p[i] === 255 && p[i + 1] === 255 && p[i + 2] === 255) flat++; }
-  assert.ok(flat < 700, `${flat} pixels clipped to pure white`); // the sun's disc was 1,000+ before
+  assert.ok(flat < 100, `${flat} pixels clipped to pure white`); // 749 without tone mapping
 });

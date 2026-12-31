@@ -36,3 +36,4 @@ Written by `tools/tdd.sh`. Each red row ran before the bytes that make it pass.
 | red | the reflection stays on its own side | 20 | 1 | 1133 | AssertionError [ERR_ASSERTION]: 21 px of boat at the right edge at t = 60 |
 | green | the reflection stays on its own side | 21 | 0 | 1147 |  |
 | red | HDR sky and tone mapping | 21 | 2 | 1147 | AssertionError [ERR_ASSERTION]: sun stored as undefined |
+| green | HDR sky and tone mapping | 23 | 0 | 1215 |  |
