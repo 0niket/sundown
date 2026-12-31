@@ -282,3 +282,11 @@ test("roughness map: glassy patches mirror the sky, rough ones scatter it", asyn
   assert.ok(hi > 0.12, `rough patches vary by ${(hi * 100).toFixed(1)}%`);
   assert.ok(hi > 4 * lo, `rough ${(hi * 100).toFixed(1)}%, glassy ${(lo * 100).toFixed(1)}%`);
 });
+
+test("subsurface scattering: wave crests between us and the sun glow green from inside", async () => {
+  // Green light beyond what the reflection explains, taking red as the measure of reflection.
+  const glow = async (x0, x1) => { const v = []; for (const t of [380, 420, 460, 500]) { await frame(t); v.push(...area(x0, 172, x1, 188, (px, y) => hdr(px, y, 1) - hdr(px, y, 0) * hdr(px, 255 - y, 1) / hdr(px, 255 - y, 0))); } return v.sort((a, b) => a - b)[Math.floor(v.length * 0.9)]; };
+  const sunny = await glow(84, 108), away = await glow(200, 224);
+  assert.ok(sunny > 60 && sunny > 1.8 * away, `extra green towards the sun ${sunny.toFixed(0)}, away from it ${away.toFixed(0)}`);
+  await frame(1240); assert.ok(area(84, 150, 108, 188, (px, y) => hdr(px, y, 1)).every((v) => v < 60), "no glow at night");
+});
