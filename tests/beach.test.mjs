@@ -77,3 +77,28 @@ test("stars come out only after dark", async () => {
   assert.ok(n > 15 && n < 200, `${n} stars`);
   assert.ok(lum(mean(await frame(1240), 0, 0, 16, 1)) < 60, "hash streak in the corner");
 });
+
+test("the sea mirrors the sky above it, broken up by moving waves", async () => {
+  const p = await frame(600), q = await frame(601);
+  const path = mean(p, 86, 150, 106, 190), side = mean(p, 200, 150, 220, 190);
+  assert.ok(lum(path) > lum(side) + 12, `sun path ${path} vs open sea ${side}`);
+  const sky = mean(p, 200, 80, 256, 120), sea = mean(p, 200, 136, 256, 176);
+  assert.ok(sea[0] > sea[2] && lum(sea) < lum(sky), `sea ${sea} under sky ${sky}`);
+  let moved = 0;
+  for (let i = 140 * 1024; i < 180 * 1024; i += 4) if (p[i] !== q[i]) moved++;
+  assert.ok(moved > 1500, `only ${moved} sea pixels moved`);
+});
+
+test("sand meets the sea at a foam line that laps", async () => {
+  const line = async (t) => { // y of the brightest blue step in a column: foam
+    const p = await frame(t); let best = 0, at = 0;
+    for (let y = 185; y < 230; y++) { const v = p[(y * 256 + 230) * 4 + 2]; if (v > best) { best = v; at = y; } }
+    return at;
+  };
+  const ys = []; for (let t = 300; t < 556; t += 16) ys.push(await line(t));
+  const range = Math.max(...ys) - Math.min(...ys);
+  assert.ok(range >= 3 && range <= 24, `foam at ${ys}`);
+  const day = mean(await frame(300), 0, 235, 256, 256), night = mean(await frame(1240), 0, 235, 256, 256);
+  assert.ok(day[0] > day[1] && day[1] > day[2] && lum(day) > 110, `sand ${day}`);
+  assert.ok(lum(night) > 14 && lum(night) < 70, `night sand ${night}`);
+});

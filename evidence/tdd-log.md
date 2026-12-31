@@ -8,3 +8,4 @@ Written by `tools/tdd.sh`. Each red row ran before the bytes that make it pass.
 | green | walking skeleton: valid module, verified, opaque frame | 3 | 0 | 107 |  |
 | red | sunset: sun path, dusk colours, stars | 3 | 3 | 107 | AssertionError [ERR_ASSERTION]: sun missing at 0: 0 px |
 | green | sunset: sun path, dusk colours, stars | 6 | 0 | 251 |  |
+| red | sea mirrors the sky, foam laps the sand | 6 | 2 | 251 | AssertionError [ERR_ASSERTION]: sea 180.00535714285715,110.54419642857142,75.83080357142858 under sky 130.88482142857143,92.33214285714286,70.853571 |
