@@ -12,3 +12,4 @@ Written by `tools/golf.sh`. Every row passed the whole test suite.
 | 1165 | 28 | sky, sea and sand arithmetic; select instead of if |
 | 1162 | 3 | float constants as converted integers; renamed to kilosun |
 | 1161 | 1 | fix dark specks: spark brightness can't go negative, so the clamp gets shorter too |
+| 1135 | 3 | refactor, all frames identical: boat column and its offset in one OR |
