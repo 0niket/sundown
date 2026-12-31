@@ -27,3 +27,7 @@ test("native: noise texture", { skip }, () => same("noise", match(got("T", 0), m
 test("native: clouds and sky", { skip }, () => {
   for (const t of [0, 200, 700, 980]) { same(`clouds at ${t}`, match(got("C", t), wanted(t).C, 0, N * 258, false), 0.995); same(`sky at ${t}`, match(got("H", t), wanted(t).H, 0, N * 200 * 4), 0.99); }
 });
+
+test("native: the 3D show, lettering, boat and lamp", { skip }, () => {
+  for (const t of [200, 800, 1240, 1290, 1500, 1777, 2047]) same(`rows 0 to 256 at ${t}`, match(got("H", t), wanted(t).H, 0, N * 257 * 4), 0.985);
+});
