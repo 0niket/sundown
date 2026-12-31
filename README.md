@@ -54,27 +54,6 @@ into hex. The lettering is drawn from Carlito Bold.
 stage by stage. [`intent.md`](intent.md) says what the program should do. [`CONTRIBUTING.md`](CONTRIBUTING.md) explains the red, green,
 refactor steps behind each commit.
 
-## Evidence
-
-![Real Chrome, playing in real time](evidence/contact-sheet.jpg)
-
-| Claim | Evidence |
-| --- | --- |
-| 5,936 bytes, accepted as WebAssembly | [verify.txt](evidence/verify.txt) |
-| `zero` proves all 21 loops bounded and all 30 memory accesses in bounds | [verify.txt](evidence/verify.txt) |
-| The machine code draws what the readable model draws, above 38 dB at 8 moments | [beach.test.mjs](tests/beach.test.mjs) |
-| The exact physics agrees with 20,000 small steps of the forces | [beach.test.mjs](tests/beach.test.mjs) |
-| Chrome shows exactly the pixels the module computes | [page.test.mjs](tests/page.test.mjs) |
-| One loop takes 32.8 s in Chrome, with no page errors | [chrome-run.txt](evidence/chrome-run.txt) |
-| Tests came first, in small steps | [tdd-log.md](evidence/tdd-log.md) and the commit history |
-| What each speed-up gained | [size-log.md](evidence/size-log.md) |
-
-A frame takes 32 to 39 ms in Chrome on a 2.1 GHz cloud server, about 26 to 31 frames a second. The first takes 0.2 s.
-
-```sh
-npm install && npm test   # needs zero 0.21.0, Node 22+ and Chrome: see CONTRIBUTING.md
-```
-
 ## Next to the work that inspired it
 
 Chris Tate's zerolang examples do things this doesn't: a 3D ocean on the GPU, and a city fireworks show with sound.
